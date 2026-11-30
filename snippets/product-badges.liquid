@@ -155,6 +155,18 @@
     if compare_at_price > price and compare_at_price != blank
       assign sale = true
     endif
+    # Promo % OFF por coleção (Natal): o selo de oferta padrão mostra o % da promo (ex.: 20% OFF)
+    assign pct_sale_label = ''
+    if settings.pct_enable and card_product != blank
+      capture pct_sale_off
+        render 'brk-pct-off', product: card_product
+      endcapture
+      assign pct_sale_off = pct_sale_off | strip
+      if pct_sale_off != blank
+        assign sale = true
+        assign pct_sale_label = pct_sale_off | append: '% OFF'
+      endif
+    endif
   endif
 
   assign product_create_at = card_product.created_at | date: '%s'
@@ -183,6 +195,17 @@
     assign promo2_cat = promo2_cat | strip
     if promo2_cat != blank
       assign show_promo2_badge = true
+    endif
+  endif
+  # Selo da promo % OFF por coleção (Natal): Configurações do tema > Promo % OFF (Natal)
+  assign show_pct_badge = false
+  if settings.pct_enable and settings.pct_badge_enable and type == 'product_item'
+    capture pct_badge_off
+      render 'brk-pct-off', product: card_product
+    endcapture
+    assign pct_badge_off = pct_badge_off | strip
+    if pct_badge_off != blank
+      assign show_pct_badge = true
     endif
   endif
   # Badge "Produto Importado": Configurações do tema > Badges > Badge Produto Importado
@@ -228,6 +251,7 @@
   or show_imported_badge
   or show_low_stock_badge
   or show_promo2_badge
+  or show_pct_badge
 -%}
   {% if show_product_badges %}
     <div
@@ -253,6 +277,14 @@
           {{ card_product.metafields.custom.custom_product_badge }}
         </div>
       {% endif %}
+      {%- if show_pct_badge -%}
+        <div
+          class="product__badges-custom product__badges-pct product__badges-inner align-self-start px-15 inline-flex content-center subheading_weight text-center lh-normal"
+          style="--badges-color: {{ settings.pct_text_color }};--badges-bg: {{ settings.pct_color }};"
+        >
+          {%- assign pct_badge_label = pct_badge_off | append: '%' -%}{{ settings.pct_badge_text | replace: '[percent]', pct_badge_label | escape }}
+        </div>
+      {%- endif -%}
       {%- if show_promo2_badge -%}
         {%- assign promo2_pct = settings.promo2_percent | default: 40 | append: '%' -%}
         <div
@@ -302,7 +334,9 @@
         </svg>
         {% endcomment %}
           {%- assign p = compare_at_price | minus: price -%}
-          {% if sale_badge_type == 'price' %}
+          {% if pct_sale_label != blank %}
+            {{- pct_sale_label -}}
+          {% elsif sale_badge_type == 'price' %}
             {% comment %} {{ 'products.product.save' | t }} {% endcomment %}
             {%- comment -%} "R$30 OFF": reais inteiros, arredondado para baixo (nunca promete mais desconto) {%- endcomment -%}
             R${{- p | divided_by: 100 -}}&nbsp;OFF

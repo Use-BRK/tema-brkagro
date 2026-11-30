@@ -1765,8 +1765,8 @@ product-addons[data-custom-class="size_chart"]:focus-visible {
 
 /* Destaque de "Mais Vendidas" e "Pronta Entrega" (desktop e mobile): verde e
    negrito, sem emoji. Pega pelo link da coleção. */
-.submenu-horizontal .sub-children-menu a:is([href*="/collections/mais-vendid"], [href*="envio-imediato"], [href*="envio-full"]),
-.mmd-acc__l3-link:is([href*="/collections/mais-vendid"], [href*="envio-imediato"], [href*="envio-full"]) {
+.submenu-horizontal .sub-children-menu a:is([href*="/collections/mais-vendid"], [href*="envio-imediato"], [href*="envios-imediatos"], [href*="envio-full"]),
+.mmd-acc__l3-link:is([href*="/collections/mais-vendid"], [href*="envio-imediato"], [href*="envios-imediatos"], [href*="envio-full"]) {
   color: #0f6049;
   font-weight: 700;
 }
@@ -1791,4 +1791,41 @@ product-addons[data-custom-class="size_chart"]:focus-visible {
 }
 .mmd-acc__l3-link .mmd-new-pill {
   flex: 0 0 auto; margin-left: auto; padding: .1rem .45rem; font-size: .8rem; letter-spacing: .04em; line-height: 1.3;
+}
+
+
+/* ===== Menu: item da promo (Configurações do tema > Promo % OFF > Item no menu) ===== */
+/* desktop: pílula verde-escura com texto dourado, 1º item; "Monte seu kit" vai para o fim */
+.navigation__menu-content .horizontal-list:has(> .brk-menu-promo-li) > li:has(a[href*="/pages/monte-seu-kit"]) { order: 99; }
+.navigation__menu-content .brk-menu-promo > span {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1.3rem; border-radius: 99px;
+  background: #0f3b2c; color: #e7c873; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(231, 200, 115, .55);
+  transition: background .2s, box-shadow .2s;
+}
+.navigation__menu-content .brk-menu-promo:hover > span { background: #15503a; box-shadow: inset 0 0 0 1px #e7c873; }
+.navigation__menu-content .brk-menu-promo::after,
+.navigation__menu-content .brk-menu-promo:hover::after { display: none !important; content: none !important; }
+@media (min-width: 1025px) and (max-width: 1499px) {
+  .navigation__menu-content .brk-menu-promo > span { padding: 4px 10px; }
+}
+/* mobile (gaveta): faixa verde-escura, texto dourado e selo do desconto */
+.mobile-menu-drawer .mmd-acc__item--promo { background: #0f3b2c; border-left: 3px solid #e7c873; }
+.mobile-menu-drawer .mmd-promo,
+.mobile-menu-drawer .mmd-promo * { color: #e7c873 !important; text-decoration: none !important; }
+.mobile-menu-drawer .mmd-promo .mmd-acc__head-title { font-weight: 700; }
+.mobile-menu-drawer .mmd-promo .mmd-promo__tag { background: #e7c873; color: #0f3b2c !important; }
+/* Gaveta: selos "20% OFF" e "NOVO" alinhados — antes da seta, mesmo tamanho e mesma posição */
+.mobile-menu-drawer .mmd-promo .mmd-promo__tag,
+.mobile-menu-drawer .mmd-acc__head--link[href*="/pages/monte-seu-kit"]::after {
+  order: 1; flex: none; margin: 0; padding: .2rem .7rem; border-radius: 99px;
+  font-size: 1rem; font-weight: 800; letter-spacing: .06em; line-height: 1.5; vertical-align: middle;
+}
+.mobile-menu-drawer .mmd-promo .mmd-acc__chevron,
+.mobile-menu-drawer .mmd-acc__head--link[href*="/pages/monte-seu-kit"] .mmd-acc__chevron { order: 2; margin-left: 0; }
+/* Gaveta: sem o traço de divisão (linha) na base do item da promo */
+.mobile-menu-drawer .mmd-acc__item--promo > .mmd-promo::before { display: none !important; content: none !important; }
+/* Desktop: com o item da promo no menu, o "Monte seu kit" vira texto normal (sem pílula), igual aos outros itens */
+.navigation__menu-content .horizontal-list:has(> .brk-menu-promo-li) a[href*="/pages/monte-seu-kit"] > span:not(.menu_label),
+.navigation__menu-content .horizontal-list:has(> .brk-menu-promo-li) a[href*="/pages/monte-seu-kit"]:hover > span:not(.menu_label) {
+  display: inline; padding: 0; border-radius: 0; background: none; color: inherit; font-weight: inherit; box-shadow: none;
 }

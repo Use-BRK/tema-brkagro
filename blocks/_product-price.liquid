@@ -12,6 +12,20 @@
 >
   {%- render 'price', scope: 'detail', product: product, class: 'price-large', show_badges: true -%}
 </div>
+{%- capture pct_off -%}{%- render 'brk-pct-off', product: product -%}{%- endcapture -%}
+{%- assign pct_off = pct_off | strip -%}{%- assign pct_label = pct_off | append: '%' -%}
+{%- if pct_off != blank and settings.pct_pdp_note != blank -%}
+  <p class="brk-pct-pdp-note" style="--pct-bg: {{ settings.pct_color }}; --pct-text: {{ settings.pct_text_color }};">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+    {{ settings.pct_pdp_note | replace: '[percent]', pct_label | escape }}
+  </p>
+  <style>
+    .brk-pct-pdp-note { display: inline-flex; align-items: center; gap: 8px; margin: -2px 0 14px; padding: 7px 12px; border-radius: 6px; background: var(--pct-bg); color: var(--pct-text); font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .01em; }
+    .brk-pct-pdp-note svg { flex: none; }
+    /* Troca de variante: o JS do tema acrescenta um "De" extra (.price-regular) no preço da PDP; com o desconto % ele é redundante. */
+    .product-detail__price .card-product-price--detail > .price-regular { display: none; }
+  </style>
+{%- endif -%}
 {%- if block_st.show_promo2 != false -%}
   {%- render 'brk-promo2-pdp', product: product -%}
 {%- endif -%}

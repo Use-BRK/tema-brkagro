@@ -381,12 +381,40 @@
     "brk_collection_cards": {
       "type": "brk-collection-cards",
       "blocks": {
-        "card_camisas_uv50_masculinas": {
+        "card_pronta_masc": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-uv50-masculinas",
+            "collection": "envios-imediatos",
             "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
             "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 50,
+            "title": "Masculino",
+            "tag": "",
+            "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Masculino"
+          }
+        },
+        "card_pronta_fem": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "envios-imediatos",
+            "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
+            "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 50,
+            "title": "Feminino",
+            "tag": "",
+            "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Feminino"
+          }
+        },
+        "card_country_masc": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-de-botao-masculinas",
+            "photo_product": "camisa-brk-m-l-western-preto-branco",
+            "photo_index": 2,
             "zoom": 100,
             "focus_x": 50,
             "focus_y": 50,
@@ -395,16 +423,30 @@
             "link": ""
           }
         },
-        "card_camisas_uv50_femininas": {
+        "card_country_fem": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-uv50-femininas",
-            "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
-            "photo_index": 1,
+            "collection": "camisas-de-botao-country-femininas",
+            "photo_product": "camisa-feminina-brk-m-l-classic-verde-turquesa",
+            "photo_index": 6,
             "zoom": 100,
             "focus_x": 50,
             "focus_y": 50,
             "title": "Camisas Femininas",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_calcas": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "calcas-jeans",
+            "photo_product": "calca-masculina-brk-badlands-jeans",
+            "photo_index": 2,
+            "zoom": 140,
+            "focus_x": 55,
+            "focus_y": 66,
+            "title": "Calças",
             "tag": "",
             "link": ""
           }
@@ -437,20 +479,6 @@
             "link": ""
           }
         },
-        "card_calcas_jeans": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "calcas-jeans",
-            "photo_product": "calca-masculina-brk-badlands-jeans",
-            "photo_index": 2,
-            "zoom": 140,
-            "focus_x": 55,
-            "focus_y": 66,
-            "title": "Calças",
-            "tag": "",
-            "link": ""
-          }
-        },
         "card_oculos": {
           "type": "collection_card",
           "settings": {
@@ -465,60 +493,82 @@
             "link": ""
           }
         },
-        "card_camisas_de_botao_country": {
+        "card_copos": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-de-botao-country",
-            "photo_product": "camisa-brk-m-l-western-preto-branco",
-            "photo_index": 2,
+            "collection": "copos-e-garrafas-termicas",
+            "photo_product": "copo-termico-pesca-brasil-brk",
+            "photo_index": 5,
             "zoom": 100,
             "focus_x": 50,
             "focus_y": 50,
-            "title": "Camisas de Botão",
+            "title": "Copos Térmicos",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_infantil": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
+            "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
+            "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "title": "Infantil",
             "tag": "",
             "link": ""
           }
         }
       },
       "block_order": [
-        "card_camisas_uv50_masculinas",
-        "card_camisas_uv50_femininas",
+        "card_pronta_masc",
+        "card_pronta_fem",
+        "card_infantil",
+        "card_country_masc",
+        "card_country_fem",
+        "card_calcas",
         "card_botinas",
         "card_bones",
-        "card_calcas_jeans",
         "card_oculos",
-        "card_camisas_de_botao_country"
+        "card_copos"
       ],
-      "disabled": true,
       "settings": {
-        "anchor": "black",
-        "eyebrow": "Black Week",
-        "title": "2ª peça com <em>[percent] OFF</em>",
-        "subtitle": "Escolha a categoria e monte o seu par.",
+        "anchor": "natal",
+        "eyebrow": "Especial de Natal BRK",
+        "title": "Presentes com <em>20% OFF</em>",
+        "subtitle": "Tudo à pronta entrega.",
         "chips": "",
-        "head_style": "simple",
         "default_tag": "",
-        "cta": "Ver coleção",
+        "cta": "Ver presentes",
         "link_sort": "best-selling",
-        "note": "Válido apenas para peças da mesma categoria.",
+        "note": "Desconto aplicado automaticamente no carrinho.",
+        "full_width": true,
+        "radius": 6,
+        "gap": 10,
+        "fill_link": "",
+        "fill_bg": "#0f3b2c",
+        "bg_color": "#0f3b2c",
+        "text_color": "#f7f1e1",
+        "accent_color": "#0b2e22",
+        "cream_color": "#d9b45a",
+        "decor": "natal",
+        "decor_pines": true,
+        "decor_lights": true,
+        "decor_snow": true,
+        "decor_balls": true,
+        "bg_image_opacity": 60,
+        "head_style": "hero",
         "layout": "carousel",
         "columns_mobile": "2",
         "height_mobile_grid": 34,
         "columns_desktop": 4,
-        "mobile_card_width": 80,
-        "full_width": true,
-        "height_desktop": 64,
-        "height_mobile": 52,
-        "radius": 0,
-        "gap": 4,
-        "fill_link": "",
-        "fill_bg": "#111214",
-        "bg_color": "#ffffff",
-        "text_color": "#111214",
-        "accent_color": "#111214",
-        "cream_color": "#f6cb27",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "mobile_card_width": 72,
+        "height_desktop": 60,
+        "height_mobile": 50,
+        "padding_top": 72,
+        "padding_bottom": 36
       }
     },
     "collection_tab_KRDaRe": {

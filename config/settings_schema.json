@@ -1767,6 +1767,10 @@
         "label": "t:settings_schema.cart.settings.cart_addons.enable_discount_code.label",
         "default": false
       },
+      { "type": "header", "content": "Economia no minicart" },
+      { "type": "checkbox", "id": "cart_savings_enable", "label": "Mostrar \"Você economizou\"", "info": "Soma preço riscado, descontos automáticos, cupons e kits. Só aparece quando há economia.", "default": true },
+      { "type": "text", "id": "cart_savings_label", "label": "Texto", "default": "Você economizou" },
+      { "type": "color", "id": "cart_savings_color", "label": "Cor do valor", "default": "#1e7b45" },
       {
         "type": "checkbox",
         "id": "show_coupon_checkout_note",
@@ -2356,6 +2360,30 @@
       { "type": "text", "id": "promo2_cart_button", "label": "Botão (sem par)", "info": "Leva para a coleção da categoria da peça no carrinho. Vazio = sem botão.", "default": "Escolher" },
       { "type": "inline_richtext", "id": "promo2_cart_total", "label": "Com par (economia)", "info": "[economia].", "default": "Você economizou <strong>[economia]</strong>" },
       { "type": "inline_richtext", "id": "promo2_cart_unlock", "label": "Animação ao fechar o par", "info": "Aparece por ~2s quando o cliente adiciona a 2ª peça e depois troca para a economia. [percent]. Vazio = sem animação.", "default": "🎉 <strong>[percent] OFF</strong> desbloqueado!" }
+    ]
+  },
+  {
+    "name": "Promo % OFF (Natal)",
+    "settings": [
+      { "type": "paragraph", "content": "Só a VITRINE do desconto (preço De/Por nos cards e na página do produto, selo). O desconto de verdade é o automático da Shopify (Descontos): as coleções e o % aqui precisam ser os MESMOS do desconto." },
+      { "type": "checkbox", "id": "pct_enable", "label": "Ativar vitrine do desconto", "default": false },
+      { "type": "range", "id": "pct_percent", "label": "Desconto", "min": 5, "max": 70, "step": 5, "unit": "%", "default": 20 },
+      { "type": "collection_list", "id": "pct_collections", "label": "Coleções com desconto", "limit": 25 },
+      { "type": "collection_list", "id": "pct_exclude", "label": "Coleções excluídas", "info": "Ex.: kits. Produto que está em alguma delas nunca entra.", "limit": 10 },
+      { "type": "text", "id": "pct_exclude_types", "label": "Tipos de produto excluídos", "info": "Separados por vírgula (ex.: Kit).", "default": "Kit" },
+      { "type": "header", "content": "Selo no card" },
+      { "type": "checkbox", "id": "pct_badge_enable", "label": "Mostrar selo", "default": true },
+      { "type": "text", "id": "pct_badge_text", "label": "Texto do selo", "info": "[percent] = desconto (ex.: 20%).", "default": "[percent] OFF" },
+      { "type": "color", "id": "pct_color", "label": "Fundo do selo", "default": "#0f3b2c" },
+      { "type": "color", "id": "pct_text_color", "label": "Texto do selo", "default": "#e7c873" },
+      { "type": "header", "content": "Item no menu" },
+      { "type": "paragraph", "content": "Desktop: primeiro item do menu (e o \"Monte seu kit\" vai para o fim). Mobile: no topo da gaveta, acima do \"Monte seu kit\"." },
+      { "type": "checkbox", "id": "pct_menu_enable", "label": "Mostrar item no menu", "default": false },
+      { "type": "text", "id": "pct_menu_text", "label": "Texto", "default": "Especial de Natal" },
+      { "type": "url", "id": "pct_menu_link", "label": "Link" },
+      { "type": "text", "id": "pct_menu_tag", "label": "Selo (mobile)", "info": "[percent] = desconto. Vazio = sem selo.", "default": "[percent] OFF" },
+      { "type": "header", "content": "Página do produto" },
+      { "type": "text", "id": "pct_pdp_note", "label": "Aviso abaixo do preço", "info": "[percent] = desconto. Vazio = sem aviso.", "default": "[percent] OFF já aplicado no carrinho" }
     ]
   }
 ]

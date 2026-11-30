@@ -349,6 +349,15 @@
     #topbar .topbar-cd-text__bs-pill--tag { background: var(--cd-tag-bg); color: var(--cd-tag-text); letter-spacing: 0.1em; }
     #topbar .topbar-cd-text__bs-line { font-family: var(--heading-font, inherit); font-size: var(--cd-big-fs); font-weight: 600 !important; line-height: 1; letter-spacing: -0.01em !important; text-transform: none; }
     #topbar .topbar-cd-text__bs-hl { color: var(--cd-hl, inherit); }
+    /* Alinhamento: selos e frase com a mesma largura (bordas alinhadas) e o bloco com a mesma altura do timer
+       (selos no topo das caixinhas, frase na base). */
+    #topbar .topbar__section-inner:has(> .topbar-cd-text:not([hidden]) .topbar-cd-text__bs) { align-items: stretch; }
+    #topbar .topbar__section-inner:has(> .topbar-cd-text:not([hidden]) .topbar-cd-text__bs) > topbar-shipping-timer { display: flex; align-items: center; }
+    #topbar .topbar-cd-text:has(.topbar-cd-text__bs) { align-items: stretch; }
+    #topbar .topbar-cd-text__bs { align-items: stretch; justify-content: space-between; width: max-content; }
+    #topbar .topbar-cd-text__bs-pills { justify-content: space-between; }
+    #topbar .topbar-cd-text__bs-line { display: block; text-align: justify; text-align-last: justify; white-space: normal; }
+    @media (max-width: 1024px) { #topbar .topbar-cd-text__bs-pill { letter-spacing: 0.06em !important; } }
     #topbar .topbar-cd-text__bs-sub { font-size: calc(var(--cd-lines-fs) * 0.8); font-weight: 400; opacity: 0.75; line-height: 1; }
     /* Timer em caixinhas (bloco "Timer" > Estilo dos números) */
     #topbar .topbar-shipping--boxed .topbar-shipping__countdown { gap: calc(var(--cd-num-fs) * 0.25); }

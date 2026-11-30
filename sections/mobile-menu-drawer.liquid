@@ -328,6 +328,18 @@
                 --mmd-l1-size: {{ block.settings.acc_l1_size | default: 14 }}px; --mmd-l1-weight: {{ block.settings.acc_l1_weight | default: 600 }};
                 --mmd-l2-size: {{ block.settings.acc_l2_size | default: 13 }}px; --mmd-l2-weight: {{ block.settings.acc_l2_weight | default: 400 }};
                 --mmd-l3-size: {{ block.settings.acc_l3_size | default: 13 }}px; --mmd-l3-weight: {{ block.settings.acc_l3_weight | default: 400 }};">
+                {%- if settings.pct_menu_enable and settings.pct_menu_text != blank -%}
+                  {%- comment -%} Item da promo (Configurações do tema > Promo % OFF > Item no menu): topo da gaveta, acima do "Monte seu kit" {%- endcomment -%}
+                  {%- assign mmd_promo_pct = settings.pct_percent | append: '%' -%}
+                  {%- assign mmd_promo_tag = settings.pct_menu_tag | replace: '[percent]', mmd_promo_pct -%}
+                  <li class="mmd-acc__item mmd-acc__item--l1 mmd-acc__item--link mmd-acc__item--promo">
+                    <a href="{{ settings.pct_menu_link | default: '#' }}" class="mmd-acc__head mmd-acc__head--link mmd-promo">
+                      <span class="mmd-acc__head-title">{{ settings.pct_menu_text | escape }}</span>
+                      {%- if mmd_promo_tag != blank -%}<span class="mmd-promo__tag">{{ mmd_promo_tag | escape }}</span>{%- endif -%}
+                      <span class="mmd-acc__chevron" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </a>
+                  </li>
+                {%- endif -%}
                 {%- for link in menu.links -%}
                   {%- liquid
                     assign l1_clean = link.title | replace: '#star#', '' | replace: '#new#', '' | replace: '[hot]', '' | replace: '[new]', '' | replace: '[sale]', '' | replace: '[popular]', '' | strip

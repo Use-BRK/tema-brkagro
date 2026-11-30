@@ -98,6 +98,10 @@
   #brk-cc-{{ section.id }} .cc__cta span { transition: transform .25s; }
   #brk-cc-{{ section.id }} .cc__card:hover .cc__cta span { transform: translateX(4px); }
   #brk-cc-{{ section.id }} .cc__fill { display: none; }
+  {%- if s.columns_desktop >= 5 -%}
+  #brk-cc-{{ section.id }} .cc__name { font-size: clamp(22px, 1.9vw, 32px); }
+  #brk-cc-{{ section.id }} .cc__body { padding: 20px 18px 18px; }
+  {%- endif -%}
   #brk-cc-{{ section.id }} .cc__note { margin: 16px 0 0; text-align: center; }
   #brk-cc-{{ section.id }} .cc__note span {
     display: inline-block; padding: 4px 9px; border-radius: 3px;
@@ -150,8 +154,10 @@
   }
   #brk-cc-{{ section.id }} .cc__chips li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cc-cream); flex: none; }
   {%- comment -%} Topo destaque (página Black): faixa do rodapé escura e linha amarela antes do rodapé {%- endcomment -%}
+  {%- if template.name == 'page' -%}
   .shopify-section-group-footer-group .sec__icon-box { background: {{ s.bg_color }}; }
   .shopify-section-group-footer-group footer.footer { border-top: 3px solid {{ s.cream_color }}; }
+  {%- endif -%}
   #brk-cc-{{ section.id }} .cc__note span { background: none; border: 1px solid rgba(246,203,39,.45); color: var(--cc-cream); padding: 6px 12px; border-radius: 999px; }
   @media (max-width: 989px) {
     #brk-cc-{{ section.id }} { padding-top: 28px; }
@@ -166,9 +172,131 @@
     #brk-cc-{{ section.id }} .cc__chips li { padding: 6px 10px; font-size: 12px; }
   }
   {%- endif -%}
+  {%- if s.decor == 'natal' -%}
+  {%- comment -%} Decoração de Natal: vinheta verde, galhos de pinheiro nos cantos, luzes douradas (bokeh), brilhos caindo e bolas penduradas {%- endcomment -%}
+  #brk-cc-{{ section.id }} { --cc-deep: color-mix(in srgb, var(--cc-bg) 68%, #000); overflow: hidden; background: radial-gradient(ellipse 80% 55% at 50% 28%, color-mix(in srgb, var(--cc-bg) 70%, #3f8a68) 0%, transparent 70%), linear-gradient(180deg, var(--cc-bg) 0%, var(--cc-bg) 35%, var(--cc-deep) 100%); }
+  {%- if template.name == 'page' -%}
+  {%- comment -%} Página: a faixa antes do rodapé continua o verde escuro do fim da seção (sem "degrau") {%- endcomment -%}
+  .shopify-section-group-footer-group .sec__icon-box { background: color-mix(in srgb, {{ s.bg_color }} 68%, #000); }
+  {%- endif -%}
+  #brk-cc-{{ section.id }} .cc__wrap { position: relative; z-index: 2; }
+  #brk-cc-{{ section.id }} .xm { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  #brk-cc-{{ section.id }} .xm__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ s.bg_image_opacity | divided_by: 100.0 }}; }
+  #brk-cc-{{ section.id }} .xm__pine { position: absolute; width: clamp(200px, 27vw, 420px); height: clamp(200px, 27vw, 420px); filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); animation: xm-sway 9s ease-in-out infinite alternate; }
+  #brk-cc-{{ section.id }} .xm__pine svg { width: 100%; height: 100%; display: block; }
+  #brk-cc-{{ section.id }} .xm__pine--tl { top: -34px; left: -34px; transform-origin: 0 0; }
+  #brk-cc-{{ section.id }} .xm__pine--tr { top: -34px; right: -34px; transform-origin: 100% 0; animation-delay: -3s; }
+  #brk-cc-{{ section.id }} .xm__pine--tr svg { transform: scaleX(-1); }
+  #brk-cc-{{ section.id }} .xm__pine--bl { bottom: 0; left: -34px; transform-origin: 0 100%; animation-delay: -5s; opacity: .85; }
+  #brk-cc-{{ section.id }} .xm__pine--bl svg { transform: scaleY(-1); }
+  #brk-cc-{{ section.id }} .xm__pine--bl, #brk-cc-{{ section.id }} .xm__pine--br { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 45%); mask-image: linear-gradient(to top, transparent 0, #000 45%); }
+  #brk-cc-{{ section.id }} .xm__pine--br { bottom: 0; right: -34px; transform-origin: 100% 100%; animation-delay: -7s; opacity: .85; }
+  #brk-cc-{{ section.id }} .xm__pine--br svg { transform: scale(-1, -1); }
+  @keyframes xm-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+  #brk-cc-{{ section.id }} .xm__bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,150,.95) 0%, rgba(231,200,115,.55) 35%, rgba(231,200,115,0) 70%); filter: blur(1px); animation: xm-twinkle 4.5s ease-in-out infinite; }
+  @keyframes xm-twinkle { 0%, 100% { opacity: .18; transform: scale(.85); } 50% { opacity: .95; transform: scale(1.08); } }
+  #brk-cc-{{ section.id }} .xm__flake { position: absolute; top: -12px; border-radius: 50%; background: rgba(255,240,205,.85); box-shadow: 0 0 6px rgba(255,220,140,.8); animation: xm-fall linear infinite; }
+  @keyframes xm-fall { 0% { transform: translate3d(0, -20px, 0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .7; } 100% { transform: translate3d(var(--dx, 30px), var(--fall, 900px), 0); opacity: 0; } }
+  #brk-cc-{{ section.id }} .xm__ball { position: absolute; top: 0; width: 34px; transform-origin: 50% 0; animation: xm-swing 5s ease-in-out infinite alternate; }
+  #brk-cc-{{ section.id }} .xm__ball svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @keyframes xm-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  #brk-cc-{{ section.id }} .cc__eyebrow { color: var(--cc-cream); }
+  #brk-cc-{{ section.id }} .cc__eyebrow::before, #brk-cc-{{ section.id }} .cc__eyebrow::after { content: "✦"; width: auto; height: auto; background: none; opacity: .9; font-size: .9em; letter-spacing: 0; }
+  #brk-cc-{{ section.id }} .cc__title em {
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: linear-gradient(100deg, #b8892f 0%, #f3dc93 22%, #c9a24a 40%, #fff3c4 50%, #c9a24a 60%, #f3dc93 78%, #b8892f 100%);
+    background-size: 220% 100%; animation: xm-shine 6s linear infinite;
+  }
+  @keyframes xm-shine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  #brk-cc-{{ section.id }} .cc__sub { opacity: .85; }
+  #brk-cc-{{ section.id }} .cc__head { position: relative; margin-bottom: 22px; }
+  @media (max-width: 989px) { #brk-cc-{{ section.id }} .cc__head { margin-bottom: 18px; } }
+  #brk-cc-{{ section.id }} .cc__head::after { content: ""; display: block; width: 180px; height: 14px; margin: 10px auto 0; background: linear-gradient(90deg, transparent, var(--cc-cream) 30%, var(--cc-cream) 70%, transparent) center / 100% 1px no-repeat; -webkit-mask: radial-gradient(circle at 50% 50%, transparent 9px, #000 10px); mask: radial-gradient(circle at 50% 50%, transparent 9px, #000 10px); }
+  #brk-cc-{{ section.id }} .cc__head::before { content: "✦"; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); color: var(--cc-cream); font-size: 13px; line-height: 14px; }
+  #brk-cc-{{ section.id }} .cc__card { outline: 1px solid color-mix(in srgb, var(--cc-cream) 55%, transparent); outline-offset: -7px; box-shadow: 0 14px 34px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  #brk-cc-{{ section.id }} .cc__card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0,0,0,.45); }
+  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, rgba(6,28,20,0) 42%, rgba(6,28,20,.55) 68%, rgba(6,28,20,.94) 100%); }
+  #brk-cc-{{ section.id }} .cc__tag { top: 16px; left: 16px; background: linear-gradient(135deg, #b8892f, #f0d58a 50%, #c9a24a); color: #0d2e22; font-weight: 800; }
+  #brk-cc-{{ section.id }} .cc__chips li { border-color: color-mix(in srgb, var(--cc-cream) 50%, transparent); }
+  #brk-cc-{{ section.id }} .cc__note span { border-color: color-mix(in srgb, var(--cc-cream) 50%, transparent); }
+  #brk-cc-{{ section.id }} .cc__arrow { color: #0d2e22; }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} .xm__pine { width: 46vw; height: 46vw; }
+    #brk-cc-{{ section.id }} .xm__pine--tl, #brk-cc-{{ section.id }} .xm__pine--tr { top: -22px; }
+    #brk-cc-{{ section.id }} .xm__pine--tl { left: -22px; }
+    #brk-cc-{{ section.id }} .xm__pine--tr { right: -22px; }
+    #brk-cc-{{ section.id }} .xm__pine--bl, #brk-cc-{{ section.id }} .xm__pine--br { display: none; }
+    #brk-cc-{{ section.id }} .xm__ball { width: 24px; }
+    #brk-cc-{{ section.id }} .xm__bokeh { scale: .7; }
+    #brk-cc-{{ section.id }} .xm__ball--3, #brk-cc-{{ section.id }} .xm__ball--4 { display: none; }
+    /* Mobile: bolas mais à esquerda para não ficarem atrás do texto */
+    #brk-cc-{{ section.id }} .xm__ball--1 { left: 0% !important; }
+    #brk-cc-{{ section.id }} .xm__ball--2 { left: 6% !important; }
+    #brk-cc-{{ section.id }} .cc__card { outline-offset: -5px; }
+    #brk-cc-{{ section.id }} .cc__tag { top: 10px; left: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #brk-cc-{{ section.id }} .xm__pine, #brk-cc-{{ section.id }} .xm__bokeh, #brk-cc-{{ section.id }} .xm__ball, #brk-cc-{{ section.id }} .cc__title em { animation: none; }
+    #brk-cc-{{ section.id }} .xm__flake { display: none; }
+  }
+  {%- endif -%}
 </style>
 
-<section id="brk-cc-{{ section.id }}" class="brk-collection-cards">
+<section id="brk-cc-{{ section.id }}" class="brk-collection-cards{% if s.decor == 'natal' %} brk-collection-cards--natal{% endif %}">
+  {%- if s.decor == 'natal' -%}
+    {%- render 'brk-natal-pine' -%}
+    <div class="xm" aria-hidden="true">
+      {%- if s.bg_image != blank -%}
+        {{ s.bg_image | image_url: width: 2000 | image_tag: class: 'xm__img', loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.decor_pines -%}
+        <span class="xm__pine xm__pine--tl"><svg><use href="#brk-pine"/></svg></span>
+        <span class="xm__pine xm__pine--tr"><svg><use href="#brk-pine"/></svg></span>
+        <span class="xm__pine xm__pine--bl"><svg><use href="#brk-pine"/></svg></span>
+        <span class="xm__pine xm__pine--br"><svg><use href="#brk-pine"/></svg></span>
+      {%- endif -%}
+      {%- if s.decor_balls -%}
+        {%- assign xm_balls = '13,70,0|22,44,-1.6|78,56,-2.4|87,36,-0.8' | split: '|' -%}
+        {%- for b in xm_balls -%}
+          {%- assign bp = b | split: ',' -%}
+          {%- assign by = bp[1] | plus: 0 -%}
+          <span class="xm__ball xm__ball--{{ forloop.index }}" style="left: {{ bp[0] }}%; animation-delay: {{ bp[2] }}s;">
+            <svg viewBox="0 0 34 {{ by | plus: 40 }}">
+              <defs><radialGradient id="xmg-{{ section.id }}-{{ forloop.index }}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e2c06a"/><stop offset=".8" stop-color="#a87a26"/><stop offset="1" stop-color="#6e4c12"/></radialGradient></defs>
+              <line x1="17" y1="0" x2="17" y2="{{ by }}" stroke="{{ s.cream_color }}" stroke-width="1" opacity=".7"/>
+              <rect x="13" y="{{ by }}" width="8" height="6" rx="1.5" fill="#c9a24a"/>
+              <circle cx="17" cy="{{ by | plus: 22 }}" r="16" fill="url(#xmg-{{ section.id }}-{{ forloop.index }})"/>
+              <path d="M5 {{ by | plus: 20 }} Q17 {{ by | plus: 27 }} 29 {{ by | plus: 20 }}" stroke="#fff3c4" stroke-width="1" fill="none" opacity=".55"/>
+            </svg>
+          </span>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if s.decor_lights -%}
+        {%- for i in (1..40) -%}
+          {%- liquid
+            assign bx = i | times: 37 | modulo: 100
+            assign by = i | times: 53 | modulo: 100
+            assign bs = i | times: 13 | modulo: 26 | plus: 8
+            assign bd = i | times: 7 | modulo: 45 | divided_by: 10.0
+            assign bdur = i | modulo: 4 | plus: 3.5
+          -%}
+          <span class="xm__bokeh" data-xm-light style="left: {{ bx }}%; top: {{ by }}%; width: {{ bs }}px; height: {{ bs }}px; animation-delay: -{{ bd }}s; animation-duration: {{ bdur }}s;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if s.decor_snow -%}
+        {%- for i in (1..22) -%}
+          {%- liquid
+            assign fx = i | times: 41 | modulo: 100
+            assign fdur = i | times: 3 | modulo: 9 | plus: 11
+            assign fdel = i | times: 17 | modulo: 20
+            assign fdx = i | modulo: 5 | times: 18 | minus: 36
+            assign fsz = i | modulo: 3 | plus: 2
+          -%}
+          <span class="xm__flake" style="left: {{ fx }}%; width: {{ fsz }}px; height: {{ fsz }}px; animation-duration: {{ fdur }}s; animation-delay: -{{ fdel }}s; --dx: {{ fdx }}px; --fall: 1400px;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
   {%- if s.anchor != blank -%}<span id="{{ s.anchor | handleize }}" class="cc__anchor" aria-hidden="true"></span>{%- endif -%}
   <div class="cc__wrap">
     {%- if s.eyebrow != blank or s.title != blank or s.subtitle != blank or s.chips != blank -%}
@@ -247,6 +375,65 @@
     {%- if s.note != blank -%}<p class="cc__note"><span>{{ s.note | escape }}</span></p>{%- endif -%}
   </div>
 </section>
+{%- if s.decor == 'natal' and s.decor_lights -%}
+<script>
+  /* Natal: luzes (pisca-pisca) espalhadas pela área visível, nunca atrás de texto.
+     Luz atrás dos cards vai para o topo ou para a faixa de baixo; luz sobre um texto vai para um ponto livre ao lado.
+     Roda ao carregar e ao redimensionar. */
+  (function () {
+    var root = document.getElementById('brk-cc-{{ section.id }}');
+    if (!root) return;
+    function place() {
+      var box = root.getBoundingClientRect();
+      if (!box.width) return;
+      var texts = root.querySelectorAll('.cc__eyebrow, .cc__title, .cc__sub, .cc__chips li, .cc__note span');
+      var rects = [];
+      texts.forEach(function (t) {
+        var r = t.getBoundingClientRect();
+        if (r.width) rects.push({ l: r.left - box.left - 8, r: r.right - box.left + 8, t: r.top - box.top - 6, b: r.bottom - box.top + 6 });
+      });
+      var stage = root.querySelector('.cc__stage');
+      var st = stage ? stage.getBoundingClientRect() : null;
+      var stTop = st ? st.top - box.top : box.height;
+      var stBot = st ? st.bottom - box.top : box.height;
+      root.querySelectorAll('[data-xm-light]').forEach(function (el, idx) {
+        /* Posição "aleatória" estável por luz (sem padrão em fileiras) */
+        function h(n) { var x = Math.sin(n) * 43758.5453; return x - Math.floor(x); }
+        var ox = h(idx * 12.9898 + 1.1), oy = h(idx * 78.233 + 4.7);
+        var size = el.offsetWidth * (parseFloat(getComputedStyle(el).scale) || 1), half = size / 2;
+        var cx = ox * box.width;
+        /* Atrás dos cards a luz não aparece: leva para o topo (onde está o texto) ou para a faixa de baixo, espalhada */
+        var below = box.height - stBot;
+        var stL = st ? st.left - box.left : 0, stR = st ? st.right - box.left : box.width;
+        var cy = oy * box.height;
+        var behindCards = cx + half > stL && cx - half < stR && cy + half > stTop && cy - half < stBot;
+        if (behindCards) {
+          if (below > 40 && idx % 4 === 3) cy = stBot + half + oy * Math.max(below - size, 1);
+          else cy = half + oy * Math.max(stTop - size, 1);
+        }
+        /* Pseudo-aleatório estável por luz, para espalhar quem sai de trás do texto */
+        var rnd = h(idx * 39.425 + 2.3);
+        for (var pass = 0; pass < 3; pass++) for (var k = 0; k < rects.length; k++) {
+          var q = rects[k];
+          if (cx + half > q.l && cx - half < q.r && cy + half > q.t && cy - half < q.b) {
+            var leftRoom = q.l - size - 2, rightRoom = box.width - q.r - size - 2;
+            var goLeft = idx % 2 === 0 ? leftRoom > 0 : rightRoom <= 0;
+            cx = goLeft ? half + rnd * Math.max(leftRoom, 0) : q.r + half + 2 + rnd * Math.max(rightRoom, 0);
+          }
+        }
+        /* Sempre inteira dentro da seção (nada cortado nas bordas/rodapé) */
+        cx = Math.min(Math.max(cx, half + 2), box.width - half - 2);
+        cy = Math.min(Math.max(cy, half + 2), box.height - half - 2);
+        el.style.left = ((cx - el.offsetWidth / 2) / box.width * 100) + '%';
+        el.style.top = ((cy - el.offsetHeight / 2) / box.height * 100) + '%';
+      });
+    }
+    if (document.readyState === 'complete') place(); else window.addEventListener('load', place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(place, 150); });
+  })();
+</script>
+{%- endif -%}
 <script>
   (function () {
     var root = document.getElementById('brk-cc-{{ section.id }}');
@@ -304,6 +491,14 @@
     { "type": "image_picker", "id": "fill_image", "label": "Imagem", "info": "Aparece depois do último card, só na grade do mobile. Use quando sobrar um espaço vazio." },
     { "type": "url", "id": "fill_link", "label": "Link da imagem" },
     { "type": "color", "id": "fill_bg", "label": "Fundo atrás da imagem", "default": "#111214" },
+    { "type": "header", "content": "Decoração" },
+    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (verde e dourado)" } ] },
+    { "type": "checkbox", "id": "decor_pines", "label": "Galhos de pinheiro nos cantos", "default": true },
+    { "type": "checkbox", "id": "decor_lights", "label": "Luzes douradas piscando", "default": true },
+    { "type": "checkbox", "id": "decor_snow", "label": "Brilhos caindo", "default": true },
+    { "type": "checkbox", "id": "decor_balls", "label": "Bolas de Natal penduradas", "default": true },
+    { "type": "image_picker", "id": "bg_image", "label": "Imagem de fundo (opcional)", "info": "Fica atrás da decoração. Ideal: foto escura (ex.: pinheiros com luzes)." },
+    { "type": "range", "id": "bg_image_opacity", "label": "Opacidade da imagem", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 60 },
     { "type": "header", "content": "Cores e espaçamento" },
     { "type": "color", "id": "bg_color", "label": "Fundo", "default": "#ffffff" },
     { "type": "color", "id": "text_color", "label": "Texto", "default": "#111214" },
