@@ -409,6 +409,20 @@
             "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Feminino"
           }
         },
+        "card_infantil": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
+            "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
+            "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "title": "Infantil",
+            "tag": "",
+            "link": ""
+          }
+        },
         "card_country_masc": {
           "type": "collection_card",
           "settings": {
@@ -506,20 +520,6 @@
             "tag": "",
             "link": ""
           }
-        },
-        "card_infantil": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
-            "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
-            "photo_index": 1,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 40,
-            "title": "Infantil",
-            "tag": "",
-            "link": ""
-          }
         }
       },
       "block_order": [
@@ -541,33 +541,33 @@
         "title": "Presentes com <em>20% OFF</em>",
         "subtitle": "Tudo à pronta entrega.",
         "chips": "",
+        "head_style": "hero",
         "default_tag": "",
         "cta": "Ver presentes",
         "link_sort": "best-selling",
         "note": "Desconto aplicado automaticamente no carrinho.",
+        "layout": "carousel",
+        "columns_mobile": "2",
+        "height_mobile_grid": 34,
+        "columns_desktop": 4,
+        "mobile_card_width": 72,
         "full_width": true,
+        "height_desktop": 60,
+        "height_mobile": 50,
         "radius": 6,
         "gap": 10,
         "fill_link": "",
         "fill_bg": "#0f3b2c",
-        "bg_color": "#0f3b2c",
-        "text_color": "#f7f1e1",
-        "accent_color": "#0b2e22",
-        "cream_color": "#d9b45a",
         "decor": "natal",
         "decor_pines": true,
         "decor_lights": true,
         "decor_snow": true,
         "decor_balls": true,
         "bg_image_opacity": 60,
-        "head_style": "hero",
-        "layout": "carousel",
-        "columns_mobile": "2",
-        "height_mobile_grid": 34,
-        "columns_desktop": 4,
-        "mobile_card_width": 72,
-        "height_desktop": 60,
-        "height_mobile": 50,
+        "bg_color": "#0f3b2c",
+        "text_color": "#f7f1e1",
+        "accent_color": "#0b2e22",
+        "cream_color": "#d9b45a",
         "padding_top": 72,
         "padding_bottom": 36
       }
