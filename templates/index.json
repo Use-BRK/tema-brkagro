@@ -383,8 +383,7 @@
       "blocks": {
         "card_pronta_masc": {
           "type": "collection_card",
-          "disabled": true,
-      "settings": {
+          "settings": {
             "collection": "envios-imediatos",
             "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
             "photo_index": 1,
@@ -535,6 +534,7 @@
         "card_oculos",
         "card_copos"
       ],
+      "disabled": true,
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
