@@ -536,9 +536,9 @@
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
-        "title": "Presentes com <em>20% OFF</em>",
-        "subtitle": "Tudo à pronta entrega.",
-        "chips": "",
+        "title": "&nbsp;Seu Natal com <em>mais vantagens</em>&nbsp;",
+        "subtitle": "Tudo à pronta entrega, com envio rápido pra você.",
+        "chips": "Frete grátis a partir de R$150",
         "head_style": "hero",
         "default_tag": "",
         "cta": "Ver presentes",
