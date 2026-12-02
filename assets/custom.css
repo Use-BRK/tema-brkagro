@@ -1829,3 +1829,24 @@ product-addons[data-custom-class="size_chart"]:focus-visible {
 .navigation__menu-content .horizontal-list:has(> .brk-menu-promo-li) a[href*="/pages/monte-seu-kit"]:hover > span:not(.menu_label) {
   display: inline; padding: 0; border-radius: 0; background: none; color: inherit; font-weight: inherit; box-shadow: none;
 }
+
+/* Gaveta mobile: "Monte seu kit" vai para o fim da lista (o Especial de Natal continua no topo) */
+.mobile-menu-drawer .mmd-acc { display: flex; flex-direction: column; }
+.mobile-menu-drawer .mmd-acc > li:has(> a[href*="/pages/monte-seu-kit"]) { order: 99; }
+
+/* Menu: balãozinho vermelho com 🎁 no item do Especial de Natal */
+.navigation__menu-content .brk-menu-promo > span { position: relative; }
+.navigation__menu-content .brk-menu-promo > span::after {
+  content: "🎁"; position: absolute; top: -11px; right: -11px; width: 25px; height: 25px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 14px; line-height: 1; background: #a8101a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25); animation: brk-gift-pop 2.6s ease-in-out infinite;
+}
+.mobile-menu-drawer .mmd-promo .mmd-promo__tag {
+  width: 27px; height: 27px; padding: 0 !important; border-radius: 50%; display: grid; place-items: center;
+  background: #a8101a !important; font-size: 15px; letter-spacing: 0; line-height: 1;
+  box-shadow: none; animation: brk-gift-pop 2.6s ease-in-out infinite;
+}
+@keyframes brk-gift-pop { 0%, 80%, 100% { transform: scale(1) rotate(0); } 86% { transform: scale(1.15) rotate(-10deg); } 92% { transform: scale(1.05) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .navigation__menu-content .brk-menu-promo > span::after, .mobile-menu-drawer .mmd-promo .mmd-promo__tag { animation: none; }
+}

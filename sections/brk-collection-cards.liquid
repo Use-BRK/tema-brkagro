@@ -193,8 +193,8 @@
   #brk-cc-{{ section.id }} .xm__pine--br { bottom: 0; right: -34px; transform-origin: 100% 100%; animation-delay: -7s; opacity: .85; }
   #brk-cc-{{ section.id }} .xm__pine--br svg { transform: scale(-1, -1); }
   @keyframes xm-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
-  #brk-cc-{{ section.id }} .xm__bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,150,.95) 0%, rgba(231,200,115,.55) 35%, rgba(231,200,115,0) 70%); filter: blur(1px); animation: xm-twinkle 4.5s ease-in-out infinite; }
-  @keyframes xm-twinkle { 0%, 100% { opacity: .18; transform: scale(.85); } 50% { opacity: .95; transform: scale(1.08); } }
+  #brk-cc-{{ section.id }} .xm__bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,180,.9) 0%, rgba(231,200,115,.4) 32%, rgba(231,200,115,0) 68%); filter: blur(.5px); animation: xm-twinkle 4.5s ease-in-out infinite; }
+  @keyframes xm-twinkle { 0%, 100% { opacity: .12; transform: scale(.9); } 50% { opacity: .75; transform: scale(1.04); } }
   #brk-cc-{{ section.id }} .xm__flake { position: absolute; top: -12px; border-radius: 50%; background: rgba(255,240,205,.85); box-shadow: 0 0 6px rgba(255,220,140,.8); animation: xm-fall linear infinite; }
   @keyframes xm-fall { 0% { transform: translate3d(0, -20px, 0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .7; } 100% { transform: translate3d(var(--dx, 30px), var(--fall, 900px), 0); opacity: 0; } }
   #brk-cc-{{ section.id }} .xm__ball { position: absolute; top: 0; width: 34px; transform-origin: 50% 0; animation: xm-swing 5s ease-in-out infinite alternate; }
@@ -209,6 +209,28 @@
   }
   @keyframes xm-shine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
   #brk-cc-{{ section.id }} .cc__sub { opacity: .85; }
+  /* Título: destaque dourado em linha própria; padding embaixo para o gradiente não cortar descendentes (g, p) */
+  /* Textos em 1 linha sempre que couber; se quebrar, balanceado (sem palavra sozinha na última linha) */
+  #brk-cc-{{ section.id }} .cc__title, #brk-cc-{{ section.id }} .cc__sub, #brk-cc-{{ section.id }} .cc__eyebrow, #brk-cc-{{ section.id }} .cc__name { text-wrap: balance; }
+  #brk-cc-{{ section.id }} .cc__sub { max-width: none; white-space: nowrap; }
+  /* Título em 2 linhas equilibradas: "Seu Natal com" / "mais vantagens" (dourado), mesmo corpo e respiro uniforme */
+  #brk-cc-{{ section.id }} .cc__title { line-height: 1.04; }
+  #brk-cc-{{ section.id }} .cc__title em { display: block; font-size: 1.08em; padding: .02em .04em .16em; margin: .02em 0 -.16em; line-height: 1; white-space: nowrap; }
+  #brk-cc-{{ section.id }} .cc__eyebrow { margin-bottom: 18px; }
+  #brk-cc-{{ section.id }} .cc__sub { margin-top: 18px; }
+  #brk-cc-{{ section.id }} .cc__chips { margin-top: 18px; }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} .cc__title { font-size: clamp(28px, 9.6vw, 44px); line-height: 1.04; letter-spacing: -0.03em; }
+    #brk-cc-{{ section.id }} .cc__title em { font-size: 1.04em; margin-top: .02em; }
+    #brk-cc-{{ section.id }} .cc__eyebrow { margin-bottom: 14px; }
+    #brk-cc-{{ section.id }} .cc__sub { margin-top: 14px; }
+    #brk-cc-{{ section.id }} .cc__chips { margin-top: 14px; }
+    #brk-cc-{{ section.id }} .cc__sub { font-size: clamp(11px, 3.5vw, 15px); letter-spacing: -0.005em; }
+    #brk-cc-{{ section.id }} .cc__chips { flex-wrap: wrap; gap: 6px; }
+    #brk-cc-{{ section.id }} .cc__chips li { padding: 5px 8px; font-size: clamp(10px, 2.95vw, 11px); white-space: nowrap; gap: 5px; }
+    #brk-cc-{{ section.id }} .cc__chips li::before { width: 5px; height: 5px; }
+    #brk-cc-{{ section.id }} .cc__note span { border: 0; padding: 0; font-size: 11.5px; line-height: 1.4; opacity: .85; }
+  }
   #brk-cc-{{ section.id }} .cc__head { position: relative; margin-bottom: 22px; }
   @media (max-width: 989px) { #brk-cc-{{ section.id }} .cc__head { margin-bottom: 18px; } }
   #brk-cc-{{ section.id }} .cc__head::after { content: ""; display: block; width: 180px; height: 14px; margin: 10px auto 0; background: linear-gradient(90deg, transparent, var(--cc-cream) 30%, var(--cc-cream) 70%, transparent) center / 100% 1px no-repeat; -webkit-mask: radial-gradient(circle at 50% 50%, transparent 9px, #000 10px); mask: radial-gradient(circle at 50% 50%, transparent 9px, #000 10px); }
@@ -276,7 +298,7 @@
           {%- liquid
             assign bx = i | times: 37 | modulo: 100
             assign by = i | times: 53 | modulo: 100
-            assign bs = i | times: 13 | modulo: 26 | plus: 8
+            assign bs = i | times: 7 | modulo: 12 | plus: 5
             assign bd = i | times: 7 | modulo: 45 | divided_by: 10.0
             assign bdur = i | modulo: 4 | plus: 3.5
           -%}
@@ -388,42 +410,43 @@
       if (!box.width) return;
       var texts = root.querySelectorAll('.cc__eyebrow, .cc__title, .cc__sub, .cc__chips li, .cc__note span');
       var rects = [];
+      /* Usa as linhas reais do texto (não o bloco inteiro), para as luzes poderem ficar ao lado do título */
       texts.forEach(function (t) {
-        var r = t.getBoundingClientRect();
-        if (r.width) rects.push({ l: r.left - box.left - 8, r: r.right - box.left + 8, t: r.top - box.top - 6, b: r.bottom - box.top + 6 });
+        var rg = document.createRange(); rg.selectNodeContents(t);
+        var list = rg.getClientRects();
+        if (!list.length) list = [t.getBoundingClientRect()];
+        for (var n = 0; n < list.length; n++) { var r = list[n]; if (r.width) rects.push({ l: r.left - box.left - 14, r: r.right - box.left + 14, t: r.top - box.top - 8, b: r.bottom - box.top + 8 }); }
       });
       var stage = root.querySelector('.cc__stage');
       var st = stage ? stage.getBoundingClientRect() : null;
       var stTop = st ? st.top - box.top : box.height;
       var stBot = st ? st.bottom - box.top : box.height;
+      /* Áreas livres: faixa acima dos cards (fora do texto) e faixa abaixo dos cards (fora da observação) */
+      var placed = [];
+      function h(n) { var x = Math.sin(n) * 43758.5453; return x - Math.floor(x); }
+      function hitsText(cx, cy, half) {
+        for (var k = 0; k < rects.length; k++) { var q = rects[k]; if (cx + half > q.l && cx - half < q.r && cy + half > q.t && cy - half < q.b) return true; }
+        return false;
+      }
+      function tooClose(cx, cy, size) {
+        for (var k = 0; k < placed.length; k++) { var p = placed[k]; var dx = p.x - cx, dy = p.y - cy, min = (p.s + size) / 2 + 14; if (dx * dx + dy * dy < min * min) return true; }
+        return false;
+      }
+      var below = box.height - stBot;
       root.querySelectorAll('[data-xm-light]').forEach(function (el, idx) {
-        /* Posição "aleatória" estável por luz (sem padrão em fileiras) */
-        function h(n) { var x = Math.sin(n) * 43758.5453; return x - Math.floor(x); }
-        var ox = h(idx * 12.9898 + 1.1), oy = h(idx * 78.233 + 4.7);
         var size = el.offsetWidth * (parseFloat(getComputedStyle(el).scale) || 1), half = size / 2;
-        var cx = ox * box.width;
-        /* Atrás dos cards a luz não aparece: leva para o topo (onde está o texto) ou para a faixa de baixo, espalhada */
-        var below = box.height - stBot;
-        var stL = st ? st.left - box.left : 0, stR = st ? st.right - box.left : box.width;
-        var cy = oy * box.height;
-        var behindCards = cx + half > stL && cx - half < stR && cy + half > stTop && cy - half < stBot;
-        if (behindCards) {
-          if (below > 40 && idx % 4 === 3) cy = stBot + half + oy * Math.max(below - size, 1);
-          else cy = half + oy * Math.max(stTop - size, 1);
+        var ok = false, cx = 0, cy = 0;
+        /* Tenta várias posições estáveis (mesma luz cai sempre no mesmo lugar); 1 em 4 vai para a faixa de baixo */
+        for (var tryN = 0; tryN < 24 && !ok; tryN++) {
+          var ox = h(idx * 12.9898 + tryN * 7.31 + 1.1), oy = h(idx * 78.233 + tryN * 3.17 + 4.7);
+          var useBelow = below > size + 12 && (idx % 4 === 3);
+          cx = half + 4 + ox * (box.width - size - 8);
+          cy = useBelow ? stBot + half + 4 + oy * Math.max(below - size - 8, 1) : half + 4 + oy * Math.max(stTop - size - 8, 1);
+          ok = !hitsText(cx, cy, half) && !tooClose(cx, cy, size);
         }
-        /* Pseudo-aleatório estável por luz, para espalhar quem sai de trás do texto */
-        var rnd = h(idx * 39.425 + 2.3);
-        for (var pass = 0; pass < 3; pass++) for (var k = 0; k < rects.length; k++) {
-          var q = rects[k];
-          if (cx + half > q.l && cx - half < q.r && cy + half > q.t && cy - half < q.b) {
-            var leftRoom = q.l - size - 2, rightRoom = box.width - q.r - size - 2;
-            var goLeft = idx % 2 === 0 ? leftRoom > 0 : rightRoom <= 0;
-            cx = goLeft ? half + rnd * Math.max(leftRoom, 0) : q.r + half + 2 + rnd * Math.max(rightRoom, 0);
-          }
-        }
-        /* Sempre inteira dentro da seção (nada cortado nas bordas/rodapé) */
-        cx = Math.min(Math.max(cx, half + 2), box.width - half - 2);
-        cy = Math.min(Math.max(cy, half + 2), box.height - half - 2);
+        if (!ok) { el.style.display = 'none'; return; }
+        el.style.display = '';
+        placed.push({ x: cx, y: cy, s: size });
         el.style.left = ((cx - el.offsetWidth / 2) / box.width * 100) + '%';
         el.style.top = ((cy - el.offsetHeight / 2) / box.height * 100) + '%';
       });

@@ -472,8 +472,8 @@
             "photo_product": "botina-masculina-brk-agro-couro-legitimo-chocolate",
             "photo_index": 3,
             "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
+            "focus_x": 100,
+            "focus_y": 100,
             "title": "Botinas",
             "tag": "",
             "link": ""
@@ -507,6 +507,34 @@
             "link": ""
           }
         },
+        "card_chapeus": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "chapeus-importados",
+            "photo_product": "chapeu-american-hat-bozeman-cream",
+            "photo_index": 10,
+            "zoom": 125,
+            "focus_x": 42,
+            "focus_y": 0,
+            "title": "Chapéus Importados",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_facas": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "facas-de-churrasco",
+            "photo_product": "faca-brk-curva-nelore-cabo-madeira-com-bainha-de-couro-caramelo-para-cinto",
+            "photo_index": 2,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "title": "Facas",
+            "tag": "",
+            "link": ""
+          }
+        },
         "card_copos": {
           "type": "collection_card",
           "settings": {
@@ -531,21 +559,22 @@
         "card_calcas",
         "card_botinas",
         "card_bones",
+        "card_chapeus",
         "card_oculos",
+        "card_facas",
         "card_copos"
       ],
-      "disabled": true,
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
-        "title": "Presentes com <em>20% OFF</em>",
-        "subtitle": "Tudo à pronta entrega.",
-        "chips": "",
+        "title": "Seu Natal com <em>mais vantagens</em>",
+        "subtitle": "Tudo à pronta entrega, com envio rápido pra você.",
+        "chips": "Frete grátis a partir de R$150",
         "head_style": "hero",
         "default_tag": "",
-        "cta": "Ver presentes",
+        "cta": "Aproveite agora",
         "link_sort": "best-selling",
-        "note": "Desconto aplicado automaticamente no carrinho.",
+        "note": "",
         "layout": "carousel",
         "columns_mobile": "2",
         "height_mobile_grid": 34,
@@ -964,8 +993,8 @@
           "settings": {
             "icon_svg": "truck",
             "custom_svg": "",
-            "heading": "Frete Fixo",
-            "description": "<p><strong>Frete fixo</strong> para todo o Brasil por apenas <strong>R$9,90! </strong>Entrega rápida BRK</p>"
+            "heading": "Frete Grátis",
+            "description": "<p><strong>Frete grátis</strong> para todo o Brasil nas compras <strong>a partir de R$150!</strong> Entrega rápida BRK</p>"
           }
         },
         "icon_box_bDntUA": {
