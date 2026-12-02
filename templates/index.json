@@ -533,7 +533,6 @@
         "card_oculos",
         "card_copos"
       ],
-      "disabled": true,
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
