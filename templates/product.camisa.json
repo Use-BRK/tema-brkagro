@@ -271,7 +271,7 @@
           "blocks": {}
         },
         "frete_no_produto_shipping_calc_mfbXjr": {
-          "type": "shopify://apps/frete-no-produto/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
+          "type": "shopify://apps/frete-produto-upsell-carrinho/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
           "disabled": true,
           "settings": {
             "shipping_calculator": true,

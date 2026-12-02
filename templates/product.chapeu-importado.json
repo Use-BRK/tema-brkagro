@@ -334,7 +334,7 @@
           "blocks": {}
         },
         "frete_no_produto_shipping_calc_mfbXjr": {
-          "type": "shopify://apps/frete-no-produto/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
+          "type": "shopify://apps/frete-produto-upsell-carrinho/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
           "disabled": true,
           "settings": {
             "shipping_calculator": true,
@@ -452,6 +452,10 @@
         "brk_premium_style": true,
         "brk_premium_gap": 28,
         "brk_premium_gap_sm": 14,
+        "brk_header_style": true,
+        "brk_header_scheme": "scheme-0f294b-chapeus-importados",
+        "brk_topbar_scheme": "scheme-ffffff-chapeus-topbar",
+        "brk_header_logo_color": "text",
         "enable_sticky_content_on_desktop": true,
         "enable_skeleton_loading": false,
         "desktop_media_width": 50,
@@ -472,11 +476,7 @@
         "mobile_media_layout": "carousel",
         "padding_top": 28,
         "padding_bottom": 28,
-        "reset_spacing": true,
-        "brk_header_style": true,
-        "brk_header_scheme": "scheme-0f294b-chapeus-importados",
-        "brk_topbar_scheme": "scheme-ffffff-chapeus-topbar",
-        "brk_header_logo_color": "text"
+        "reset_spacing": true
       }
     },
     "brk_brand_story": {

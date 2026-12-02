@@ -253,7 +253,7 @@
           "blocks": {}
         },
         "frete_no_produto_shipping_calc_mfbXjr": {
-          "type": "shopify://apps/frete-no-produto/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
+          "type": "shopify://apps/frete-produto-upsell-carrinho/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
           "disabled": true,
           "settings": {
             "shipping_calculator": true,
@@ -876,12 +876,12 @@
           "type": "tile",
           "settings": {
             "image": "shopify://shop_images/botina-fem-faixa-dia.jpg",
-            "desktop_width": 175,
-            "mobile_featured": true,
             "image_position": 0,
             "mf_image": "",
             "image_focal": "object-position: center center;",
             "show_mobile": true,
+            "mobile_featured": true,
+            "desktop_width": 175,
             "label_small": "",
             "label_large": ""
           }
@@ -937,6 +937,8 @@
         "text_color": "#505050",
         "eyebrow": "BRK AGRO",
         "heading": "Botinas",
+        "heading_uppercase": false,
+        "accent_scale": 190,
         "text": "<p>A coleção de Botinas BRK Agro combina resistência, conforto e autenticidade para quem vive a essência do campo. Com design inspirado no estilo country, são perfeitas para acompanhar a rotina de quem valoriza qualidade e personalidade em cada detalhe.</p><p>Do trabalho no campo aos momentos de lazer, nossas botinas oferecem versatilidade e estilo para diferentes ocasiões. Feitas para quem carrega o orgulho de ser agro em cada passo.</p>",
         "accent_font": "mona_sans_n7",
         "label_font": "noto_serif_n7",
@@ -952,9 +954,7 @@
         "mf_heading": "",
         "mf_text": "",
         "padding_top": 36,
-        "padding_bottom": 24,
-        "heading_uppercase": false,
-        "accent_scale": 190
+        "padding_bottom": 24
       }
     },
     "brk_cards": {

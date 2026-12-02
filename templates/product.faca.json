@@ -116,6 +116,7 @@
         "product_custom_name_button_ya3Yfz": {
           "type": "_product-custom-name-button",
           "name": "Botão nome na camisa",
+          "disabled": true,
           "settings": {
             "enable_button": true,
             "button_mode": "personalization",
@@ -128,8 +129,7 @@
               "camisas-uv50-masculinas"
             ]
           },
-          "blocks": {},
-          "disabled": true
+          "blocks": {}
         },
         "product_whatsapp_cta_QD4eY3": {
           "type": "_product-whatsapp-cta",
@@ -292,7 +292,7 @@
           "blocks": {}
         },
         "frete_no_produto_shipping_calc_mfbXjr": {
-          "type": "shopify://apps/frete-no-produto/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
+          "type": "shopify://apps/frete-produto-upsell-carrinho/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
           "disabled": true,
           "settings": {
             "shipping_calculator": true,
@@ -748,6 +748,7 @@
     },
     "custom_liquid_gbRHwy": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "Descrição Produto",
       "settings": {
         "section_width": "container",
@@ -756,8 +757,7 @@
         "padding_top": 15,
         "padding_bottom": 15,
         "reset_spacing": true
-      },
-      "disabled": true
+      }
     }
   },
   "order": [
