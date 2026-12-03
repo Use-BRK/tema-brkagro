@@ -16,8 +16,8 @@
           "type": "slider_item",
           "name": "Natal BRK",
           "settings": {
-            "image": "shopify://shop_images/Especial_de_Natal_com_Frete_Gratis.png",
-            "image_mobile": "shopify://shop_images/Especial_de_Natal__Frete_Gratis.png",
+            "image": "shopify://shop_images/Banner_de_Natal_91667154-6d2e-4cbf-97ef-25713ffeb8fa.png",
+            "image_mobile": "shopify://shop_images/Banner_Mobile_01f1a16d-b1d8-478e-b635-ea643c7c7693.png",
             "overlay_opacity": 0,
             "link_banner": "shopify://pages/especial-de-natal",
             "slider_effect": "fade-in-right",
