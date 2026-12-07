@@ -879,7 +879,7 @@
           "type": "collection",
           "settings": {
             "collection": "botinas-masculinas",
-            "link": "",
+            "link": "shopify://collections/botinas-masculinas",
             "collection_title": "Masculinas"
           }
         },
@@ -887,7 +887,7 @@
           "type": "collection",
           "settings": {
             "collection": "botinas-femininas",
-            "link": "",
+            "link": "shopify://collections/botinas-femininas",
             "collection_title": "Femininas"
           }
         },
