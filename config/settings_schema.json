@@ -45,7 +45,7 @@
         "type": "text",
         "id": "cnm_cart_collections",
         "label": "Collections aptas (handles, separados por vírgula)",
-        "default": "camisas-uv50-femininas,camisas-uv50-masculinas,agro-kids",
+        "default": "camisas-uv50-femininas,camisas-uv50-masculinas,agro-kids,verao-2027",
         "info": "Mesmas collections do bloco \"Botão nome na camisa\" da página do produto."
       },
       {

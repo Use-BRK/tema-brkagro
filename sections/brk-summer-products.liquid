@@ -1,0 +1,285 @@
+{%- comment -%}
+  BRK Verão — produtos da coleção em grade, com botão "Ver mais", com filtro por público (tags Masculino / Feminino / Infantil).
+  Card próprio: foto em quadro fixo (fotos 4:5 e 1:1 ficam do mesmo tamanho), nome curto em até 2 linhas, preço e parcelas.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign col = collections[s.collection]
+  if col == blank and collection != blank
+    assign col = collection
+  endif
+-%}
+<style>
+  #brk-sp-{{ section.id }} {
+    --sp-accent: {{ s.accent_color }};
+    --sp-cols: {{ s.columns_desktop }};
+    background: {{ s.bg_color }}; color: {{ s.text_color }};
+    padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px;
+  }
+  #brk-sp-{{ section.id }} .sp__wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  #brk-sp-{{ section.id }} .sp__head { text-align: center; margin: 0 auto 24px; max-width: 720px; }
+  #brk-sp-{{ section.id }} .sp__title {
+    margin: 0; color: {{ s.text_color }};
+    font-family: var(--heading-font, inherit); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em;
+  }
+  #brk-sp-{{ section.id }} .sp__sub { margin: 10px auto 0; font-size: 15px; line-height: 1.55; opacity: .7; text-wrap: balance; }
+  #brk-sp-{{ section.id }} .sp__tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; padding: 0; list-style: none; }
+  #brk-sp-{{ section.id }} .sp__tab {
+    min-height: 40px; padding: 0 20px; border-radius: 999px; cursor: pointer;
+    border: 1px solid #e3e3e3; background: #fff; color: {{ s.text_color }};
+    font: inherit; font-size: 14px; font-weight: 500; line-height: 1;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  #brk-sp-{{ section.id }} .sp__tab:hover { border-color: var(--sp-accent); }
+  #brk-sp-{{ section.id }} .sp__tab[aria-pressed="true"] { background: var(--sp-accent); border-color: var(--sp-accent); color: #fff; }
+  #brk-sp-{{ section.id }} .sp__tab small { margin-left: 6px; font-size: 12px; opacity: .6; }
+  #brk-sp-{{ section.id }} .sp__grid {
+    display: grid; grid-template-columns: repeat(var(--sp-cols), minmax(0, 1fr)); gap: 40px 20px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  #brk-sp-{{ section.id }} .sp__item[hidden] { display: none; }
+  #brk-sp-{{ section.id }} .sp__card { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+  #brk-sp-{{ section.id }} .sp__media {
+    position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 4px; background: {{ s.media_bg }};
+  }
+  #brk-sp-{{ section.id }} .sp__media img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: darken;
+    transition: transform .5s ease;
+  }
+  #brk-sp-{{ section.id }} .sp__media .sp__img1,
+  #brk-sp-{{ section.id }} .sp__media .sp__img2 { transition: opacity .4s ease, transform .5s ease; }
+  #brk-sp-{{ section.id }} .sp__media .sp__img2 { opacity: 0; }
+  @media (hover: hover) {
+    #brk-sp-{{ section.id }} .sp__card:hover .sp__media img { transform: scale(1.03); }
+    #brk-sp-{{ section.id }} .sp__card:hover .sp__img2 { opacity: 1; }
+    /* a 2ª foto pode ser PNG com fundo transparente: a 1ª sai para não aparecer por baixo */
+    #brk-sp-{{ section.id }} .sp__card:hover .sp__img1 { opacity: 0; }
+  }
+  #brk-sp-{{ section.id }} .sp__badge {
+    position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 7px; border-radius: 2px;
+    background: rgba(255,255,255,.92); color: #111111; font-size: 9.5px; font-weight: 600; line-height: 1; letter-spacing: .1em; text-transform: uppercase;
+  }
+  #brk-sp-{{ section.id }} .sp__info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; text-align: center; }
+  #brk-sp-{{ section.id }} .sp__name {
+    margin: 0; font-size: 15px; line-height: 1.35; font-weight: 500; color: {{ s.text_color }};
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-wrap: balance;
+  }
+  #brk-sp-{{ section.id }} .sp__price { margin-top: auto; padding-top: 4px; font-size: 18px; line-height: 1.2; font-weight: 700; color: var(--sp-accent); }
+  #brk-sp-{{ section.id }} .sp__price s { margin-right: 6px; font-size: 13px; font-weight: 400; color: #8a8a8a; }
+  #brk-sp-{{ section.id }} .sp__inst { font-size: 12.5px; line-height: 1.4; opacity: .6; }
+  #brk-sp-{{ section.id }} .sp__more { display: flex; justify-content: center; margin-top: 48px; }
+  #brk-sp-{{ section.id }} .sp__more[hidden] { display: none; }
+  #brk-sp-{{ section.id }} .sp__more-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 40px; border-radius: 999px; cursor: pointer;
+    border: 0; background: var(--sp-accent); color: #fff; font: inherit; font-size: 15px; font-weight: 600; line-height: 1; text-decoration: none;
+    transition: filter .2s ease;
+  }
+  #brk-sp-{{ section.id }} .sp__more-btn:hover { filter: brightness(.88); }
+  #brk-sp-{{ section.id }} .sp__soldout { font-size: 12.5px; font-weight: 600; opacity: .6; }
+  @media (max-width: 989px) {
+    #brk-sp-{{ section.id }} .sp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 749px) {
+    #brk-sp-{{ section.id }} { padding-top: {{ s.padding_top_mobile }}px; padding-bottom: {{ s.padding_bottom_mobile }}px; }
+    #brk-sp-{{ section.id }} .sp__wrap { padding: 0 16px; }
+    #brk-sp-{{ section.id }} .sp__head { margin-bottom: 20px; }
+    #brk-sp-{{ section.id }} .sp__tabs { flex-wrap: wrap; justify-content: center; gap: 6px; overflow: visible; margin: 0 0 28px; padding: 0; }
+    #brk-sp-{{ section.id }} .sp__tab { flex: 1 1 0; min-width: 0; max-width: 140px; min-height: 38px; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+    #brk-sp-{{ section.id }} .sp__tab small { margin-left: 4px; font-size: 11px; }
+    #brk-sp-{{ section.id }} .sp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+    #brk-sp-{{ section.id }} .sp__info { gap: 5px; padding-top: 12px; }
+    #brk-sp-{{ section.id }} .sp__name { font-size: 13.5px; }
+    #brk-sp-{{ section.id }} .sp__price { font-size: 16px; }
+    #brk-sp-{{ section.id }} .sp__inst { font-size: 11.5px; }
+    #brk-sp-{{ section.id }} .sp__more { margin-top: 36px; }
+    #brk-sp-{{ section.id }} .sp__more-btn { min-width: 220px; }
+  }
+  /* ritmo padrão das seções de verão */
+  #brk-sp-{{ section.id }} .sp__head { margin: 0 auto 24px; }
+  #brk-sp-{{ section.id }} .sp__sub { margin: 16px auto 0; }
+  #brk-sp-{{ section.id }} .sp__tabs { margin-bottom: 40px; }
+  @media (max-width: 749px) {
+    #brk-sp-{{ section.id }} .sp__head { margin: 0 auto 16px; }
+    #brk-sp-{{ section.id }} .sp__sub { margin: 12px auto 0; }
+    #brk-sp-{{ section.id }} .sp__tabs { margin-bottom: 28px; }
+  }
+  /* cards da mesma linha dividem as alturas (foto, nome, preço, parcelas):
+     sem buraco quando os nomes da linha cabem em 1 linha, e o preço continua alinhado na linha */
+  @supports (grid-template-rows: subgrid) {
+    #brk-sp-{{ section.id }} .sp__item:not([hidden]),
+    #brk-sp-{{ section.id }} .sp__card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    #brk-sp-{{ section.id }} .sp__card { height: auto; }
+    #brk-sp-{{ section.id }} .sp__info { display: contents; }
+    #brk-sp-{{ section.id }} .sp__info > * { text-align: center; padding-left: 2px; padding-right: 2px; }
+    #brk-sp-{{ section.id }} .sp__name { align-self: start; margin-top: 0; padding-top: 14px; }
+    #brk-sp-{{ section.id }} .sp__price { margin-top: 0; padding-top: 8px; }
+    #brk-sp-{{ section.id }} .sp__inst, #brk-sp-{{ section.id }} .sp__soldout { margin-top: 4px; }
+    @media (max-width: 749px) {
+      #brk-sp-{{ section.id }} .sp__name { padding-top: 12px; }
+      #brk-sp-{{ section.id }} .sp__price { padding-top: 6px; }
+    }
+  }
+</style>
+
+<section id="brk-sp-{{ section.id }}" class="brk-summer-products">
+  <div class="sp__wrap">
+    {%- if s.title != blank or s.subtitle != blank -%}
+      <div class="sp__head">
+        {%- if s.title != blank -%}<h2 class="sp__title">{{ s.title }}</h2>{%- endif -%}
+        {%- if s.subtitle != blank -%}<p class="sp__sub">{{ s.subtitle }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if col != blank -%}
+      {%- paginate col.products by 100 -%}
+      {%- liquid
+        assign n_m = 0
+        assign n_f = 0
+        assign n_i = 0
+        for p in col.products
+          if p.tags contains 'Masculino'
+            assign n_m = n_m | plus: 1
+          elsif p.tags contains 'Feminino'
+            assign n_f = n_f | plus: 1
+          elsif p.tags contains 'Infantil'
+            assign n_i = n_i | plus: 1
+          endif
+        endfor
+      -%}
+      {%- if s.show_filter -%}
+        <div class="sp__tabs" role="group" aria-label="Filtrar por público">
+          {%- if s.show_all_tab -%}<button type="button" class="sp__tab" data-sp-filter="all" aria-pressed="false">Todas<small>{{ col.products_count }}</small></button>{%- endif -%}
+          {%- if n_m > 0 -%}<button type="button" class="sp__tab" data-sp-filter="m" aria-pressed="false">Masculina<small>{{ n_m }}</small></button>{%- endif -%}
+          {%- if n_f > 0 -%}<button type="button" class="sp__tab" data-sp-filter="f" aria-pressed="false">Feminina<small>{{ n_f }}</small></button>{%- endif -%}
+          {%- if n_i > 0 -%}<button type="button" class="sp__tab" data-sp-filter="i" aria-pressed="false">Infantil<small>{{ n_i }}</small></button>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <ul class="sp__grid">
+        {%- for product in col.products -%}
+          {%- liquid
+            assign grp = 'x'
+            if product.tags contains 'Masculino'
+              assign grp = 'm'
+            elsif product.tags contains 'Feminino'
+              assign grp = 'f'
+            elsif product.tags contains 'Infantil'
+              assign grp = 'i'
+            endif
+            assign name = product.title
+            if s.short_names
+              assign name = name | remove: 'Camisa ' | remove: 'Masculina ' | remove: 'Feminina ' | remove: 'Infantil ' | remove: 'UV ' | remove: 'Segunda Pele ' | remove: ' BRK - UV50+' | remove: ' - UV50+' | remove: ' BRK' | strip
+            endif
+          -%}
+          <li class="sp__item" data-sp-group="{{ grp }}"{% if forloop.index > s.products_to_show %} hidden{% endif %}>
+            <a class="sp__card" href="{{ product.url }}">
+              <span class="sp__media">
+                {%- if product.featured_image != blank -%}
+                  {%- liquid
+                    assign img1_class = ''
+                    if s.hover_image and product.images.size > 1
+                      assign img1_class = 'sp__img1'
+                    endif
+                  -%}
+                  {{ product.featured_image | image_url: width: 720 | image_tag: loading: 'lazy', class: img1_class, widths: '300, 450, 600, 720', sizes: '(min-width: 990px) 22vw, (min-width: 750px) 30vw, 46vw', alt: product.title }}
+                  {%- if s.hover_image and product.images.size > 1 -%}
+                    {{ product.images[1] | image_url: width: 720 | image_tag: loading: 'lazy', class: 'sp__img2', widths: '300, 450, 600, 720', sizes: '(min-width: 990px) 22vw, 30vw', alt: '' }}
+                  {%- endif -%}
+                {%- endif -%}
+                {%- if s.badge != blank and product.available -%}<span class="sp__badge">{{ s.badge }}</span>{%- endif -%}
+              </span>
+              <span class="sp__info">
+                <span class="sp__name">{{ name }}</span>
+                <span class="sp__price">
+                  {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+                  {{ product.price | money }}
+                </span>
+                {%- if product.available -%}
+                  {%- if s.installments > 1 -%}<span class="sp__inst">em até {{ s.installments }}x{% if s.installment_value %} de {{ product.price | divided_by: s.installments | money }}{% endif %} sem juros</span>{%- endif -%}
+                {%- else -%}
+                  <span class="sp__soldout">Esgotado</span>
+                {%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.more_label != blank and col.products_count > s.products_to_show -%}
+        <div class="sp__more" data-sp-more-wrap>
+          {%- if s.more_mode == 'link' -%}
+            <a class="sp__more-btn" href="{{ col.url }}">{{ s.more_label }}</a>
+          {%- else -%}
+            <button type="button" class="sp__more-btn" data-sp-more>{{ s.more_label }}</button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.getElementById('brk-sp-{{ section.id }}');
+    if (!root) return;
+    var STEP = {{ s.products_to_show }};
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-sp-group]'));
+    var tabs = root.querySelectorAll('[data-sp-filter]');
+    var more = root.querySelector('[data-sp-more]');
+    var wrap = root.querySelector('[data-sp-more-wrap]');
+    var filter = 'all', limit = STEP;
+    function render() {
+      var match = items.filter(function (it) { return filter === 'all' || it.getAttribute('data-sp-group') === filter; });
+      items.forEach(function (it) { it.hidden = true; });
+      match.forEach(function (it, i) { it.hidden = i >= limit; });
+      if (wrap && more) wrap.hidden = match.length <= limit;
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        filter = tab.getAttribute('data-sp-filter'); limit = STEP;
+        tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+        render();
+      });
+    });
+    if (more) more.addEventListener('click', function () { limit += STEP; render(); });
+    if (tabs.length) {
+      filter = tabs[0].getAttribute('data-sp-filter');
+      tabs[0].setAttribute('aria-pressed', 'true');
+    }
+    render();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "BRK Verão: coleção",
+  "tag": "div",
+  "class": "section-brk-summer-products",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Coleção", "info": "Até 100 produtos. Vazio na página de uma coleção = usa a própria coleção." },
+    { "type": "text", "id": "title", "label": "Título", "default": "Escolha sua cor" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo" },
+    { "type": "range", "id": "products_to_show", "label": "Produtos visíveis", "info": "Quantos aparecem antes do botão (e quantos o botão abre por vez).", "min": 4, "max": 100, "step": 4, "default": 8 },
+    { "type": "text", "id": "more_label", "label": "Texto do botão", "default": "Ver mais" },
+    { "type": "select", "id": "more_mode", "label": "O botão", "default": "inline", "options": [ { "value": "inline", "label": "Mostra mais aqui na página" }, { "value": "link", "label": "Leva para a coleção" } ] },
+    { "type": "checkbox", "id": "show_filter", "label": "Filtro Masculina / Feminina / Infantil", "info": "Usa as tags Masculino, Feminino e Infantil dos produtos.", "default": true },
+    { "type": "checkbox", "id": "show_all_tab", "label": "Mostrar a opção \"Todas\" no filtro", "info": "Desligado: abre na primeira opção (Masculina).", "default": true },
+    { "type": "checkbox", "id": "short_names", "label": "Nome curto no card", "info": "Mostra só a cor (ex.: Verde Escuro). O público fica no filtro acima da grade.", "default": true },
+    { "type": "text", "id": "badge", "label": "Selo nos cards", "info": "Vazio = sem selo.", "default": "Novo" },
+    { "type": "checkbox", "id": "hover_image", "label": "Mostrar a 2ª foto ao passar o mouse", "default": true },
+    { "type": "range", "id": "installments", "label": "Parcelas sem juros", "min": 1, "max": 12, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "installment_value", "label": "Mostrar o valor da parcela", "info": "Desligado: \"em até 6x sem juros\".", "default": false },
+    { "type": "range", "id": "columns_desktop", "label": "Colunas no desktop", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "header", "content": "Cores" },
+    { "type": "color", "id": "bg_color", "label": "Fundo", "default": "#ffffff" },
+    { "type": "color", "id": "media_bg", "label": "Fundo das fotos", "info": "Fica igual ao fundo cinza das fotos 1:1, assim todas parecem iguais.", "default": "#efefef" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#111111" },
+    { "type": "color", "id": "accent_color", "label": "Preço e filtro ativo", "default": "#085b47" },
+    { "type": "header", "content": "Espaçamento" },
+    { "type": "range", "id": "padding_top", "label": "Topo", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Base", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Topo (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Base (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [ { "name": "BRK Verão: coleção" } ]
+}
+{% endschema %}

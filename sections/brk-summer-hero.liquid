@@ -1,0 +1,290 @@
+{%- comment -%}
+  BRK Verão — banner (usado como faixa compacta na coleção de verão). Vídeo ou imagem (desktop/mobile); sem mídia mostra um fundo verde.
+  Na página de coleção, os metafields brk.collection_banner_desktop / brk.collection_banner_mobile têm prioridade
+  sobre a mídia da seção: a altura acompanha a proporção da imagem (sem corte). Mesmos metafields e mesma regra
+  desktop/mobile de sections/main-collection-heading.liquid (aqui sem a imagem principal da coleção).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+
+  assign banner = nil
+  assign banner_mb = nil
+  if collection != blank
+    assign banner_desktop = collection.metafields.brk.collection_banner_desktop.value
+    assign banner_mobile = collection.metafields.brk.collection_banner_mobile.value
+    assign banner = banner_desktop | default: banner_mobile
+    if banner_desktop != blank and banner_mobile != blank
+      assign banner_mb = banner_mobile
+    endif
+  endif
+-%}
+<style>
+  #brk-sh-{{ section.id }} {
+    --sh-text: {{ s.text_color }};
+    --sh-accent: {{ s.accent_color }};
+    --sh-icon: {{ s.icon_color }};
+    position: relative; overflow: hidden; color: var(--sh-text);
+    min-height: {{ s.height_mobile }}svh;
+    display: flex; align-items: {{ s.v_align }};
+  }
+  @media (min-width: 750px) { #brk-sh-{{ section.id }} { min-height: {{ s.height_desktop }}svh; } }
+  #brk-sh-{{ section.id }} .sh__media { position: absolute; inset: 0; z-index: 0; }
+  #brk-sh-{{ section.id }} .sh__media picture,
+  #brk-sh-{{ section.id }} .sh__media img,
+  #brk-sh-{{ section.id }} .sh__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #brk-sh-{{ section.id }} .sh__media--mobile { display: none; }
+  @media (max-width: 749px) {
+    #brk-sh-{{ section.id }} .sh__media--has-mobile { display: none; }
+    #brk-sh-{{ section.id }} .sh__media--mobile { display: block; }
+  }
+  #brk-sh-{{ section.id }} .sh__placeholder {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 80% at 70% 20%, #0f7a5f 0%, rgba(8,91,71,0) 60%),
+      linear-gradient(180deg, #0a2a22 0%, #05080d 100%);
+  }
+  #brk-sh-{{ section.id }} .sh__shade {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(5,8,13,0) 30%, rgba(5,8,13,{{ s.overlay | divided_by: 100.0 }}) 100%);
+  }
+  @media (min-width: 750px) {
+    #brk-sh-{{ section.id }} .sh__shade {
+      background:
+        linear-gradient({% if s.h_align == 'right' %}270deg{% else %}90deg{% endif %}, rgba(5,8,13,{{ s.overlay | divided_by: 105.0 }}) 0%, rgba(5,8,13,{{ s.overlay | divided_by: 200.0 }}) 38%, rgba(5,8,13,0) 62%),
+        linear-gradient(180deg, rgba(5,8,13,0) 40%, rgba(5,8,13,{{ s.overlay | divided_by: 100.0 }}) 100%);
+    }
+  }
+  @media (max-width: 749px) {
+    #brk-sh-{{ section.id }} .sh__shade {
+      background: linear-gradient(180deg, rgba(5,8,13,0) 36%, rgba(5,8,13,{{ s.overlay_mobile | divided_by: 150.0 }}) 54%, rgba(5,8,13,{{ s.overlay_mobile | divided_by: 100.0 }}) 100%);
+    }
+  }
+  #brk-sh-{{ section.id }} .sh__inner {
+    position: relative; z-index: 2; width: 100%;
+    max-width: 1320px; margin: 0 auto; padding: 96px 24px 56px;
+    text-align: {{ s.h_align }};
+  }
+  #brk-sh-{{ section.id }} .sh__content { max-width: 640px; {% if s.h_align == 'center' %}margin: 0 auto;{% elsif s.h_align == 'right' %}margin-left: auto;{% endif %} }
+  #brk-sh-{{ section.id }} .sh__eyebrow {
+    display: inline-block; font-family: var(--heading-font, inherit);
+    font-size: 13px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--sh-text);
+  }
+  #brk-sh-{{ section.id }} .sh__title {
+    margin: 16px 0 20px; color: var(--sh-text);
+    font-family: var(--heading-font, inherit);
+    font-size: clamp(44px, 6.6vw, 92px); line-height: 1.02; font-weight: 800; text-transform: uppercase; letter-spacing: 0;
+    text-wrap: balance; text-shadow: 0 2px 24px rgba(5,8,13,.35), 0 1px 3px rgba(5,8,13,.25);
+  }
+  #brk-sh-{{ section.id }} .sh__text { max-width: 520px; margin: 0 0 32px; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; opacity: .92; text-wrap: balance; }
+  #brk-sh-{{ section.id }} .sh__btns { display: flex; flex-wrap: wrap; gap: 12px; {% if s.h_align == 'center' %}justify-content: center;{% elsif s.h_align == 'right' %}justify-content: flex-end;{% endif %} }
+  #brk-sh-{{ section.id }} .sh__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 50px; padding: 0 34px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s ease, color .2s ease, filter .2s ease;
+  }
+  #brk-sh-{{ section.id }} .sh__btn--primary { background: var(--sh-accent); color: #fff; }
+  #brk-sh-{{ section.id }} .sh__btn--ghost { border: 1.5px solid rgba(255,255,255,.7); color: var(--sh-text); }
+  #brk-sh-{{ section.id }} .sh__btn--primary:hover { filter: brightness(.88); }
+  #brk-sh-{{ section.id }} .sh__btn--ghost:hover { background: #fff; color: #111111; }
+  #brk-sh-{{ section.id }} .sh__chips { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 40px; padding: 0; list-style: none; {% if s.h_align == 'center' %}justify-content: center;{% elsif s.h_align == 'right' %}justify-content: flex-end;{% endif %} }
+  #brk-sh-{{ section.id }} .sh__chips li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: .02em; opacity: .95; }
+  #brk-sh-{{ section.id }} .sh__chips .brk-sm-icon { width: 18px; height: 18px; color: var(--sh-icon); }
+  @media (max-width: 749px) {
+    #brk-sh-{{ section.id }} .sh__inner { padding: 72px 20px 28px; text-align: {{ s.h_align_mobile }}; }
+    #brk-sh-{{ section.id }} .sh__content { margin: 0; max-width: none; }
+    #brk-sh-{{ section.id }} .sh__eyebrow { font-size: 11px; letter-spacing: .28em; }
+    #brk-sh-{{ section.id }} .sh__title { font-size: {{ s.title_size_mobile }}px; margin: 14px 0 16px; }
+    #brk-sh-{{ section.id }} .sh__text { font-size: 15px; margin-bottom: 24px; }
+    #brk-sh-{{ section.id }} .sh__btns { flex-direction: column; gap: 10px; }
+    #brk-sh-{{ section.id }} .sh__btn { width: 100%; min-height: 50px; padding: 0 20px; }
+    #brk-sh-{{ section.id }} .sh__chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.22); }
+    #brk-sh-{{ section.id }} .sh__chips li { font-size: 12.5px; line-height: 1.25; align-items: flex-start; }
+    #brk-sh-{{ section.id }} .sh__chips .brk-sm-icon { flex: 0 0 16px; width: 16px; height: 16px; }
+  }
+  /* ritmo padrão das seções de verão */
+  #brk-sh-{{ section.id }} .sh__title { margin: 16px 0 16px; }
+  #brk-sh-{{ section.id }} .sh__text { margin: 0 0 32px; }
+  @media (max-width: 749px) {
+    #brk-sh-{{ section.id }} .sh__title { margin: 12px 0 12px; }
+    #brk-sh-{{ section.id }} .sh__text { margin: 0 0 28px; }
+  }
+  #brk-sh-{{ section.id }} .sh__accent { color: {{ s.title_accent_color }}; }
+  #brk-sh-{{ section.id }} .sh__note {
+    display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    font-size: 13.5px; font-weight: 500; line-height: 1.2; color: var(--sh-text);
+  }
+  #brk-sh-{{ section.id }} .sh__note strong { font-weight: 700; }
+  {%- if s.compact -%}
+  /* faixa compacta (página de coleção): selo em cima, título embaixo; o produto aparece logo abaixo */
+  #brk-sh-{{ section.id }} { min-height: 0; height: {{ s.compact_height_desktop }}px; align-items: stretch; }
+  #brk-sh-{{ section.id }} .sh__media img { object-position: 50% 8%; }
+  #brk-sh-{{ section.id }} .sh__shade {
+    background:
+      linear-gradient(0deg, rgba(5,8,13,.32) 0%, rgba(5,8,13,.08) 45%, rgba(5,8,13,0) 65%),
+      linear-gradient(90deg, rgba(5,8,13,.2) 0%, rgba(5,8,13,.05) 45%, rgba(5,8,13,0) 65%) !important;
+  }
+  #brk-sh-{{ section.id }} .sh__inner { display: flex; flex-direction: column; padding: 36px 24px 36px; }
+  #brk-sh-{{ section.id }} .sh__content { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; align-items: flex-start; max-width: none; margin: 0; }
+  #brk-sh-{{ section.id }} .sh__eyebrow { font-size: 15px; font-weight: 700; letter-spacing: .26em; white-space: nowrap; text-shadow: 0 1px 8px rgba(5,8,13,.3), 0 0 2px rgba(5,8,13,.2); }
+  #brk-sh-{{ section.id }} .sh__eyebrow .sh__accent { font-weight: 800; }
+  #brk-sh-{{ section.id }} .sh__title { margin: 0; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; text-shadow: 0 2px 14px rgba(5,8,13,.22), 0 1px 2px rgba(5,8,13,.15); }
+  #brk-sh-{{ section.id }} .sh__text,
+  #brk-sh-{{ section.id }} .sh__note,
+  #brk-sh-{{ section.id }} .sh__btns,
+  #brk-sh-{{ section.id }} .sh__chips { display: none; }
+  @media (max-width: 749px) {
+    #brk-sh-{{ section.id }} { height: {{ s.compact_height_mobile }}px; }
+    #brk-sh-{{ section.id }} .sh__media--has-mobile { display: block; }
+    #brk-sh-{{ section.id }} .sh__media--mobile { display: none; }
+    #brk-sh-{{ section.id }} .sh__media img { object-position: 100% 25%; }
+    #brk-sh-{{ section.id }} .sh__shade {
+      background:
+        linear-gradient(0deg, rgba(5,8,13,.5) 0%, rgba(5,8,13,.14) 50%, rgba(5,8,13,0) 72%),
+        linear-gradient(90deg, rgba(5,8,13,.32) 0%, rgba(5,8,13,.1) 55%, rgba(5,8,13,0) 80%) !important;
+    }
+    #brk-sh-{{ section.id }} .sh__inner { padding: 18px 16px 18px; text-align: left; }
+    #brk-sh-{{ section.id }} .sh__eyebrow { font-size: 10px; letter-spacing: .22em; }
+    #brk-sh-{{ section.id }} .sh__content { gap: 2px; }
+    #brk-sh-{{ section.id }} .sh__title { font-size: 30px; }
+  }
+  {%- endif -%}
+  /* "Escurecer" em 0% desliga o degradê, inclusive o fixo da faixa compacta */
+  {%- if s.overlay == 0 -%}
+  @media (min-width: 750px) { #brk-sh-{{ section.id }} .sh__shade { display: none; } }
+  {%- endif -%}
+  {%- if s.overlay_mobile == 0 -%}
+  @media (max-width: 749px) { #brk-sh-{{ section.id }} .sh__shade { display: none; } }
+  {%- endif -%}
+  {%- if banner != blank -%}
+  /* banner da coleção (metafield): arte pronta, exibida inteira (sem corte) e sem degradê.
+     A imagem fica no fluxo da página e define a altura da faixa; o texto da seção, se houver, vai por cima. */
+  #brk-sh-{{ section.id }} { display: block; min-height: 0; height: auto; }
+  #brk-sh-{{ section.id }} .sh__media { position: relative; inset: auto; }
+  #brk-sh-{{ section.id }} .sh__media picture,
+  #brk-sh-{{ section.id }} .sh__media img { position: static; width: 100%; height: auto; object-fit: contain; transform: none; }
+  #brk-sh-{{ section.id }} .sh__inner { position: absolute; inset: 0; }
+  #brk-sh-{{ section.id }} .sh__shade { display: none; }
+  @media (max-width: 749px) {
+    #brk-sh-{{ section.id }} { height: auto; }
+  }
+  {%- endif -%}
+</style>
+
+<section id="brk-sh-{{ section.id }}" class="brk-summer-hero">
+  {%- if banner != blank -%}
+    {%- assign banner_alt = banner.alt | default: collection.title | escape -%}
+    <div class="sh__media">
+      {%- if banner_mb != blank -%}
+        <picture>
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ banner_mb | image_url: width: 600 }} 600w, {{ banner_mb | image_url: width: 900 }} 900w, {{ banner_mb | image_url: width: 1200 }} 1200w"
+            sizes="100vw"
+            width="{{ banner_mb.width }}"
+            height="{{ banner_mb.height }}"
+          >
+          {{ banner | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: banner_alt }}
+        </picture>
+      {%- else -%}
+        {{ banner | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: banner_alt }}
+      {%- endif -%}
+    </div>
+  {%- elsif s.video != blank -%}
+    <div class="sh__media">
+      {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1920x' }}
+    </div>
+  {%- elsif s.image != blank -%}
+    <div class="sh__media{% if s.image_mobile != blank %} sh__media--has-mobile{% endif %}">
+      {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: s.title }}
+    </div>
+    {%- if s.image_mobile != blank -%}
+      <div class="sh__media sh__media--mobile">
+        {{ s.image_mobile | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '100vw', widths: '600, 900, 1200', alt: s.title }}
+      </div>
+    {%- endif -%}
+  {%- else -%}
+    <div class="sh__placeholder" aria-hidden="true"></div>
+  {%- endif -%}
+  <div class="sh__shade" aria-hidden="true"></div>
+
+  <div class="sh__inner">
+    <div class="sh__content">
+      {%- if s.eyebrow != blank -%}
+        <span class="sh__eyebrow">{{ s.eyebrow }}{% if s.eyebrow_accent != blank %} <span class="sh__accent">{{ s.eyebrow_accent }}</span>{% endif %}</span>
+      {%- endif -%}
+      {%- if s.title != blank -%}<h1 class="sh__title">{% if s.title_accent != blank and s.title_accent_first %}<span class="sh__accent">{{ s.title_accent }}</span> {% endif %}{{ s.title }}{% if s.title_accent != blank and s.title_accent_first == false %} <span class="sh__accent">{{ s.title_accent }}</span>{% endif %}</h1>{%- endif -%}
+      {%- if s.text != blank -%}<div class="sh__text">{{ s.text }}</div>{%- endif -%}
+      {%- if s.note != blank -%}<p class="sh__note">{{ s.note }}</p>{%- endif -%}
+      <div class="sh__btns">
+        {%- if s.btn1_label != blank -%}<a class="sh__btn sh__btn--primary" href="{{ s.btn1_link | default: '#' }}">{{ s.btn1_label }}</a>{%- endif -%}
+        {%- if s.btn2_label != blank -%}<a class="sh__btn sh__btn--ghost" href="{{ s.btn2_link | default: '#' }}">{{ s.btn2_label }}</a>{%- endif -%}
+      </div>
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="sh__chips">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{% render 'brk-summer-icon', icon: block.settings.icon %}{{ block.settings.text }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BRK Verão: hero",
+  "tag": "div",
+  "class": "section-brk-summer-hero",
+  "settings": [
+    { "type": "header", "content": "Mídia" },
+    { "type": "video", "id": "video", "label": "Vídeo (tem prioridade)", "info": "Roda mudo e em loop. Sem vídeo, usa a imagem." },
+    { "type": "image_picker", "id": "image", "label": "Imagem desktop", "info": "Ideal: 2400x1350. Sem mídia, aparece um fundo verde. Na coleção, os metafields brk.collection_banner_desktop e brk.collection_banner_mobile têm prioridade sobre a mídia da seção." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Imagem mobile", "info": "Ideal: 1080x1600 (retrato)." },
+    { "type": "range", "id": "overlay", "label": "Escurecer (desktop)", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55 },
+    { "type": "range", "id": "overlay_mobile", "label": "Escurecer embaixo (mobile)", "min": 0, "max": 95, "step": 5, "unit": "%", "default": 80 },
+    { "type": "range", "id": "height_desktop", "label": "Altura desktop", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 85 },
+    { "type": "range", "id": "height_mobile", "label": "Altura mobile", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 85 },
+    { "type": "header", "content": "Texto" },
+    { "type": "text", "id": "eyebrow", "label": "Selo", "default": "Lançamento" },
+    { "type": "text", "id": "eyebrow_accent", "label": "Final do selo em destaque", "info": "Aparece colado no selo, na cor do destaque. Ex.: • UV50+" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Verão BRK" },
+    { "type": "text", "id": "title_accent", "label": "Final do título em destaque", "info": "Aparece colado no título, em outra cor. Ex.: UV50+" },
+    { "type": "checkbox", "id": "title_accent_first", "label": "Destaque antes do título", "info": "Ligado: o destaque vem na frente (ex.: Segunda + Pele).", "default": false },
+    { "type": "color", "id": "title_accent_color", "label": "Cor do destaque (título e selo)", "default": "#7fc4a8" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "note", "label": "Etiqueta abaixo do texto", "info": "Ex.: preço e parcelas. Vazio = sem etiqueta. Aceita <strong>." },
+    { "type": "select", "id": "h_align", "label": "Alinhamento", "default": "left", "options": [ { "value": "left", "label": "Esquerda" }, { "value": "center", "label": "Centro" }, { "value": "right", "label": "Direita" } ] },
+    { "type": "select", "id": "h_align_mobile", "label": "Alinhamento no mobile", "default": "left", "options": [ { "value": "left", "label": "Esquerda" }, { "value": "center", "label": "Centro" } ] },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamanho do título no mobile", "min": 32, "max": 72, "step": 2, "unit": "px", "default": 52 },
+    { "type": "select", "id": "v_align", "label": "Posição vertical", "default": "flex-end", "options": [ { "value": "flex-start", "label": "Topo" }, { "value": "center", "label": "Meio" }, { "value": "flex-end", "label": "Embaixo" } ] },
+    { "type": "color", "id": "text_color", "label": "Cor do texto", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Cor do botão", "default": "#085b47" },
+    { "type": "color", "id": "icon_color", "label": "Cor dos ícones", "default": "#7fc4a8" },
+    { "type": "header", "content": "Botões" },
+    { "type": "text", "id": "btn1_label", "label": "Botão 1", "default": "Ver coleção" },
+    { "type": "url", "id": "btn1_link", "label": "Link do botão 1" },
+    { "type": "text", "id": "btn2_label", "label": "Botão 2" },
+    { "type": "url", "id": "btn2_link", "label": "Link do botão 2" },
+    { "type": "header", "content": "Faixa compacta" },
+    { "type": "checkbox", "id": "compact", "label": "Usar como faixa compacta", "info": "Para página de coleção: banner baixo, sem botões, e os produtos aparecem logo abaixo. No celular os selos somem.", "default": false },
+    { "type": "range", "id": "compact_height_desktop", "label": "Altura da faixa (desktop)", "min": 160, "max": 480, "step": 20, "unit": "px", "default": 300 },
+    { "type": "range", "id": "compact_height_mobile", "label": "Altura da faixa (mobile)", "min": 100, "max": 320, "step": 10, "unit": "px", "default": 150 }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Benefício (rodapé)",
+      "limit": 5,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícone", "default": "sun", "options": [
+          { "value": "sun", "label": "Sol" }, { "value": "shield", "label": "Escudo" }, { "value": "feather", "label": "Pena (leve)" },
+          { "value": "wind", "label": "Vento (respirável)" }, { "value": "drop", "label": "Gota (seca rápido)" }, { "value": "wave", "label": "Onda" },
+          { "value": "family", "label": "Família" }, { "value": "truck", "label": "Caminhão (frete)" } ] },
+        { "type": "text", "id": "text", "label": "Texto", "default": "Proteção UV50+" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "BRK Verão: hero" } ]
+}
+{% endschema %}

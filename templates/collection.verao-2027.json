@@ -1,0 +1,139 @@
+{
+  "sections": {
+    "sp_hero": {
+      "type": "brk-summer-hero",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "eyebrow": "",
+        "title": "",
+        "text": "",
+        "btn1_label": "",
+        "btn1_link": "",
+        "btn2_label": "",
+        "btn2_link": "",
+        "h_align": "left",
+        "v_align": "flex-end",
+        "overlay": 0,
+        "height_desktop": 70,
+        "height_mobile": 60,
+        "text_color": "#ffffff",
+        "accent_color": "#085b47",
+        "image": "shopify://shop_images/bannerveraocat.jpg",
+        "image_mobile": "shopify://shop_images/verao-raglan-hero-mobile.jpg",
+        "overlay_mobile": 0,
+        "title_size_mobile": 40,
+        "h_align_mobile": "left",
+        "icon_color": "#7fc4a8",
+        "compact": true,
+        "compact_height_desktop": 440,
+        "compact_height_mobile": 170,
+        "title_accent": "",
+        "title_accent_color": "#5fb592",
+        "note": "",
+        "eyebrow_accent": "",
+        "title_accent_first": false
+      }
+    },
+    "sp_grid": {
+      "type": "brk-summer-products",
+      "settings": {
+        "collection": "",
+        "title": "Escolha sua cor",
+        "subtitle": "",
+        "show_filter": true,
+        "short_names": true,
+        "badge": "Novo",
+        "installments": 6,
+        "columns_desktop": 4,
+        "bg_color": "#ffffff",
+        "media_bg": "#efefef",
+        "text_color": "#111111",
+        "accent_color": "#085b47",
+        "padding_top": 40,
+        "padding_bottom": 96,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 64,
+        "products_to_show": 24,
+        "more_label": "Ver mais",
+        "more_mode": "inline",
+        "hover_image": true,
+        "show_all_tab": false
+      }
+    },
+    "sp_faq": {
+      "type": "brk-summer-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "O que significa proteção UV50+?",
+            "answer": "<p>É a classificação mais alta de proteção solar para tecidos. A segunda pele BRK <strong>bloqueia até 98% dos raios UV</strong> que chegariam à pele coberta por ela.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "A proteção sai na lavagem?",
+            "answer": "<p>Não. A proteção UV50+ é <strong>permanente</strong>: faz parte do tecido, não é um produto aplicado por cima. Lavando do jeito certo, ela dura o mesmo que a camisa.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "A proteção é certificada?",
+            "answer": "<p>Sim. A proteção UV50+ das camisas BRK é <strong>homologada</strong>, e o tecido é o XTech Pro, desenvolvido pela BRK para quem passa o dia no sol.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Posso deixar de usar protetor solar?",
+            "answer": "<p>Nas partes cobertas pela camisa, como braços, ombros e tronco, a proteção vem do tecido. Nas partes que ficam de fora, como rosto, pescoço e mãos, <strong>continue usando protetor solar</strong>.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "As crianças têm a mesma proteção?",
+            "answer": "<p>Sim. A versão infantil usa o mesmo tecido e tem a <strong>mesma proteção UV50+</strong> da adulta. Dá para a família inteira ir para o sol protegida.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Como lavar para a proteção durar?",
+            "answer": "<p>Lave em água fria com sabão neutro e seque à sombra. <strong>Não use amaciante nem alvejante com cloro</strong>, e não precisa passar a ferro.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Proteção UV50+",
+        "title": "Tudo sobre a proteção UV",
+        "text": "<p>Ainda ficou alguma dúvida? <a href=\"https://wa.me/553432194697?text=Oi,%20tenho%20uma%20d%C3%BAvida%20sobre%20a%20segunda%20pele%20BRK\" target=\"_blank\">Fale com a gente no WhatsApp</a>.</p>",
+        "open_first": true,
+        "schema_markup": false,
+        "bg_color": "#efefe8",
+        "text_color": "#111111",
+        "accent_color": "#085b47",
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 72,
+        "padding_bottom_mobile": 72
+      }
+    }
+  },
+  "order": [
+    "sp_hero",
+    "sp_grid",
+    "sp_faq"
+  ]
+}

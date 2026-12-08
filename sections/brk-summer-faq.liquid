@@ -1,0 +1,151 @@
+{%- comment -%}
+  BRK Verão — perguntas frequentes (sanfona). Título à esquerda, perguntas à direita.
+  Gera também o JSON-LD FAQPage para o Google.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<style>
+  #brk-sq-{{ section.id }} {
+    --sq-accent: {{ s.accent_color }};
+    --sq-text: {{ s.text_color }};
+    --sq-line: color-mix(in srgb, {{ s.text_color }} 12%, transparent);
+    background: {{ s.bg_color }}; color: var(--sq-text);
+    padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px;
+  }
+  #brk-sq-{{ section.id }} .sq__wrap {
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 112px); align-items: start;
+  }
+  #brk-sq-{{ section.id }} .sq__head { position: sticky; top: 120px; }
+  #brk-sq-{{ section.id }} .sq__eyebrow {
+    display: block; margin: 0 0 20px; color: var(--sq-accent);
+    font-family: var(--heading-font, inherit); font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+  }
+  #brk-sq-{{ section.id }} .sq__title {
+    margin: 0 0 16px; color: var(--sq-text);
+    font-family: var(--heading-font, inherit); font-size: clamp(30px, 3vw, 44px); line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance;
+  }
+  #brk-sq-{{ section.id }} .sq__text { margin: 0; font-size: 16px; line-height: 1.65; color: color-mix(in srgb, var(--sq-text) 65%, transparent); text-wrap: pretty; }
+  #brk-sq-{{ section.id }} .sq__text p { margin: 0; }
+  #brk-sq-{{ section.id }} .sq__text a { color: var(--sq-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  #brk-sq-{{ section.id }} .sq__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--sq-line); }
+  #brk-sq-{{ section.id }} .sq__item { border-bottom: 1px solid var(--sq-line); }
+  #brk-sq-{{ section.id }} .sq__q {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 24px 0; cursor: pointer; list-style: none;
+    font-family: var(--heading-font, inherit); font-size: 18px; line-height: 1.4; font-weight: 500; color: var(--sq-text);
+  }
+  #brk-sq-{{ section.id }} .sq__q::-webkit-details-marker { display: none; }
+  /* neutraliza estilos globais de details/summary que o tema ou apps venham a aplicar */
+  #brk-sq-{{ section.id }} details { border: 0; margin: 0; padding: 0; }
+  #brk-sq-{{ section.id }} .sq__q::after { content: none; display: none; }
+  #brk-sq-{{ section.id }} details[open] .sq__a { animation: brk-sq-in .3s ease; }
+  @keyframes brk-sq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  #brk-sq-{{ section.id }} .sq__q:hover { color: var(--sq-accent); }
+  #brk-sq-{{ section.id }} .sq__q:focus-visible { outline: 2px solid var(--sq-accent); outline-offset: 4px; border-radius: 2px; }
+  #brk-sq-{{ section.id }} .sq__icon { position: relative; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--sq-line); transition: background .2s, border-color .2s; }
+  #brk-sq-{{ section.id }} .sq__icon::before,
+  #brk-sq-{{ section.id }} .sq__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .25s ease; }
+  #brk-sq-{{ section.id }} .sq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  #brk-sq-{{ section.id }} details[open] .sq__icon { background: var(--sq-accent); border-color: var(--sq-accent); color: #fff; }
+  #brk-sq-{{ section.id }} details[open] .sq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+  #brk-sq-{{ section.id }} .sq__a { padding: 0 56px 26px 0; font-size: 15.5px; line-height: 1.7; color: color-mix(in srgb, var(--sq-text) 68%, transparent); }
+  #brk-sq-{{ section.id }} .sq__a p { margin: 0 0 10px; }
+  #brk-sq-{{ section.id }} .sq__a p:last-child { margin: 0; }
+  #brk-sq-{{ section.id }} .sq__a strong { color: var(--sq-text); font-weight: 600; }
+  @media (max-width: 989px) {
+    #brk-sq-{{ section.id }} .sq__wrap { grid-template-columns: 1fr; gap: 32px; padding: 0 24px; }
+    #brk-sq-{{ section.id }} .sq__head { position: static; }
+  }
+  @media (max-width: 749px) {
+    #brk-sq-{{ section.id }} { padding-top: {{ s.padding_top_mobile }}px; padding-bottom: {{ s.padding_bottom_mobile }}px; }
+    #brk-sq-{{ section.id }} .sq__wrap { padding: 0 20px; gap: 28px; }
+    #brk-sq-{{ section.id }} .sq__eyebrow { font-size: 11px; margin-bottom: 14px; }
+    #brk-sq-{{ section.id }} .sq__title { font-size: 30px; }
+    #brk-sq-{{ section.id }} .sq__text { font-size: 15px; }
+    #brk-sq-{{ section.id }} .sq__q { padding: 20px 0; font-size: 16px; gap: 16px; }
+    #brk-sq-{{ section.id }} .sq__icon { width: 28px; height: 28px; }
+    #brk-sq-{{ section.id }} .sq__a { padding-right: 0; font-size: 15px; }
+  }
+  /* ritmo padrão das seções de verão */
+  #brk-sq-{{ section.id }} .sq__eyebrow { margin: 0 0 16px; }
+  #brk-sq-{{ section.id }} .sq__title { margin: 0 0 16px; }
+  @media (max-width: 749px) {
+    #brk-sq-{{ section.id }} .sq__eyebrow { margin: 0 0 12px; }
+    #brk-sq-{{ section.id }} .sq__title { margin: 0 0 12px; }
+  }
+</style>
+
+<section id="brk-sq-{{ section.id }}" class="brk-summer-faq">
+  <div class="sq__wrap">
+    <div class="sq__head">
+      {%- if s.eyebrow != blank -%}<span class="sq__eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      {%- if s.title != blank -%}<h2 class="sq__title">{{ s.title }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="sq__text">{{ s.text }}</div>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="sq__list">
+        {%- for block in section.blocks -%}
+          <li class="sq__item" {{ block.shopify_attributes }}>
+            <details{% if forloop.first and s.open_first %} open{% endif %}>
+              <summary class="sq__q">{{ block.settings.question }}<span class="sq__icon" aria-hidden="true"></span></summary>
+              <div class="sq__a">{{ block.settings.answer }}</div>
+            </details>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if s.schema_markup and section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    {
+      "@type": "Question",
+      "name": {{ block.settings.question | strip_html | json }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BRK Verão: perguntas",
+  "tag": "div",
+  "class": "section-brk-summer-faq",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Proteção UV50+" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Tudo sobre a proteção UV" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "checkbox", "id": "open_first", "label": "Deixar a 1ª pergunta aberta", "default": true },
+    { "type": "checkbox", "id": "schema_markup", "label": "Mostrar as perguntas no Google (dados estruturados)", "default": true },
+    { "type": "header", "content": "Cores" },
+    { "type": "color", "id": "bg_color", "label": "Fundo", "default": "#efefe8" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#111111" },
+    { "type": "color", "id": "accent_color", "label": "Destaque", "default": "#085b47" },
+    { "type": "header", "content": "Espaçamento" },
+    { "type": "range", "id": "padding_top", "label": "Topo", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "padding_bottom", "label": "Base", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Topo (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Base (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pergunta",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pergunta", "default": "O que significa proteção UV50+?" },
+        { "type": "richtext", "id": "answer", "label": "Resposta" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "BRK Verão: perguntas" } ]
+}
+{% endschema %}

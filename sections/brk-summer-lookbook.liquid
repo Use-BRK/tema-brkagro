@@ -1,0 +1,121 @@
+{%- comment -%}
+  BRK Verão — lookbook: frase + fotos lado a lado (blocos). Sem foto, cada quadro mostra um fundo verde.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<style>
+  #brk-sl-{{ section.id }} {
+    --sl-bg: {{ s.bg_color }};
+    --sl-text: {{ s.text_color }};
+    --sl-accent: {{ s.accent_color }};
+    background: var(--sl-bg); color: var(--sl-text);
+    padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px;
+  }
+  #brk-sl-{{ section.id }} .sl__wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  #brk-sl-{{ section.id }} .sl__quote {
+    max-width: 820px; margin: 0 auto 36px; text-align: center; color: var(--sl-text);
+    font-family: var(--heading-font, inherit);
+    font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance;
+  }
+  #brk-sl-{{ section.id }} .sl__quote em { font-style: normal; font-weight: 600; color: var(--sl-accent); }
+  #brk-sl-{{ section.id }} .sl__grid { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); gap: {{ s.gap }}px; }
+  #brk-sl-{{ section.id }} .sl__card {
+    position: relative; display: block; overflow: hidden; border-radius: {{ s.radius }}px; background: #0a2a22;
+    aspect-ratio: {{ s.ratio }}; color: #fff; text-decoration: none;
+  }
+  #brk-sl-{{ section.id }} .sl__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  #brk-sl-{{ section.id }} a.sl__card:hover img { transform: scale(1.04); }
+  #brk-sl-{{ section.id }} .sl__ph { position: absolute; inset: 0; }
+  #brk-sl-{{ section.id }} .sl__ph { background: radial-gradient(120% 80% at 70% 20%, #0f7a5f 0%, rgba(8,91,71,0) 60%), linear-gradient(180deg, #0a2a22, #05080d); }
+  #brk-sl-{{ section.id }} .sl__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,22,40,0) 45%, rgba(10,22,40,.35) 65%, rgba(10,22,40,.78) 100%); }
+  #brk-sl-{{ section.id }} .sl__cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 36px; }
+  #brk-sl-{{ section.id }} .sl__tag { display: block; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.3; letter-spacing: .02em; opacity: .88; }
+  #brk-sl-{{ section.id }} .sl__title { display: block; margin: 0; color: #fff; font-family: var(--heading-font, inherit); font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
+  #brk-sl-{{ section.id }} .sl__link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255,255,255,.7); color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3;
+  }
+  #brk-sl-{{ section.id }} .sl__link svg { width: 14px; height: 14px; transition: transform .2s ease; }
+  #brk-sl-{{ section.id }} a.sl__card:hover .sl__link svg { transform: translateX(3px); }
+  @media (max-width: 749px) {
+    #brk-sl-{{ section.id }} .sl__wrap { padding: 0 16px; }
+    #brk-sl-{{ section.id }} .sl__quote { font-size: 24px; }
+    #brk-sl-{{ section.id }} .sl__quote { margin-bottom: 28px; }
+    #brk-sl-{{ section.id }} .sl__grid { grid-template-columns: 1fr; gap: 8px; }
+    #brk-sl-{{ section.id }} .sl__card { aspect-ratio: {{ s.ratio_mobile }}; }
+    #brk-sl-{{ section.id }} .sl__cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 36px; }
+  }
+  @media (max-width: 749px) {
+    #brk-sl-{{ section.id }} { padding-top: {{ s.padding_top_mobile }}px; padding-bottom: {{ s.padding_bottom_mobile }}px; }
+  }
+  /* ritmo padrão das seções de verão */
+  #brk-sl-{{ section.id }} .sl__quote { margin: 0 auto 40px; }
+  @media (max-width: 749px) {
+    #brk-sl-{{ section.id }} .sl__quote { margin: 0 auto 28px; }
+  }
+</style>
+
+<section id="brk-sl-{{ section.id }}" class="brk-summer-lookbook">
+  <div class="sl__wrap">
+    {%- if s.quote != blank -%}<h2 class="sl__quote">{{ s.quote }}</h2>{%- endif -%}
+    <div class="sl__grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- if b.link != blank -%}<a class="sl__card" href="{{ b.link }}" {{ block.shopify_attributes }}>{%- else -%}<div class="sl__card" {{ block.shopify_attributes }}>{%- endif -%}
+          {%- if b.image != blank -%}
+            {{ b.image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1600', alt: b.title }}
+          {%- else -%}
+            {%- assign ph = forloop.index0 | modulo: 3 | plus: 1 -%}
+            <span class="sl__ph sl__ph--{{ ph }}" aria-hidden="true"></span>
+          {%- endif -%}
+          <span class="sl__shade" aria-hidden="true"></span>
+          <span class="sl__cap">
+            {%- if b.tag != blank -%}<span class="sl__tag">{{ b.tag }}</span>{%- endif -%}
+            {%- if b.title != blank -%}<span class="sl__title">{{ b.title }}</span>{%- endif -%}
+            {%- if b.link != blank and b.link_label != blank -%}
+              <span class="sl__link">{{ b.link_label }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+            {%- endif -%}
+          </span>
+        {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BRK Verão: lookbook",
+  "tag": "div",
+  "class": "section-brk-summer-lookbook",
+  "settings": [
+    { "type": "text", "id": "quote", "label": "Frase", "info": "Use <em>palavra</em> para destacar em cor.", "default": "Do primeiro mergulho ao último pôr do sol." },
+    { "type": "select", "id": "ratio", "label": "Formato das fotos (desktop)", "default": "4 / 5", "options": [ { "value": "4 / 5", "label": "Retrato 4:5" }, { "value": "1 / 1", "label": "Quadrado" }, { "value": "3 / 2", "label": "Paisagem 3:2" } ] },
+    { "type": "select", "id": "ratio_mobile", "label": "Formato das fotos (mobile)", "default": "4 / 5", "options": [ { "value": "4 / 5", "label": "Retrato 4:5" }, { "value": "1 / 1", "label": "Quadrado" } ] },
+    { "type": "header", "content": "Cores" },
+    { "type": "color", "id": "bg_color", "label": "Fundo", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#111111" },
+    { "type": "color", "id": "accent_color", "label": "Destaque (frase e botão)", "default": "#085b47" },
+    { "type": "range", "id": "radius", "label": "Arredondamento", "min": 0, "max": 16, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "gap", "label": "Espaço entre as fotos", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 8 },
+    { "type": "header", "content": "Espaçamento" },
+    { "type": "range", "id": "padding_top", "label": "Topo", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Base", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Topo (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Base (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Foto",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto", "info": "Ideal: 1200x1500." },
+        { "type": "text", "id": "tag", "label": "Chamada pequena", "default": "Look" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Dia de praia" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Texto do botão", "default": "Ver coleção" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "BRK Verão: lookbook" } ]
+}
+{% endschema %}
