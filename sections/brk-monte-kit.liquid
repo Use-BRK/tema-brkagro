@@ -236,6 +236,7 @@
   {%- comment -%} Personalização com nome: o mesmo modal da PDP/carrinho, em modo kit (não compra; devolve os dados) {%- endcomment -%}
   {%- if st.perso_enable -%}
     {%- assign cnm_kit_price = settings.cnm_cart_price | default: '29,90' -%}
+    {{ 'custom-name-modal.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'custom-name-modal.js' | asset_url }}" defer="defer"></script>
     <custom-name-modal
       id="cnm-kit-{{ section.id }}"
@@ -249,67 +250,7 @@
       data-mockup-costas="https://cdn.shopify.com/s/files/1/0887/2083/4857/files/MOCKUP_COSTAS.png"
       data-positions='{"frente":{"peito_esquerdo":{"cx":0.6,"cy":0.324,"maxW":0.16},"peito_direito":{"cx":0.389,"cy":0.323,"maxW":0.16}},"costas":{"costas_cima":{"cx":0.512,"cy":0.221,"maxW":0.31},"costas_baixo":{"cx":0.513,"cy":0.815,"maxW":0.31}}}'
     >
-      <div class="cnm__overlay"></div>
-      <div class="cnm__dialog" role="dialog" aria-modal="true" aria-label="Personalizar camisa">
-        <button type="button" class="cnm__close" aria-label="Fechar">&times;</button>
-        <h3 class="cnm__title">Personalize sua camisa</h3>
-        <p class="cnm__cart-product"></p>
-        <div class="cnm__stage">
-          <canvas class="cnm__canvas" width="1080" height="1080"></canvas>
-          <div class="cnm__zoom">
-            <button type="button" class="cnm__zoom-out" aria-label="Diminuir zoom">&minus;</button>
-            <button type="button" class="cnm__zoom-in" aria-label="Aumentar zoom">+</button>
-          </div>
-        </div>
-        <p class="cnm__illustrative">*Imagem meramente ilustrativa</p>
-        <div class="cnm__field">
-          <span class="cnm__label">O que personalizar:</span>
-          <div class="cnm__modes">
-            <button type="button" data-mode="name" class="active">Nome</button>
-            <button type="button" data-mode="company">Nome da Empresa</button>
-          </div>
-        </div>
-        <div class="cnm__field">
-          <label class="cnm__label cnm__name-label" for="cnm-name-kit-{{ section.id }}">Nome:</label>
-          <div class="cnm__name-wrap">
-            <textarea id="cnm-name-kit-{{ section.id }}" maxlength="20" rows="1" class="cnm__name" placeholder="Digite o nome" autocomplete="off"></textarea>
-            <span class="cnm__counter">0/20</span>
-          </div>
-        </div>
-        <div class="cnm__field">
-          <span class="cnm__label">Local:</span>
-          <div class="cnm__sides">
-            <button type="button" data-side="frente">FRENTE</button>
-            <button type="button" data-side="costas">COSTAS</button>
-          </div>
-        </div>
-        <div class="cnm__field">
-          <span class="cnm__label">Posição:</span>
-          <div class="cnm__positions" data-positions="frente">
-            <button type="button" data-pos-key="peito_esquerdo" data-pos-label="Peito Esquerdo">Peito Esquerdo</button>
-            <button type="button" data-pos-key="peito_direito" data-pos-label="Peito Direito">Peito Direito</button>
-          </div>
-          <div class="cnm__positions" data-positions="costas" hidden>
-            <button type="button" data-pos-key="costas_cima" data-pos-label="Costas Cima">Costas Cima</button>
-            <button type="button" data-pos-key="costas_baixo" data-pos-label="Costas Baixo">Costas Baixo</button>
-          </div>
-        </div>
-        <div class="cnm__disclaimer">
-          <p class="cnm__disclaimer-strong"><strong>A entrega do produto personalizado tem um prazo de 15 dias úteis.</strong></p>
-          <p>Vamos utilizar uma fonte padrão com alguma cor selecionada da camisa, não vamos escrever em laranja em uma parte da camisa que é laranja, em função de preservar o design da camisa.</p>
-          <p>O designer mantém os elementos visuais da camisa — nenhum texto da arte é removido para inserir o nome. Se o nome ficar no mesmo local de algum elemento, ele será adaptado pelo designer.</p>
-          <p>Não é possível trocar um produto personalizado.</p>
-        </div>
-        <p class="cnm__hint-up">Arraste pra cima para ver sua camisa</p>
-        <label class="cnm__terms">
-          <input type="checkbox" class="cnm__accept">
-          <span>Aceito os termos de personalização</span>
-        </label>
-        <p class="cnm__msg" hidden></p>
-        <button type="button" class="cnm__buy btn btn-primary w-full no-underline" disabled>
-          Adicionar ao kit (R$ {{ cnm_kit_price }})
-        </button>
-      </div>
+      {%- render 'custom-name-modal-dialog', uid: section.id, price: cnm_kit_price, buy_label: 'Adicionar ao kit', cart_mode: true -%}
     </custom-name-modal>
   {%- endif -%}
 
