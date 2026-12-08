@@ -12,6 +12,36 @@
     "slideshow_8KKtNU": {
       "type": "slideshow",
       "blocks": {
+        "slider_item_BYfP7G": {
+          "type": "slider_item",
+          "name": "Verão 2027",
+          "settings": {
+            "image": "shopify://shop_images/BannerDesk.gif",
+            "image_mobile": "shopify://shop_images/BannerMob.gif",
+            "overlay_opacity": 0,
+            "link_banner": "shopify://collections/verao-2027",
+            "slider_effect": "fade-in-right",
+            "subheading": "",
+            "heading": "",
+            "description": "",
+            "first_button_label": "",
+            "first_button_link": "",
+            "first_button_style": false,
+            "second_button_label": "",
+            "second_button_link": "",
+            "second_button_style": false,
+            "content_alignment": "center",
+            "content_position": "top-center",
+            "content_width": "full_width",
+            "content_max_width": 100,
+            "content_padding_block": 40,
+            "content_padding_inline": 0,
+            "show_content_background": false,
+            "content_background": "#ffffff",
+            "content_box_opacity": 100,
+            "content_alignment_mobile": "center"
+          }
+        },
         "slider_item_tRWWjQ": {
           "type": "slider_item",
           "name": "Natal BRK",
@@ -196,6 +226,7 @@
         }
       },
       "block_order": [
+        "slider_item_BYfP7G",
         "slider_item_tRWWjQ",
         "slider_item_N78qVx",
         "slider_item_MMEAVn",
@@ -294,20 +325,20 @@
     "collection_tab_kENEYA": {
       "type": "collection-tab",
       "blocks": {
-        "collection_NF8iU7": {
-          "type": "collection",
-          "settings": {
-            "collection": "safra-de-ouro",
-            "link": "",
-            "collection_title": "Safra de Ouro"
-          }
-        },
         "collection_3frNWE": {
           "type": "collection",
           "settings": {
             "collection": "essenciais-sem-estampa",
             "link": "",
             "collection_title": "Lisas Essenciais"
+          }
+        },
+        "collection_NF8iU7": {
+          "type": "collection",
+          "settings": {
+            "collection": "camisas-work",
+            "link": "",
+            "collection_title": "Camisas Work"
           }
         },
         "collection_btxCia": {
@@ -330,8 +361,8 @@
         }
       },
       "block_order": [
-        "collection_NF8iU7",
         "collection_3frNWE",
+        "collection_NF8iU7",
         "collection_btxCia",
         "collection_P7y9m3"
       ],
