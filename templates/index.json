@@ -408,6 +408,140 @@
         "stock_strip_threshold": 10
       }
     },
+    "brk_cards_1212": {
+      "type": "brk-collection-cards",
+      "blocks": {
+        "card_uv_masc": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-uv50-masculinas",
+            "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
+            "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 50,
+            "title": "Masculino",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_uv_fem": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-uv50-femininas",
+            "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
+            "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 50,
+            "title": "Feminino",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_infantil": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
+            "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
+            "photo_index": 1,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 40,
+            "title": "Infantil",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_work": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-work",
+            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
+            "photo_index": 2,
+            "zoom": 100,
+            "focus_x": 35,
+            "focus_y": 30,
+            "title": "Camisas Work",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_botao_masc": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-de-botao-masculinas",
+            "photo_product": "camisa-brk-m-l-western-preto-branco",
+            "photo_index": 2,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 50,
+            "title": "Country Masculina",
+            "tag": "",
+            "link": ""
+          }
+        },
+        "card_country_fem": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-de-botao-country-femininas",
+            "photo_product": "camisa-feminina-brk-m-l-classic-verde-turquesa",
+            "photo_index": 6,
+            "zoom": 100,
+            "focus_x": 50,
+            "focus_y": 50,
+            "title": "Country Feminina",
+            "tag": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_uv_masc",
+        "card_uv_fem",
+        "card_infantil",
+        "card_work",
+        "card_botao_masc",
+        "card_country_fem"
+      ],
+      "settings": {
+        "anchor": "doze",
+        "eyebrow": "BRK apresenta 12.12",
+        "title": "12% OFF <em>+ frete grátis</em>",
+        "subtitle": "Em todas as camisas UV BRK.",
+        "chips": "",
+        "head_style": "hero",
+        "default_tag": "",
+        "cta": "Aproveitar",
+        "link_sort": "best-selling",
+        "note": "",
+        "layout": "carousel",
+        "columns_mobile": "2",
+        "height_mobile_grid": 34,
+        "columns_desktop": 4,
+        "mobile_card_width": 72,
+        "full_width": true,
+        "height_desktop": 60,
+        "height_mobile": 50,
+        "radius": 6,
+        "gap": 10,
+        "fill_link": "",
+        "fill_bg": "#0b2a9e",
+        "decor": "doze",
+        "decor_pines": true,
+        "decor_lights": true,
+        "decor_snow": true,
+        "decor_balls": false,
+        "bg_image_opacity": 60,
+        "bg_color": "#0b2a9e",
+        "text_color": "#ffffff",
+        "accent_color": "#0a3fd6",
+        "cream_color": "#4f9bff",
+        "padding_top": 72,
+        "padding_bottom": 36,
+        "decor_watermark": "12/12"
+      }
+    },
     "brk_collection_cards": {
       "type": "brk-collection-cards",
       "blocks": {
@@ -599,7 +733,8 @@
         "cream_color": "#d9b45a",
         "padding_top": 72,
         "padding_bottom": 36
-      }
+      },
+      "disabled": true
     },
     "collection_tab_KRDaRe": {
       "type": "collection-tab",
@@ -1161,6 +1296,7 @@
     "slideshow_8KKtNU",
     "collection_overview_EqEWTR",
     "collection_tab_kENEYA",
+    "brk_cards_1212",
     "brk_collection_cards",
     "collection_tab_KRDaRe",
     "banner_packery_waf64X",

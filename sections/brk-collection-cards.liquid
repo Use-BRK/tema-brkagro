@@ -262,6 +262,64 @@
     #brk-cc-{{ section.id }} .xm__flake { display: none; }
   }
   {%- endif -%}
+  {%- if s.decor == 'doze' -%}
+  {%- comment -%} Decoração 12.12: azul royal, faixa diagonal de luz, feixes de luz, "12/12" gigante ao fundo, texto em itálico pesado {%- endcomment -%}
+  #brk-cc-{{ section.id }} { --cc-deep: color-mix(in srgb, var(--cc-bg) 55%, #000); --cc-glow: color-mix(in srgb, var(--cc-cream) 70%, #fff); overflow: hidden; background: radial-gradient(ellipse 70% 50% at 50% 18%, color-mix(in srgb, var(--cc-cream) 55%, transparent) 0%, transparent 70%), linear-gradient(180deg, var(--cc-bg) 0%, var(--cc-bg) 30%, var(--cc-deep) 100%); }
+  {%- if template.name == 'page' -%}
+  .shopify-section-group-footer-group .sec__icon-box { background: color-mix(in srgb, {{ s.bg_color }} 55%, #000); }
+  {%- endif -%}
+  #brk-cc-{{ section.id }} .cc__wrap { position: relative; z-index: 2; }
+  #brk-cc-{{ section.id }} .dz { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  #brk-cc-{{ section.id }} .dz__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ s.bg_image_opacity | divided_by: 100.0 }}; }
+  /* Faixa diagonal (como a arte: claro em cima, azul embaixo) */
+  #brk-cc-{{ section.id }} .dz__slash { position: absolute; left: -10%; right: -10%; top: 0; height: {{ s.decor_slash_height | default: 120 }}px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); transform: skewY(-5deg); transform-origin: 0 100%; }
+  #brk-cc-{{ section.id }} .dz__slash::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, var(--cc-glow) 35%, #fff 55%, var(--cc-glow) 70%, transparent 100%); box-shadow: 0 0 18px 3px color-mix(in srgb, var(--cc-glow) 70%, transparent); }
+  /* "12/12" gigante, vazado, atrás do título */
+  #brk-cc-{{ section.id }} .dz__mark { position: absolute; left: 50%; top: 10px; transform: translateX(-50%) skewX(-8deg); font-family: var(--heading-font, inherit); font-weight: 900; font-style: italic; font-size: clamp(160px, 24vw, 380px); line-height: .8; letter-spacing: -0.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.1); }
+  /* Feixes de luz horizontais (lens flare) */
+  #brk-cc-{{ section.id }} .dz__beam { position: absolute; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--cc-glow), #fff, var(--cc-glow), transparent); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--cc-glow) 60%, transparent); opacity: 0; animation: dz-beam 7s ease-in-out infinite; }
+  @keyframes dz-beam { 0%, 100% { opacity: 0; transform: translateX(-30px) scaleX(.6); } 45%, 55% { opacity: .85; transform: translateX(0) scaleX(1); } }
+  #brk-cc-{{ section.id }} .dz__spark { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px var(--cc-glow); animation: dz-spark 3.6s ease-in-out infinite; }
+  @keyframes dz-spark { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
+  /* Textos: itálico pesado em caixa alta */
+  #brk-cc-{{ section.id }} .cc__eyebrow { color: #fff; font-weight: 800; font-style: italic; letter-spacing: .28em; }
+  #brk-cc-{{ section.id }} .cc__eyebrow::before { display: none; }
+  #brk-cc-{{ section.id }} .cc__eyebrow::after { width: 90px; height: 2px; opacity: 1; background: linear-gradient(90deg, var(--cc-glow), transparent); }
+  #brk-cc-{{ section.id }} .cc__title { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.03em; line-height: .95; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  #brk-cc-{{ section.id }} .cc__title em {
+    display: block; font-style: italic; font-size: 1.1em; padding: .02em .06em .1em; margin-bottom: -.1em; white-space: nowrap;
+    color: transparent; -webkit-background-clip: text; background-clip: text; text-shadow: none;
+    background-image: linear-gradient(100deg, #cfe0ff 0%, #ffffff 25%, color-mix(in srgb, var(--cc-glow) 80%, #fff) 45%, #ffffff 55%, #cfe0ff 75%, #ffffff 100%);
+    background-size: 220% 100%; animation: dz-shine 5s linear infinite;
+  }
+  @keyframes dz-shine { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  #brk-cc-{{ section.id }} .cc__title, #brk-cc-{{ section.id }} .cc__sub, #brk-cc-{{ section.id }} .cc__name { text-wrap: balance; }
+  #brk-cc-{{ section.id }} .cc__sub { opacity: .9; font-weight: 600; }
+  #brk-cc-{{ section.id }} .cc__chips li { border: 1.5px solid var(--cc-glow); background: color-mix(in srgb, var(--cc-deep) 60%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--cc-glow) 35%, transparent), inset 0 0 10px color-mix(in srgb, var(--cc-glow) 20%, transparent); font-weight: 800; font-style: italic; letter-spacing: .08em; text-transform: uppercase; }
+  #brk-cc-{{ section.id }} .cc__chips li::before { background: var(--cc-glow); box-shadow: 0 0 6px var(--cc-glow); }
+  #brk-cc-{{ section.id }} .cc__card { outline: 1px solid color-mix(in srgb, var(--cc-glow) 60%, transparent); outline-offset: -7px; box-shadow: 0 14px 34px rgba(0,0,0,.4); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  #brk-cc-{{ section.id }} .cc__card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0,0,0,.5), 0 0 0 1px var(--cc-glow); }
+  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, rgba(4,14,60,0) 42%, rgba(4,14,60,.55) 68%, rgba(4,14,60,.94) 100%); }
+  #brk-cc-{{ section.id }} .cc__name { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.02em; }
+  #brk-cc-{{ section.id }} .cc__cta { color: #fff; border-color: var(--cc-glow); font-weight: 700; }
+  #brk-cc-{{ section.id }} .cc__tag { top: 16px; left: 16px; padding: 6px 10px; background: linear-gradient(135deg, var(--cc-accent), var(--cc-cream)); color: #fff; font-weight: 900; font-style: italic; box-shadow: 0 0 12px color-mix(in srgb, var(--cc-glow) 50%, transparent); }
+  #brk-cc-{{ section.id }} .cc__note span { background: none; border: 1px solid var(--cc-glow); color: #fff; }
+  #brk-cc-{{ section.id }} .cc__arrow { color: var(--cc-deep); }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} .dz__slash { height: {{ s.decor_slash_height_mobile | default: 70 }}px; }
+    #brk-cc-{{ section.id }} .dz__mark { font-size: 46vw; top: 18px; -webkit-text-stroke-width: 1.5px; }
+    #brk-cc-{{ section.id }} .cc__title { font-size: clamp(32px, 10vw, 46px); }
+    #brk-cc-{{ section.id }} .cc__title em { font-size: 1.12em; }
+    #brk-cc-{{ section.id }} .cc__sub { font-size: clamp(12px, 3.6vw, 15px); }
+    #brk-cc-{{ section.id }} .cc__chips li { font-size: clamp(10px, 2.9vw, 11px); padding: 6px 10px; }
+    #brk-cc-{{ section.id }} .cc__card { outline-offset: -5px; }
+    #brk-cc-{{ section.id }} .cc__tag { top: 10px; left: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #brk-cc-{{ section.id }} .dz__beam, #brk-cc-{{ section.id }} .dz__spark, #brk-cc-{{ section.id }} .cc__title em { animation: none; }
+    #brk-cc-{{ section.id }} .dz__beam { opacity: .5; }
+  }
+  {%- endif -%}
 </style>
 
 <section id="brk-cc-{{ section.id }}" class="brk-collection-cards{% if s.decor == 'natal' %} brk-collection-cards--natal{% endif %}">
@@ -315,6 +373,33 @@
             assign fsz = i | modulo: 3 | plus: 2
           -%}
           <span class="xm__flake" style="left: {{ fx }}%; width: {{ fsz }}px; height: {{ fsz }}px; animation-duration: {{ fdur }}s; animation-delay: -{{ fdel }}s; --dx: {{ fdx }}px; --fall: 1400px;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if s.decor == 'doze' -%}
+    <div class="dz" aria-hidden="true">
+      {%- if s.bg_image != blank -%}
+        {{ s.bg_image | image_url: width: 2000 | image_tag: class: 'dz__img', loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: '' }}
+      {%- endif -%}
+      {%- if s.decor_pines -%}<span class="dz__slash"></span>{%- endif -%}
+      {%- if s.decor_watermark != blank -%}<span class="dz__mark">{{ s.decor_watermark | escape }}</span>{%- endif -%}
+      {%- if s.decor_lights -%}
+        {%- assign dz_beams = '4,12,38,0|58,22,34,-2.2|12,48,26,-4.1|66,58,30,-1.3|30,86,36,-5.2|72,92,22,-3.4' | split: '|' -%}
+        {%- for b in dz_beams -%}
+          {%- assign bp = b | split: ',' -%}
+          <span class="dz__beam" style="left: {{ bp[0] }}%; top: {{ bp[1] }}%; width: {{ bp[2] }}%; animation-delay: {{ bp[3] }}s;"></span>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if s.decor_snow -%}
+        {%- for i in (1..26) -%}
+          {%- liquid
+            assign sx = i | times: 37 | modulo: 100
+            assign sy = i | times: 53 | modulo: 100
+            assign ss = i | modulo: 3 | plus: 2
+            assign sd = i | times: 7 | modulo: 36 | divided_by: 10.0
+          -%}
+          <span class="dz__spark" style="left: {{ sx }}%; top: {{ sy }}%; width: {{ ss }}px; height: {{ ss }}px; animation-delay: -{{ sd }}s;"></span>
         {%- endfor -%}
       {%- endif -%}
     </div>
@@ -515,11 +600,15 @@
     { "type": "url", "id": "fill_link", "label": "Link da imagem" },
     { "type": "color", "id": "fill_bg", "label": "Fundo atrás da imagem", "default": "#111214" },
     { "type": "header", "content": "Decoração" },
-    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (verde e dourado)" } ] },
+    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (verde e dourado)" }, { "value": "doze", "label": "12.12 (azul)" } ] },
+    { "type": "paragraph", "content": "No tema 12.12: pinheiros = faixa diagonal de luz; luzes = feixes de luz; brilhos = pontos de luz. Cor de realce = azul claro do brilho; Destaque = azul do selo." },
     { "type": "checkbox", "id": "decor_pines", "label": "Galhos de pinheiro nos cantos", "default": true },
     { "type": "checkbox", "id": "decor_lights", "label": "Luzes douradas piscando", "default": true },
     { "type": "checkbox", "id": "decor_snow", "label": "Brilhos caindo", "default": true },
     { "type": "checkbox", "id": "decor_balls", "label": "Bolas de Natal penduradas", "default": true },
+    { "type": "text", "id": "decor_watermark", "label": "Texto gigante ao fundo (12.12)", "info": "Só no tema 12.12. Vazio = não mostra.", "default": "12/12" },
+    { "type": "range", "id": "decor_slash_height", "label": "Altura da linha de luz (desktop, 12.12)", "min": 20, "max": 300, "step": 5, "unit": "px", "default": 120 },
+    { "type": "range", "id": "decor_slash_height_mobile", "label": "Altura da linha de luz (mobile, 12.12)", "min": 10, "max": 200, "step": 5, "unit": "px", "default": 70 },
     { "type": "image_picker", "id": "bg_image", "label": "Imagem de fundo (opcional)", "info": "Fica atrás da decoração. Ideal: foto escura (ex.: pinheiros com luzes)." },
     { "type": "range", "id": "bg_image_opacity", "label": "Opacidade da imagem", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 60 },
     { "type": "header", "content": "Cores e espaçamento" },

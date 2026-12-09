@@ -332,7 +332,7 @@
                   {%- comment -%} Item da promo (Configurações do tema > Promo % OFF > Item no menu): topo da gaveta, acima do "Monte seu kit" {%- endcomment -%}
                   {%- assign mmd_promo_pct = settings.pct_percent | append: '%' -%}
                   {%- assign mmd_promo_tag = settings.pct_menu_tag | replace: '[percent]', mmd_promo_pct -%}
-                  <li class="mmd-acc__item mmd-acc__item--l1 mmd-acc__item--link mmd-acc__item--promo">
+                  <li class="mmd-acc__item mmd-acc__item--l1 mmd-acc__item--link mmd-acc__item--promo" style="--promo-bg: {{ settings.pct_menu_bg }}; --promo-fg: {{ settings.pct_menu_color }}; --promo-tag-bg: {{ settings.pct_menu_tag_bg }};">
                     <a href="{{ settings.pct_menu_link | default: '#' }}" class="mmd-acc__head mmd-acc__head--link mmd-promo">
                       <span class="mmd-acc__head-title">{{ settings.pct_menu_text | escape }}</span>
                       {%- if mmd_promo_tag != blank -%}<span class="mmd-promo__tag">{{ mmd_promo_tag | escape }}</span>{%- endif -%}

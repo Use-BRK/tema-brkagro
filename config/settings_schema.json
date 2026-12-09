@@ -2381,7 +2381,10 @@
       { "type": "checkbox", "id": "pct_menu_enable", "label": "Mostrar item no menu", "default": false },
       { "type": "text", "id": "pct_menu_text", "label": "Texto", "default": "Especial de Natal" },
       { "type": "url", "id": "pct_menu_link", "label": "Link" },
-      { "type": "text", "id": "pct_menu_tag", "label": "Selo (mobile)", "info": "[percent] = desconto. Vazio = sem selo.", "default": "[percent] OFF" },
+      { "type": "text", "id": "pct_menu_tag", "label": "Selo (balão)", "info": "Aparece no balão do item (desktop e mobile). [percent] = desconto. Vazio = sem selo.", "default": "[percent] OFF" },
+      { "type": "color", "id": "pct_menu_bg", "label": "Fundo do item", "default": "#0f3b2c" },
+      { "type": "color", "id": "pct_menu_color", "label": "Texto do item", "default": "#e7c873" },
+      { "type": "color", "id": "pct_menu_tag_bg", "label": "Fundo do balão", "default": "#a8101a" },
       { "type": "header", "content": "Página do produto" },
       { "type": "text", "id": "pct_pdp_note", "label": "Aviso abaixo do preço", "info": "[percent] = desconto. Vazio = sem aviso.", "default": "[percent] OFF já aplicado no carrinho" }
     ]
