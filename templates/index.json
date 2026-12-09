@@ -537,16 +537,16 @@
             "link": ""
           }
         },
-        "card_copos": {
+        "card_work": {
           "type": "collection_card",
           "settings": {
-            "collection": "copos-e-garrafas-termicas",
-            "photo_product": "copo-termico-pesca-brasil-brk",
-            "photo_index": 5,
+            "collection": "camisas-work",
+            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
+            "photo_index": 2,
             "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Copos Térmicos",
+            "focus_x": 35,
+            "focus_y": 30,
+            "title": "Camisas Work",
             "tag": "",
             "link": ""
           }
@@ -555,14 +555,14 @@
       "block_order": [
         "card_pronta_masc",
         "card_pronta_fem",
+        "card_work",
         "card_infantil",
         "card_country_masc",
         "card_country_fem",
         "card_calcas",
         "card_botinas",
         "card_bones",
-        "card_oculos",
-        "card_copos"
+        "card_oculos"
       ],
       "settings": {
         "anchor": "natal",

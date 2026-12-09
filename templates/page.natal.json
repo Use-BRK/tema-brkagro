@@ -152,20 +152,6 @@
             "link": ""
           }
         },
-        "card_copos": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "copos-e-garrafas-termicas",
-            "photo_product": "copo-termico-pesca-brasil-brk",
-            "photo_index": 5,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Copos Térmicos",
-            "tag": "",
-            "link": ""
-          }
-        },
         "card_infantil": {
           "type": "collection_card",
           "settings": {
@@ -179,11 +165,26 @@
             "tag": "",
             "link": ""
           }
+        },
+        "card_work": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-work",
+            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
+            "photo_index": 2,
+            "zoom": 100,
+            "focus_x": 35,
+            "focus_y": 30,
+            "title": "Camisas Work",
+            "tag": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "card_pronta_masc",
         "card_pronta_fem",
+        "card_work",
         "card_infantil",
         "card_country_masc",
         "card_country_fem",
@@ -192,8 +193,7 @@
         "card_bones",
         "card_chapeus",
         "card_oculos",
-        "card_facas",
-        "card_copos"
+        "card_facas"
       ],
       "settings": {
         "anchor": "natal",
