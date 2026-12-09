@@ -1852,3 +1852,4 @@ product-addons[data-custom-class="size_chart"]:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .navigation__menu-content .brk-menu-promo > span::after, .mobile-menu-drawer .mmd-promo .mmd-promo__tag { animation: none; }
 }
+
