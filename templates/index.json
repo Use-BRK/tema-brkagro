@@ -540,7 +540,8 @@
         "padding_top": 72,
         "padding_bottom": 36,
         "decor_watermark": "12/12"
-      }
+      },
+      "disabled": true
     },
     "brk_collection_cards": {
       "type": "brk-collection-cards",
@@ -733,8 +734,7 @@
         "cream_color": "#d9b45a",
         "padding_top": 72,
         "padding_bottom": 36
-      },
-      "disabled": true
+      }
     },
     "collection_tab_KRDaRe": {
       "type": "collection-tab",

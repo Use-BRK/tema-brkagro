@@ -54,7 +54,7 @@
           <li class="level0 single brk-menu-promo-li" style="--promo-bg: {{ settings.pct_menu_bg }}; --promo-fg: {{ settings.pct_menu_color }}; --promo-tag-bg: {{ settings.pct_menu_tag_bg }};">
             <menu-item class="relative static-1025 flex justify-between align-center border-bottom border-bottom-1025-0 header-color px-15">
               <a class="brk-menu-promo no-underline py-10 relative lh-normal inline-flex min-h-55 min-h-1025-50 z-1 align-center" href="{{ settings.pct_menu_link | default: '#' }}">
-                <span{% if hm_promo_tag != blank %} data-tag="{{ hm_promo_tag | escape }}"{% endif %}><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>{{ settings.pct_menu_text | escape }}</span>
+                <span{% if hm_promo_tag != blank %} data-tag="{{ hm_promo_tag | escape }}"{% if hm_promo_tag.size <= 2 %} data-tag-icon{% endif %}{% endif %}><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>{{ settings.pct_menu_text | escape }}</span>
               </a>
             </menu-item>
           </li>
