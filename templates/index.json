@@ -164,13 +164,13 @@
         },
         "slider_item_rYBq93": {
           "type": "slider_item",
-          "name": "Nossa Senhora",
+          "name": "12.12",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/banner_desktop.png",
-            "image_mobile": "shopify://shop_images/MOBILE_18a38775-0712-4515-be31-c0aef534d26d.png",
+            "image": "shopify://shop_images/DESKTOP_6c2a16f4-d760-4b26-9b21-2a00856c8878.png",
+            "image_mobile": "shopify://shop_images/MOBILE_8.png",
             "overlay_opacity": 0,
-            "link_banner": "shopify://collections/nossa-senhora-aparecida",
+            "link_banner": "shopify://pages/12-12",
             "slider_effect": "fade-in-right",
             "subheading": "",
             "heading": "",
@@ -532,14 +532,16 @@
         "decor_lights": true,
         "decor_snow": true,
         "decor_balls": false,
+        "decor_watermark": "12/12",
+        "decor_slash_height": 120,
+        "decor_slash_height_mobile": 70,
         "bg_image_opacity": 60,
         "bg_color": "#0b2a9e",
         "text_color": "#ffffff",
         "accent_color": "#0a3fd6",
         "cream_color": "#4f9bff",
         "padding_top": 72,
-        "padding_bottom": 36,
-        "decor_watermark": "12/12"
+        "padding_bottom": 36
       }
     },
     "brk_collection_cards": {
@@ -571,6 +573,20 @@
             "title": "Feminino",
             "tag": "",
             "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Feminino"
+          }
+        },
+        "card_work": {
+          "type": "collection_card",
+          "settings": {
+            "collection": "camisas-work",
+            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
+            "photo_index": 2,
+            "zoom": 100,
+            "focus_x": 35,
+            "focus_y": 30,
+            "title": "Camisas Work",
+            "tag": "",
+            "link": ""
           }
         },
         "card_infantil": {
@@ -670,20 +686,6 @@
             "tag": "",
             "link": ""
           }
-        },
-        "card_work": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-work",
-            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
-            "photo_index": 2,
-            "zoom": 100,
-            "focus_x": 35,
-            "focus_y": 30,
-            "title": "Camisas Work",
-            "tag": "",
-            "link": ""
-          }
         }
       },
       "block_order": [
@@ -698,6 +700,7 @@
         "card_bones",
         "card_oculos"
       ],
+      "disabled": true,
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
@@ -726,6 +729,9 @@
         "decor_lights": true,
         "decor_snow": true,
         "decor_balls": true,
+        "decor_watermark": "12/12",
+        "decor_slash_height": 120,
+        "decor_slash_height_mobile": 70,
         "bg_image_opacity": 60,
         "bg_color": "#0f3b2c",
         "text_color": "#f7f1e1",
@@ -733,8 +739,7 @@
         "cream_color": "#d9b45a",
         "padding_top": 72,
         "padding_bottom": 36
-      },
-      "disabled": true
+      }
     },
     "collection_tab_KRDaRe": {
       "type": "collection-tab",
@@ -1309,4 +1314,3 @@
     "blog_posts_hmzMP6"
   ]
 }
-
