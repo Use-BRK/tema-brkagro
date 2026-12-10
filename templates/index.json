@@ -15,6 +15,7 @@
         "slider_item_BYfP7G": {
           "type": "slider_item",
           "name": "Verão 2027",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/BannerDesk.gif",
             "image_mobile": "shopify://shop_images/BannerMob.gif",
@@ -45,6 +46,7 @@
         "slider_item_tRWWjQ": {
           "type": "slider_item",
           "name": "Natal BRK",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_de_Natal_91667154-6d2e-4cbf-97ef-25713ffeb8fa.png",
             "image_mobile": "shopify://shop_images/Banner_Mobile_01f1a16d-b1d8-478e-b635-ea643c7c7693.png",
@@ -75,6 +77,7 @@
         "slider_item_N78qVx": {
           "type": "slider_item",
           "name": "Safra de ouro",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/BANNER_SAFRA_DE_OURO.jpg",
             "image_mobile": "shopify://shop_images/MOBILE_SAFRA_DE_OURO.jpg",
@@ -105,6 +108,7 @@
         "slider_item_MMEAVn": {
           "type": "slider_item",
           "name": "Lisas e Essenciais",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Lisas_Essenciais_Desktop.png",
             "image_mobile": "shopify://shop_images/Lisas_Essenciais_Mobile.png",
@@ -135,6 +139,7 @@
         "slider_item_nrmHUV": {
           "type": "slider_item",
           "name": "Botinas",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Botinas_bidensidade_Desktop.png",
             "image_mobile": "shopify://shop_images/Botinas_bidensidade_Mobile.png",
@@ -165,7 +170,6 @@
         "slider_item_rYBq93": {
           "type": "slider_item",
           "name": "12.12",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/DESKTOP_6c2a16f4-d760-4b26-9b21-2a00856c8878.png",
             "image_mobile": "shopify://shop_images/MOBILE_8.png",
