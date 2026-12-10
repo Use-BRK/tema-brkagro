@@ -2367,7 +2367,7 @@
     "settings": [
       { "type": "paragraph", "content": "Só a VITRINE do desconto (preço De/Por nos cards e na página do produto, selo). O desconto de verdade é o automático da Shopify (Descontos): as coleções e o % aqui precisam ser os MESMOS do desconto." },
       { "type": "checkbox", "id": "pct_enable", "label": "Ativar vitrine do desconto", "default": false },
-      { "type": "range", "id": "pct_percent", "label": "Desconto", "min": 5, "max": 70, "step": 5, "unit": "%", "default": 20 },
+      { "type": "range", "id": "pct_percent", "label": "Desconto", "min": 1, "max": 70, "step": 1, "unit": "%", "default": 20 },
       { "type": "collection_list", "id": "pct_collections", "label": "Coleções com desconto", "limit": 25 },
       { "type": "collection_list", "id": "pct_exclude", "label": "Coleções excluídas", "info": "Ex.: kits. Produto que está em alguma delas nunca entra.", "limit": 10 },
       { "type": "text", "id": "pct_exclude_types", "label": "Tipos de produto excluídos", "info": "Separados por vírgula (ex.: Kit).", "default": "Kit" },
