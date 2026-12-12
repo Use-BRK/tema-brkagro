@@ -171,8 +171,8 @@
           "type": "slider_item",
           "name": "12.12",
           "settings": {
-            "image": "shopify://shop_images/DESKTOP_6c2a16f4-d760-4b26-9b21-2a00856c8878_1.avif",
-            "image_mobile": "shopify://shop_images/MOBILE_8.avif",
+            "image": "shopify://shop_images/DESKTOP_6c2a16f4-d760-4b26-9b21-2a00856c8878_1.png",
+            "image_mobile": "shopify://shop_images/MOBILE_8_9c51bb8e-55a6-4d9a-982d-643bb5c083a6.png",
             "overlay_opacity": 0,
             "link_banner": "shopify://pages/12-12",
             "slider_effect": "fade-in-right",
