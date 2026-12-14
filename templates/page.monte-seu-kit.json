@@ -171,8 +171,9 @@
             "title": "Botinas masculinas",
             "text": "Couro legítimo, modelos country",
             "collection": "botinas-masculinas",
-            "discount": 49.9,
-            "code": "MONTESEUKIT-BOTINA"
+            "discount": 0,
+            "code": "",
+            "kit_price": 359.9
           }
         },
         "botas_trab": {
@@ -182,8 +183,9 @@
             "title": "Botinas de bidensidade",
             "text": "Resistentes para o dia a dia no campo",
             "collection": "botinas-de-trabalho",
-            "discount": 59.9,
-            "code": "MONTESEUKIT-TRAB"
+            "discount": 0,
+            "code": "MONTESEUKIT-TRAB",
+            "kit_price": 199.9
           }
         },
         "botas_fem": {
@@ -193,8 +195,9 @@
             "title": "Botinas femininas",
             "text": "Couro legítimo, conforto o dia todo",
             "collection": "botinas-femininas",
-            "discount": 49.9,
-            "code": "MONTESEUKIT-BOTINA"
+            "discount": 0,
+            "code": "",
+            "kit_price": 359.9
           }
         },
         "extra_calcas": {
@@ -216,7 +219,9 @@
             "text": "Proteção para o sol do campo",
             "collection": "oculos-de-sol",
             "focus": "top",
-            "image": "shopify://shop_images/oculos-aviador-marrom-humanizado.jpg"
+            "image": "shopify://shop_images/oculos-aviador-marrom-humanizado.jpg",
+            "kit_price": 139.9,
+            "code": "MONTESEUKIT-OCULOS"
           }
         },
         "extra_oculos_f": {
@@ -227,7 +232,9 @@
             "text": "Proteção para o sol do campo",
             "collection": "oculos-de-sol-feminino",
             "focus": "top",
-            "image": "shopify://shop_images/oculos-rose-gold-wood-humanizado.jpg"
+            "image": "shopify://shop_images/oculos-rose-gold-wood-humanizado.jpg",
+            "kit_price": 139.9,
+            "code": "MONTESEUKIT-OCULOS"
           }
         },
         "extra_bones": {
@@ -261,8 +268,8 @@
         "filtro_f7",
         "filtro_f8",
         "filtro_f9",
-        "botas_masc",
         "botas_trab",
+        "botas_masc",
         "botas_fem",
         "extra_calcas",
         "extra_oculos_m",
@@ -278,12 +285,16 @@
         "masc_image": "shopify://shop_images/01_50503259-24e5-4208-a93e-391173cb827d.jpg",
         "fem_image": "shopify://shop_images/4abce7ee-2865-47b8-a659-0faa899cdf38_fc277095-bc84-4bf9-b606-8ce1cc23e37a.png",
         "eyebrow": "",
-        "subheading": "<p>Escolha a camisa, a botina e o tamanho.</p>",
+        "subheading": "<p>Monte camisa + botina e pague menos em cada peça: camisa por R$ 149,90 e botina de bidensidade por R$ 199,90.</p>",
         "step1_short": "Perfil",
-        "step3_text": "Toque na botina e escolha o tamanho",
+        "step3_text": "Toque na botina e escolha o tamanho. O preço já é o do kit.",
         "boot_photo": "scene",
         "step4_text": "",
-        "hide_whatsapp": true
+        "hide_whatsapp": true,
+        "installments": 6,
+        "summary_note": "<p>Os descontos do kit entram sozinhos no carrinho.</p>",
+        "shirt_kit_discount": 20,
+        "shirt_code": "MONTESEUKIT-CAMISA"
       }
     }
   },

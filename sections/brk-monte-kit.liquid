@@ -32,6 +32,9 @@
       "sectionId": {{ section.id | json }},
       "perPage": {{ st.per_page | default: 24 }},
       "afterAdd": {{ st.after_add | json }},
+      "shirtKitDiscount": {{ st.shirt_kit_discount | default: 0 | times: 100 | round }},
+      "shirtCode": {{ st.shirt_code | strip | json }},
+      "installments": {{ st.installments | default: 1 }},
       "bootPhoto": {{ st.boot_photo | json }},
       "perso": {
         "enabled": {{ st.perso_enable | json }},
@@ -63,7 +66,8 @@
               "gender": {{ block.settings.gender | json }},
               "title": {{ block.settings.title | json }},
               "text": {{ block.settings.text | json }},
-              "discount": {{ block.settings.discount | times: 100 | round }},
+              "discount": {{ block.settings.discount | default: 0 | times: 100 | round }},
+              "kitPrice": {{ block.settings.kit_price | default: 0 | times: 100 | round }},
               "code": {{ block.settings.code | strip | json }},
               "products": [
                 {%- for product in block.settings.collection.products limit: 24 -%}
@@ -90,6 +94,8 @@
                   "image": {% if block.settings.image %}{{ block.settings.image | image_url: width: 700 | json }}{% else %}null{% endif %},
                   "focus": {{ block.settings.focus | json }},
                   "zoom": {{ block.settings.zoom | default: 112 }},
+                  "kitPrice": {{ block.settings.kit_price | default: 0 | times: 100 | round }},
+                  "code": {{ block.settings.code | strip | json }},
                   "products": [
                     {%- assign up_first = true -%}
                     {%- for product in block.settings.collection.products limit: 40 -%}
@@ -336,6 +342,8 @@
     { "type": "text", "id": "load_more_label", "label": "Botão carregar mais", "default": "Ver mais camisas" },
     { "type": "text", "id": "size_label", "label": "Rótulo tamanho da camisa", "default": "Escolha o tamanho" },
     { "type": "text", "id": "confirm_shirt_label", "label": "Botão confirmar camisa", "default": "Escolher esta camisa" },
+    { "type": "number", "id": "shirt_kit_discount", "label": "Desconto da camisa no kit (R$)", "info": "Ex.: 20 = camisa de R$ 169,90 sai por R$ 149,90. Só exibe: o desconto de verdade vem do cupom abaixo (mantenha os dois iguais). O preço normal aparece riscado." },
+    { "type": "text", "id": "shirt_code", "label": "Cupom da camisa no kit", "info": "Cupom Compre X Ganhe Y da Shopify (compra botina, ganha desconto na camisa). A página aplica sozinha ao adicionar o kit." },
     { "type": "checkbox", "id": "perso_enable", "label": "Permitir personalizar a camisa com nome", "info": "Usa o mesmo modal e o mesmo produto de personalização do carrinho (Configurações do tema › Personalizar no carrinho). Camisas FULL não mostram a opção.", "default": true },
     { "type": "text", "id": "perso_label", "label": "Texto do botão de personalizar", "default": "Quero meu nome na camisa" },
     { "type": "url", "id": "size_guide_url", "label": "Link da tabela de medidas" },
@@ -371,6 +379,7 @@
     { "type": "text", "id": "step5_title", "label": "Título", "default": "Seu kit está pronto" },
     { "type": "text", "id": "step5_text", "label": "Texto" },
     { "type": "text", "id": "add_label", "label": "Botão adicionar ao carrinho", "default": "Adicionar kit ao carrinho" },
+    { "type": "range", "id": "installments", "label": "Parcelas sem juros (no total do resumo)", "min": 1, "max": 12, "step": 1, "default": 6, "info": "1 = não mostra parcelamento." },
     { "type": "richtext", "id": "summary_note", "label": "Observação abaixo do botão", "default": "<p>O desconto do kit é aplicado automaticamente no carrinho.</p>" },
     {
       "type": "select", "id": "after_add", "label": "Depois de adicionar",
@@ -423,7 +432,9 @@
           "default": "center"
         },
         { "type": "range", "id": "zoom", "label": "Zoom da foto", "min": 100, "max": 180, "step": 5, "unit": "%", "default": 110 },
-        { "type": "collection", "id": "collection", "label": "Coleção" }
+        { "type": "collection", "id": "collection", "label": "Coleção" },
+        { "type": "number", "id": "kit_price", "label": "Preço no kit (R$)", "info": "Vazio = preço normal (o 'de' do produto continua riscado se houver). Só exibe: tem que bater com o cupom abaixo." },
+        { "type": "text", "id": "code", "label": "Cupom do preço no kit", "info": "Cupom Compre X Ganhe Y da Shopify. Aplicado sozinho quando um item desta categoria entra no kit." }
       ]
     },
     {
@@ -434,7 +445,8 @@
         { "type": "text", "id": "title", "label": "Título do grupo", "default": "Botinas" },
         { "type": "text", "id": "text", "label": "Texto do grupo" },
         { "type": "collection", "id": "collection", "label": "Coleção de botinas" },
-        { "type": "number", "id": "discount", "label": "Desconto do kit (R$)", "info": "Só exibe. Tem que ser igual ao valor do cupom abaixo.", "default": 49.9 },
+        { "type": "number", "id": "kit_price", "label": "Preço da botina no kit (R$)", "info": "Se preenchido, vale no lugar do desconto abaixo. O preço normal aparece riscado. Só exibe: tem que bater com o cupom." },
+        { "type": "number", "id": "discount", "label": "Desconto do kit (R$) — usado só se o preço no kit estiver vazio", "info": "Só exibe. Tem que ser igual ao valor do cupom abaixo.", "default": 49.9 },
         { "type": "text", "id": "code", "label": "Cupom do kit", "info": "Cupom Compre X Ganhe Y da Shopify. A página aplica sozinha no carrinho ao adicionar o kit (o desconto só acontece por aqui)." }
       ]
     }

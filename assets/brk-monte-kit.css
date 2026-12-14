@@ -898,3 +898,12 @@ html.bmk-bar-on #whatsapp-button-contact { bottom: 88px !important; transition: 
 .bmk__perso-thumb { display: grid; place-items: center; flex: none; width: 7.2rem; height: 7.2rem; border-radius: 8px; background: #e6f0ec; color: #085b47; }
 .bmk__perso-thumb svg { width: 2.6rem; height: 2.6rem; }
 @media (min-width: 750px) { .bmk__perso-thumb { width: 8.4rem; height: 8.4rem; } }
+
+/* Preço "de" riscado + parcelamento no total (14/12/2026) */
+.bmk__was { font-size: .82em; font-weight: 500; opacity: .55; margin-right: .3rem; }
+.bmk__card-price .bmk__was { display: inline-block; }
+.bmk__line-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.bmk__line-price .bmk__was { margin-right: 0; }
+.bmk__sheet-price .bmk__was { font-size: .8em; }
+.bmk__totals .is-parcel { margin-top: -.4rem; font-size: 1.25rem; color: var(--bmk-text); }
+.bmk__totals .is-parcel b { color: var(--bmk-ink); }

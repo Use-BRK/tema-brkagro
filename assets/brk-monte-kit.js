@@ -3,8 +3,9 @@
  * Etapas: 1 público → 2 camisa (+tamanho) → 3 botina (+numeração) → 4 extras (opcional) → 5 resumo.
  * - Camisas vêm de /collections/<handle>/products.json (paginado, só disponíveis).
  * - Botinas e extras vêm do JSON da seção.
- * - Preço do kit exibido = camisa + botina − desconto do grupo da botina. O desconto real é
- *   um desconto automático da Shopify; aqui só mostra.
+ * - Preço no kit: camisa (preço − shirtKitDiscount), botina (kitPrice do grupo; sem ele, preço − desconto) e
+ *   extras (kitPrice do bloco). O "de" riscado = maior entre preço e compare_at. O desconto real
+ *   vem dos cupons Compre X Ganhe Y da Shopify, aplicados ao adicionar; aqui só mostra.
  * - Adiciona tudo num /cart/add.js; camisa e botina levam a property `_kit`.
  * - Clarity: eventos `kit_<acao>`.
  */
@@ -46,11 +47,16 @@
       compare: v.compare_at_price ? Math.round(parseFloat(v.compare_at_price) * 100) : 0,
     })),
   });
-  const minPrice = (p) => {
-    const av = p.variants.filter((v) => v.available);
-    return Math.min(...(av.length ? av : p.variants).map((v) => v.price));
-  };
   const isAvailable = (p) => p.variants.some((v) => v.available);
+  // variante de menor preço (entre as disponíveis), para os cards
+  const minVariant = (p) => {
+    const av = p.variants.filter((v) => v.available);
+    return (av.length ? av : p.variants).reduce((a, v) => (v.price < a.price ? v : a));
+  };
+  const wasOf = (v) => Math.max(v.price, v.compare || 0);
+  // preço com o "de" riscado quando houver
+  const tag = (now, was, cls = "bmk__card-price") =>
+    `<span class="${cls}">${was > now ? `<s class="bmk__was">${money(was)}</s> ` : ""}${money(now)}</span>`;
   // ícones de traço (24x24) para a barra
   const ICON_PATH = {
     shirt: '<path d="M8.5 3.5 4 5.8 2.5 10l3 1.4 1-2.1V20.5h11V9.3l1 2.1 3-1.4L20 5.8l-4.5-2.3"/><path d="M8.5 3.5c.6 1.6 1.9 2.5 3.5 2.5s2.9-.9 3.5-2.5"/><path d="M12 6v5"/>',
@@ -183,17 +189,26 @@
     bootGroups() {
       return this.cfg.bootGroups.filter((g) => g.gender === this.state.gender);
     }
-    kitPrice(shirtCents, bootCents, discount) {
-      return Math.max(0, shirtCents + bootCents - discount);
+    shirtNow(v) {
+      return Math.max(0, v.price - (this.cfg.shirtKitDiscount || 0));
+    }
+    bootNow(v, g) {
+      if (g && g.kitPrice) return Math.min(v.price, g.kitPrice);
+      return Math.max(0, v.price - (g ? g.discount : 0));
+    }
+    extraOf(productId) {
+      return this.extras.find((e) => e.products.some((p) => p.id === productId)) || null;
+    }
+    extraNow(v, e) {
+      return e && e.kitPrice ? Math.min(v.price, e.kitPrice) : v.price;
     }
     totals() {
       const s = this.state;
       let full = 0, pay = 0;
-      if (s.shirt) { full += s.shirt.variant.price; pay += s.shirt.variant.price; }
+      if (s.shirt) { full += wasOf(s.shirt.variant); pay += this.shirtNow(s.shirt.variant); }
       if (s.shirt && s.shirt.perso) { full += this.perso.price; pay += this.perso.price; }
-      if (s.boot) { full += s.boot.variant.price; pay += s.boot.variant.price; }
-      if (s.shirt && s.boot) pay -= s.boot.group.discount;
-      s.upsell.forEach((u) => { full += u.variant.price; pay += u.variant.price; });
+      if (s.boot) { full += wasOf(s.boot.variant); pay += this.bootNow(s.boot.variant, s.boot.group); }
+      s.upsell.forEach((u, id) => { full += wasOf(u.variant); pay += this.extraNow(u.variant, this.extraOf(id)); });
       return { full, pay: Math.max(0, pay) };
     }
 
@@ -332,12 +347,13 @@
       // menor desconto do público = preço "a partir de" mais honesto
       const groups = this.bootGroups();
       const cheapest = groups.length
-        ? Math.min(...groups.flatMap((g) => g.products.filter(isAvailable).map((b) => minPrice(b) - g.discount)))
+        ? Math.min(...groups.flatMap((g) => g.products.filter(isAvailable).map((b) => this.bootNow(minVariant(b), g))))
         : null;
       grid.innerHTML = cache.items.length
         ? cache.items
             .map((p) => {
-              const price = minPrice(p);
+              const mv = minVariant(p);
+              const price = this.shirtNow(mv);
               const from = cheapest !== null && isFinite(cheapest) ? `<span class="bmk__card-kit">${esc(this.t.from)} <b>${money(price + cheapest)}</b></span>` : "";
               return `<button type="button" class="bmk__card${p.id === sel ? " is-selected" : ""}" data-bmk-shirt="${p.id}">
                 <span class="bmk__card-media">
@@ -347,7 +363,7 @@
                 </span>
                 <span class="bmk__card-body">
                   <span class="bmk__card-title">${esc(p.title)}</span>
-                  <span class="bmk__card-price">${money(price)}</span>
+                  ${tag(price, wasOf(mv))}
                   ${from}
                 </span>
               </button>`;
@@ -373,8 +389,10 @@
             <div class="bmk__grid bmk__grid--rail">
               ${items
                 .map((b) => {
-                  const price = minPrice(b);
-                  const kit = shirt ? this.kitPrice(shirt.variant.price, price, g.discount) : null;
+                  const bv = minVariant(b);
+                  const price = this.bootNow(bv, g);
+                  const off = wasOf(bv) - price;
+                  const kit = shirt ? this.shirtNow(shirt.variant) + price : null;
                   const isSel = sel && sel.product.id === b.id;
                   const sizesOk = b.variants.filter((v) => v.available).length;
                   const scene = this.cfg.bootPhoto === "scene" && b.scene;
@@ -384,15 +402,15 @@
                     <span class="bmk__card-media">
                       <img src="${esc(sized(main, 500))}" alt="${esc(b.title)}" loading="lazy" width="500" height="500">
                       ${alt ? `<img class="bmk__card-alt" src="${esc(sized(alt, 500))}" alt="" loading="lazy" width="500" height="500">` : ""}
-                      ${g.discount ? `<span class="bmk__badge">−R$ ${Math.round(g.discount / 100)}</span>` : ""}
+                      ${off > 0 ? `<span class="bmk__badge">−R$ ${Math.round(off / 100)}</span>` : ""}
                       ${sizesOk <= 3 ? `<span class="bmk__card-warn">Últimas numerações</span>` : ""}
                       ${isSel ? `<span class="bmk__card-check">✓ ${esc(sel.variant.title)}</span>` : ""}
                     </span>
                     <span class="bmk__card-body">
                       <span class="bmk__card-title">${esc(b.title)}</span>
                       ${kit !== null
-                        ? `<span class="bmk__kit-box"><small>O kit sai por:</small><s>${money(shirt.variant.price + price)}</s><strong>${money(kit)}</strong></span>`
-                        : `<span class="bmk__card-price">${money(price)}</span>`}
+                        ? `<span class="bmk__kit-box"><small>O kit sai por:</small><s>${money(wasOf(shirt.variant) + wasOf(bv))}</s><strong>${money(kit)}</strong></span>`
+                        : tag(price, wasOf(bv))}
                     </span>
                   </button>`;
                 })
@@ -433,7 +451,7 @@
           const open = this.openExtra === e.id;
           const ids = new Set(e.products.map((p) => p.id));
           const chosen = [...this.state.upsell.keys()].filter((id) => ids.has(id)).length;
-          const from = Math.min(...e.products.map(minPrice));
+          const from = Math.min(...e.products.map((p) => this.extraNow(minVariant(p), e)));
           const cover = e.image || e.products[0].scene || e.products[0].image;
           const isPhoto = !!(e.image || e.products[0].scene);
           return `<div class="bmk__extra${open ? " is-open" : ""}${chosen ? " has-pick" : ""}" data-bmk-extra-wrap="${esc(e.id)}">
@@ -467,7 +485,7 @@
         </span>
         <span class="bmk__card-body">
           <span class="bmk__card-title">${esc(p.title)}</span>
-          <span class="bmk__card-price">${money(minPrice(p))}</span>
+          ${(() => { const mv = minVariant(p); return tag(this.extraNow(mv, this.extraOf(p.id)), wasOf(mv)); })()}
           ${chosen
             ? `<button type="button" class="bmk__link" data-bmk-up-remove="${p.id}">Remover</button>`
             : `<span class="bmk__card-add">+ Adicionar</span>`}
@@ -480,7 +498,7 @@
       const s = this.state;
       if (!s.shirt || !s.boot) return;
       // camisa = foto humanizada (preenche); botina e extras = packshot inteiro, sem corte
-      const line = (item, label, step, fit = "contain") => `
+      const line = (item, label, step, fit = "contain", now = item.variant.price) => `
         <div class="bmk__line">
           <img class="is-${fit}" src="${esc(sized(item.product.image, 240))}" alt="" width="72" height="90">
           <div class="bmk__line-info">
@@ -489,11 +507,11 @@
             <span>${item.product.variants.length > 1 ? `Tamanho: <b>${esc(item.variant.title)}</b>` : ""}</span>
           </div>
           <div class="bmk__line-end">
-            <span>${money(item.variant.price)}</span>
+            <span class="bmk__line-price">${wasOf(item.variant) > now ? `<s class="bmk__was">${money(wasOf(item.variant))}</s>` : ""}${money(now)}</span>
             ${step ? `<button type="button" class="bmk__link" data-bmk-edit="${step}">Trocar</button>` : ""}
           </div>
         </div>`;
-      let html = line(s.shirt, "Camisa", 2, "cover");
+      let html = line(s.shirt, "Camisa", 2, "cover", this.shirtNow(s.shirt.variant));
       if (s.shirt.perso) {
         const p = s.shirt.perso;
         html += `<div class="bmk__line bmk__line--perso">
@@ -502,13 +520,15 @@
           <div class="bmk__line-end"><span>${money(this.perso.price)}</span><button type="button" class="bmk__link" data-bmk-perso-remove-kit>Remover</button></div>
         </div>`;
       }
-      html += line(s.boot, "Botina", 3);
-      s.upsell.forEach((u) => (html += line(u, "Extra", this.hasUpsell ? 4 : 0)));
+      html += line(s.boot, "Botina", 3, "contain", this.bootNow(s.boot.variant, s.boot.group));
+      s.upsell.forEach((u, id) => (html += line(u, "Extra", this.hasUpsell ? 4 : 0, "contain", this.extraNow(u.variant, this.extraOf(id)))));
       const { full, pay } = this.totals();
+      const n = Math.max(1, this.cfg.installments || 1);
       html += `<div class="bmk__totals">
-        <div><span>Valor avulso</span><s>${money(full)}</s></div>
-        <div class="is-save"><span>Você economizou</span><strong>${money(s.boot.group.discount)}</strong></div>
+        ${full > pay ? `<div><span>Valor avulso</span><s>${money(full)}</s></div>
+        <div class="is-save"><span>Você economizou</span><strong>${money(full - pay)}</strong></div>` : ""}
         <div class="is-total"><span>Total</span><strong>${money(pay)}</strong></div>
+        ${n > 1 ? `<div class="is-parcel"><span></span><span>ou ${n}x de <b>${money(Math.floor(pay / n))}</b> sem juros</span></div>` : ""}
       </div>`;
       this.$("[data-bmk-summary]").innerHTML = html;
     }
@@ -552,9 +572,10 @@
     paintSheet() {
       const { kind, product, group, variant } = this.sheet;
       const v = variant || product.variants.find((x) => x.available) || product.variants[0];
-      let price = `<b>${money(v.price)}</b>`;
+      const now = kind === "shirt" ? this.shirtNow(v) : kind === "boot" ? this.bootNow(v, group) : this.extraNow(v, this.extraOf(product.id));
+      let price = `${wasOf(v) > now ? `<s class="bmk__was">${money(wasOf(v))}</s> ` : ""}<b>${money(now)}</b>`;
       if (kind === "boot" && this.state.shirt) {
-        const kit = this.kitPrice(this.state.shirt.variant.price, v.price, group.discount);
+        const kit = this.shirtNow(this.state.shirt.variant) + now;
         price = `<span class="bmk__sheet-kit">${esc(this.t.kitPrice)} <b>${money(kit)}</b></span>`;
       }
       this.$("[data-bmk-sheet-price]").innerHTML = price;
@@ -732,7 +753,12 @@
         const data = await r.json();
         if (!r.ok) throw new Error(data.description || data.message || "erro");
         clarity("adicionado");
-        await this.applyCode(s.boot.group.code);
+        const codes = [this.cfg.shirtCode, s.boot.group.code];
+        s.upsell.forEach((u, id) => {
+          const e = this.extraOf(id);
+          if (e && e.code && this.extraNow(u.variant, e) < u.variant.price) codes.push(e.code);
+        });
+        await this.applyCodes(codes);
         await this.afterAdd();
       } catch (e) {
         console.error("[brk-monte-kit] add", e);
@@ -746,19 +772,22 @@
     // Cupom Compre X Ganhe Y do grupo da botina — mantém os cupons que já estavam no carrinho.
     // O app da Intelipost regrava as linhas logo depois do add (/cart/change.js) e, se cair junto
     // com o update do cupom, o cupom some: confere o carrinho e reaplica (até 3 tentativas).
-    async applyCode(code) {
-      if (!code) return;
-      const has = (cart) => (cart.discount_codes || []).some((d) => (d.code || "").toUpperCase() === code.toUpperCase());
+    async applyCodes(list) {
+      const want = [...new Set((list || []).filter(Boolean).map((c) => c.trim()).filter(Boolean))];
+      if (!want.length) return;
+      const upper = (c) => (c || "").toUpperCase();
+      const has = (cart) => want.every((code) => (cart.discount_codes || []).some((d) => upper(d.code) === upper(code)));
       try {
         for (let attempt = 0; attempt < 3; attempt++) {
           const cart = await fetch("/cart.js").then((r) => r.json());
           if (has(cart) && attempt > 0) return;
           if (!has(cart)) {
             const codes = (cart.discount_codes || []).map((d) => d.code).filter(Boolean);
+            const merged = [...codes, ...want.filter((c) => !codes.some((x) => upper(x) === upper(c)))];
             await fetch("/cart/update.js", {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ discount: [...codes, code].join(",") }),
+              body: JSON.stringify({ discount: merged.join(",") }),
             });
           }
           await new Promise((r) => setTimeout(r, 1200));
