@@ -1846,6 +1846,8 @@ product-addons[data-custom-class="size_chart"]:focus-visible {
   min-width: 27px; width: auto !important; padding: 0 5px !important; border-radius: 99px; background: var(--promo-tag-bg, #a8101a) !important; color: #fff !important; font-size: 15px; letter-spacing: 0; line-height: 1;
   box-shadow: none; animation: brk-gift-pop 2.6s ease-in-out infinite;
 }
+/* Balão só com emoji (ex.: 🎁): redondo e maior */
+.navigation__menu-content .brk-menu-promo > span[data-tag-icon]::after { top: -11px; right: -11px; width: 25px; height: 25px; padding: 0; font-size: 14px; }
 @keyframes brk-gift-pop { 0%, 80%, 100% { transform: scale(1) rotate(0); } 86% { transform: scale(1.15) rotate(-10deg); } 92% { transform: scale(1.05) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) {
   .navigation__menu-content .brk-menu-promo > span::after, .mobile-menu-drawer .mmd-promo .mmd-promo__tag { animation: none; }

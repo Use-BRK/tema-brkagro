@@ -546,7 +546,8 @@
         "cream_color": "#4f9bff",
         "padding_top": 72,
         "padding_bottom": 36
-      }
+      },
+      "disabled": true
     },
     "brk_collection_cards": {
       "type": "brk-collection-cards",
@@ -704,7 +705,6 @@
         "card_bones",
         "card_oculos"
       ],
-      "disabled": true,
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
