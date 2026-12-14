@@ -907,3 +907,8 @@ html.bmk-bar-on #whatsapp-button-contact { bottom: 88px !important; transition: 
 .bmk__sheet-price .bmk__was { font-size: .8em; }
 .bmk__totals .is-parcel { margin-top: -.4rem; font-size: 1.25rem; color: var(--bmk-text); }
 .bmk__totals .is-parcel b { color: var(--bmk-ink); }
+.bmk__depor { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; font-weight: 500; line-height: 1.2; }
+.bmk__depor-de { font-size: .85em; opacity: .75; }
+.bmk__depor .bmk__was { margin: 0 .1rem; opacity: 1; font-size: 1em; }
+.bmk__extra-from.bmk__depor .bmk__depor-de { font-size: .95em; }
+.bmk__depor b { font-weight: 700; color: var(--bmk-ink); }

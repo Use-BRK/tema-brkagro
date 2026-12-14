@@ -55,6 +55,11 @@
   };
   const wasOf = (v) => Math.max(v.price, v.compare || 0);
   // preço com o "de" riscado quando houver
+  // "de R$ X por R$ Y" (extras)
+  const dePor = (now, was, cls = "bmk__card-price") =>
+    was > now
+      ? `<span class="${cls} bmk__depor"><span class="bmk__depor-de">de <s class="bmk__was">${money(was)}</s></span><span class="bmk__depor-por">por <b>${money(now)}</b></span></span>`
+      : `<span class="${cls}">${money(now)}</span>`;
   const tag = (now, was, cls = "bmk__card-price") =>
     `<span class="${cls}">${was > now ? `<s class="bmk__was">${money(was)}</s> ` : ""}${money(now)}</span>`;
   // ícones de traço (24x24) para a barra
@@ -375,7 +380,6 @@
 
     /* ---------- etapa 3: botinas ---------- */
     renderBoots() {
-      const shirt = this.state.shirt;
       const sel = this.state.boot;
       this.$("[data-bmk-boots]").innerHTML = this.bootGroups()
         .map((g) => {
@@ -392,7 +396,6 @@
                   const bv = minVariant(b);
                   const price = this.bootNow(bv, g);
                   const off = wasOf(bv) - price;
-                  const kit = shirt ? this.shirtNow(shirt.variant) + price : null;
                   const isSel = sel && sel.product.id === b.id;
                   const sizesOk = b.variants.filter((v) => v.available).length;
                   const scene = this.cfg.bootPhoto === "scene" && b.scene;
@@ -408,9 +411,7 @@
                     </span>
                     <span class="bmk__card-body">
                       <span class="bmk__card-title">${esc(b.title)}</span>
-                      ${kit !== null
-                        ? `<span class="bmk__kit-box"><small>O kit sai por:</small><s>${money(wasOf(shirt.variant) + wasOf(bv))}</s><strong>${money(kit)}</strong></span>`
-                        : tag(price, wasOf(bv))}
+                      ${tag(price, wasOf(bv))}
                     </span>
                   </button>`;
                 })
@@ -451,7 +452,10 @@
           const open = this.openExtra === e.id;
           const ids = new Set(e.products.map((p) => p.id));
           const chosen = [...this.state.upsell.keys()].filter((id) => ids.has(id)).length;
-          const from = Math.min(...e.products.map((p) => this.extraNow(minVariant(p), e)));
+          // "a partir de": o mais barato no kit, com o "de" dele riscado
+          const best = e.products.map((p) => minVariant(p)).reduce((a, v) => (this.extraNow(v, e) < this.extraNow(a, e) ? v : a));
+          const from = this.extraNow(best, e);
+          const fromWas = wasOf(best);
           const cover = e.image || e.products[0].scene || e.products[0].image;
           const isPhoto = !!(e.image || e.products[0].scene);
           return `<div class="bmk__extra${open ? " is-open" : ""}${chosen ? " has-pick" : ""}" data-bmk-extra-wrap="${esc(e.id)}">
@@ -459,7 +463,9 @@
               <span class="bmk__extra-info">
                 <span class="bmk__extra-title">${esc(e.title)}${chosen ? `<span class="bmk__extra-count">${chosen} no kit</span>` : ""}</span>
                 ${e.text ? `<span class="bmk__extra-text">${esc(e.text)}</span>` : ""}
-                <span class="bmk__extra-from">a partir de <b>${money(from)}</b></span>
+                ${fromWas > from
+                  ? dePor(from, fromWas, "bmk__extra-from")
+                  : `<span class="bmk__extra-from">a partir de <b>${money(from)}</b></span>`}
               </span>
               <span class="bmk__extra-media${isPhoto ? " is-photo" : ""} is-focus-${esc(e.focus || "center")}" style="--bmk-zoom:${(e.zoom || 112) / 100}"><img src="${esc(sized(cover, 600))}" alt="" loading="lazy" width="600" height="600"></span>
               <span class="bmk__extra-chev" aria-hidden="true"></span>
@@ -485,7 +491,7 @@
         </span>
         <span class="bmk__card-body">
           <span class="bmk__card-title">${esc(p.title)}</span>
-          ${(() => { const mv = minVariant(p); return tag(this.extraNow(mv, this.extraOf(p.id)), wasOf(mv)); })()}
+          ${(() => { const mv = minVariant(p); return dePor(this.extraNow(mv, this.extraOf(p.id)), wasOf(mv)); })()}
           ${chosen
             ? `<button type="button" class="bmk__link" data-bmk-up-remove="${p.id}">Remover</button>`
             : `<span class="bmk__card-add">+ Adicionar</span>`}
@@ -574,10 +580,6 @@
       const v = variant || product.variants.find((x) => x.available) || product.variants[0];
       const now = kind === "shirt" ? this.shirtNow(v) : kind === "boot" ? this.bootNow(v, group) : this.extraNow(v, this.extraOf(product.id));
       let price = `${wasOf(v) > now ? `<s class="bmk__was">${money(wasOf(v))}</s> ` : ""}<b>${money(now)}</b>`;
-      if (kind === "boot" && this.state.shirt) {
-        const kit = this.shirtNow(this.state.shirt.variant) + now;
-        price = `<span class="bmk__sheet-kit">${esc(this.t.kitPrice)} <b>${money(kit)}</b></span>`;
-      }
       this.$("[data-bmk-sheet-price]").innerHTML = price;
       this.querySelectorAll("[data-bmk-size]").forEach((b) => b.classList.toggle("is-active", +b.dataset.bmkSize === variant?.id));
       const btn = this.$("[data-bmk-sheet-confirm]");
