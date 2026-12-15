@@ -771,21 +771,24 @@
         btn.classList.remove("is-loading");
       }
     }
-    // Cupom Compre X Ganhe Y do grupo da botina — mantém os cupons que já estavam no carrinho.
+    // Cupons do kit (camisa, botina, óculos, boné) — mantém os cupons que já estavam no carrinho.
+    // A Shopify aceita no máximo 5 códigos e descarta os do fim da lista: os do kit vão SEMPRE
+    // primeiro, senão um cupom antigo do cliente (VIMDOINSTA, BEMVINDO...) derruba o do óculos/boné.
     // O app da Intelipost regrava as linhas logo depois do add (/cart/change.js) e, se cair junto
     // com o update do cupom, o cupom some: confere o carrinho e reaplica (até 3 tentativas).
     async applyCodes(list) {
       const want = [...new Set((list || []).filter(Boolean).map((c) => c.trim()).filter(Boolean))];
       if (!want.length) return;
       const upper = (c) => (c || "").toUpperCase();
-      const has = (cart) => want.every((code) => (cart.discount_codes || []).some((d) => upper(d.code) === upper(code)));
+      const has = (cart) =>
+        want.every((code) => (cart.discount_codes || []).some((d) => upper(d.code) === upper(code) && d.applicable !== false));
       try {
         for (let attempt = 0; attempt < 3; attempt++) {
           const cart = await fetch("/cart.js").then((r) => r.json());
           if (has(cart) && attempt > 0) return;
           if (!has(cart)) {
             const codes = (cart.discount_codes || []).map((d) => d.code).filter(Boolean);
-            const merged = [...codes, ...want.filter((c) => !codes.some((x) => upper(x) === upper(c)))];
+            const merged = [...want, ...codes.filter((c) => !want.some((x) => upper(x) === upper(c)))];
             await fetch("/cart/update.js", {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
