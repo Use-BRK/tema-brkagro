@@ -426,6 +426,7 @@
           position_index: default_position,
           desktop_layout: desktop_layout
         %}
+        {% render 'share-button', product: product %}
         {% if wishlist == empty %}
           {% assign action_when_click_added_wishlist = 'remove' %}
         {% endif %}
