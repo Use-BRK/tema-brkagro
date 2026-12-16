@@ -16,8 +16,8 @@
           "type": "slider_item",
           "name": "Natal BRK",
           "settings": {
-            "image": "shopify://shop_images/Banner_de_Natal_91667154-6d2e-4cbf-97ef-25713ffeb8fa.png",
-            "image_mobile": "shopify://shop_images/Banner_Mobile_01f1a16d-b1d8-478e-b635-ea643c7c7693.png",
+            "image": "shopify://shop_images/natal-10off-agro-desktop.jpg",
+            "image_mobile": "shopify://shop_images/natal-10off-agro-mobile.jpg",
             "overlay_opacity": 0,
             "link_banner": "shopify://pages/especial-de-natal",
             "slider_effect": "fade-in-right",
@@ -70,7 +70,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_BYfP7G": {
           "type": "slider_item",
@@ -100,7 +101,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_MMEAVn": {
           "type": "slider_item",
@@ -130,7 +132,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_nrmHUV": {
           "type": "slider_item",
@@ -160,7 +163,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_N78qVx": {
           "type": "slider_item",
@@ -551,7 +555,7 @@
         "card_pronta_masc": {
           "type": "collection_card",
           "settings": {
-            "collection": "envios-imediatos",
+            "collection": "camisas-uv50-masculinas",
             "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
             "photo_index": 1,
             "zoom": 100,
@@ -559,13 +563,13 @@
             "focus_y": 50,
             "title": "Masculino",
             "tag": "",
-            "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Masculino"
+            "link": ""
           }
         },
         "card_pronta_fem": {
           "type": "collection_card",
           "settings": {
-            "collection": "envios-imediatos",
+            "collection": "camisas-uv50-femininas",
             "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
             "photo_index": 1,
             "zoom": 100,
@@ -573,7 +577,7 @@
             "focus_y": 50,
             "title": "Feminino",
             "tag": "",
-            "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Feminino"
+            "link": ""
           }
         },
         "card_work": {
@@ -593,7 +597,7 @@
         "card_infantil": {
           "type": "collection_card",
           "settings": {
-            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
+            "collection": "camisas-uv50-infantil",
             "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
             "photo_index": 1,
             "zoom": 100,
@@ -704,9 +708,9 @@
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
-        "title": "&nbsp;Seu Natal com <em>mais vantagens</em>",
-        "subtitle": "Tudo à pronta entrega, com envio rápido pra você.",
-        "chips": "Frete grátis a partir de R$150",
+        "title": "Seu Natal com <em>10% OFF</em>",
+        "subtitle": "O presente certo pra quem vive o agro.",
+        "chips": "Frete grátis acima de R$199",
         "head_style": "hero",
         "default_tag": "",
         "cta": "Ver presentes",
@@ -1133,8 +1137,8 @@
           "settings": {
             "icon_svg": "truck",
             "custom_svg": "",
-            "heading": "Frete Fixo",
-            "description": "<p><strong>Frete fixo</strong> para todo o Brasil por apenas <strong>R$9,90! </strong>Entrega rápida BRK</p>"
+            "heading": "Frete Grátis",
+            "description": "<p><strong>Frete grátis</strong> para todo o Brasil em pedidos acima de <strong>R$199</strong>. Entrega rápida BRK</p>"
           }
         },
         "icon_box_bDntUA": {

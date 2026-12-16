@@ -15,7 +15,7 @@
         "card_pronta_masc": {
           "type": "collection_card",
           "settings": {
-            "collection": "envios-imediatos",
+            "collection": "camisas-uv50-masculinas",
             "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
             "photo_index": 1,
             "zoom": 100,
@@ -23,13 +23,13 @@
             "focus_y": 50,
             "title": "Masculino",
             "tag": "",
-            "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Masculino"
+            "link": ""
           }
         },
         "card_pronta_fem": {
           "type": "collection_card",
           "settings": {
-            "collection": "envios-imediatos",
+            "collection": "camisas-uv50-femininas",
             "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
             "photo_index": 1,
             "zoom": 100,
@@ -37,7 +37,7 @@
             "focus_y": 50,
             "title": "Feminino",
             "tag": "",
-            "link": "/collections/envios-imediatos?filter.p.m.custom.genero=Feminino"
+            "link": ""
           }
         },
         "card_country_masc": {
@@ -155,7 +155,7 @@
         "card_infantil": {
           "type": "collection_card",
           "settings": {
-            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
+            "collection": "camisas-uv50-infantil",
             "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
             "photo_index": 1,
             "zoom": 100,
@@ -198,9 +198,9 @@
       "settings": {
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
-        "title": "Seu Natal com <em>mais vantagens</em>",
-        "subtitle": "Tudo à pronta entrega, com envio rápido pra você.",
-        "chips": "Frete grátis a partir de R$150",
+        "title": "Seu Natal com <em>10% OFF</em>",
+        "subtitle": "O presente certo pra quem vive o agro.",
+        "chips": "Frete grátis acima de R$199",
         "default_tag": "",
         "cta": "Aproveite agora",
         "link_sort": "best-selling",
