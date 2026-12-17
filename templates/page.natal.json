@@ -68,20 +68,6 @@
             "link": ""
           }
         },
-        "card_calcas": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "calcas-jeans",
-            "photo_product": "calca-masculina-brk-badlands-jeans",
-            "photo_index": 2,
-            "zoom": 140,
-            "focus_x": 55,
-            "focus_y": 66,
-            "title": "Calças",
-            "tag": "",
-            "link": ""
-          }
-        },
         "card_botinas": {
           "type": "collection_card",
           "settings": {
@@ -188,7 +174,6 @@
         "card_infantil",
         "card_country_masc",
         "card_country_fem",
-        "card_calcas",
         "card_botinas",
         "card_bones",
         "card_chapeus",
@@ -199,7 +184,7 @@
         "anchor": "natal",
         "eyebrow": "Especial de Natal BRK",
         "title": "Seu Natal com <em>10% OFF</em>",
-        "subtitle": "O presente certo pra quem vive o agro.",
+        "subtitle": "A oportunidade certa pra quem vive o agro.",
         "chips": "Frete grátis acima de R$199",
         "default_tag": "",
         "cta": "Aproveite agora",
