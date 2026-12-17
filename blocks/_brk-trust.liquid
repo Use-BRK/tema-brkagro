@@ -21,6 +21,13 @@
   endif
 -%}
 <div class="brk-trust brk-trust--buybox" style="--brk-accent: {{ accent }};" {{ block.shopify_attributes }}>
+  <div class="brk-trust__card">
+  {%- comment -%} Blocos de app dentro do cartão (calculadora de frete), acima das quebras de objeção. {%- endcomment -%}
+  {%- capture brk_trust_filhos -%}{%- content_for 'blocks' -%}{%- endcapture -%}
+  {%- comment -%} A calculadora (Kokfy) só aparece com a calculadora de frete do tema ligada (teste A/B). {%- endcomment -%}
+  {%- if brk_trust_filhos != blank and settings.show_estimate_shipping_rates -%}
+    <div class="brk-trust__frete">{{ brk_trust_filhos }}</div>
+  {%- endif -%}
   <ul class="brk-trust__grid">
     {%- for i in (1..5) -%}
       {%- liquid
@@ -48,19 +55,26 @@
       </li>
     {%- endif -%}
   </ul>
+  </div>
   {%- if st.show_production_deadline and is_producao -%}
     <p class="brk-trust__note">*prazo de produção, não incluso o prazo da transportadora</p>
   {%- endif -%}
 </div>
 <style>
   .brk-trust--buybox { --brk-accent: #085b47; margin-block: 2rem; }
-  .brk-trust__grid {
-    list-style: none; margin: 0; padding: 1.6rem 1.8rem;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem;
+  .brk-trust__card {
     background: #f7f6f2;
     border: 1px solid #efede7;
     border-radius: 14px;
+    overflow: hidden;
   }
+  .brk-trust__grid {
+    list-style: none; margin: 0; padding: 1.6rem 1.8rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem;
+  }
+
+  /* Calculadora de frete (app Kokfy) dentro do cartão; o visual dela fica em assets/brk-calc-envio.css */
+  .brk-trust__frete { padding: 1.6rem 1.8rem 1.4rem; border-bottom: 1px solid #e7e4dc; }
   .brk-trust__item { display: flex; align-items: center; gap: 1rem; min-width: 0; }
   .brk-trust__icon {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
@@ -79,6 +93,8 @@
     font-size: 1.1rem; line-height: 1.35; color: #9a9a92;
   }
   @media (max-width: 480px) {
+    .brk-trust__card { border-radius: 12px; }
+    .brk-trust__frete { padding: 1.4rem 1.2rem 1.2rem; }
     /* colunas pelo conteúdo: evita quebrar "Qualidade Garantida" / "Compra 100% Segura" */
     .brk-trust__grid {
       grid-template-columns: auto auto; justify-content: space-between;
@@ -94,6 +110,7 @@
 {
   "name": "BRK Trust (buy box)",
   "tag": null,
+  "blocks": [{ "type": "@app" }],
   "settings": [
     { "type": "color", "id": "accent_color", "label": "Cor de destaque", "default": "#085b47" },
     { "type": "header", "content": "Quebra de objeção 1" },
