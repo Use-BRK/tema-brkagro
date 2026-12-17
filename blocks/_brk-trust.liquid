@@ -24,7 +24,8 @@
   <div class="brk-trust__card">
   {%- comment -%} Blocos de app dentro do cartão (calculadora de frete), acima das quebras de objeção. {%- endcomment -%}
   {%- capture brk_trust_filhos -%}{%- content_for 'blocks' -%}{%- endcapture -%}
-  {%- if brk_trust_filhos != blank -%}
+  {%- comment -%} A calculadora (Kokfy) só aparece com a calculadora de frete do tema ligada (teste A/B). {%- endcomment -%}
+  {%- if brk_trust_filhos != blank and settings.show_estimate_shipping_rates -%}
     <div class="brk-trust__frete">{{ brk_trust_filhos }}</div>
   {%- endif -%}
   <ul class="brk-trust__grid">
