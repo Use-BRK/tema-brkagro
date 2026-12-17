@@ -240,7 +240,40 @@
             "algodao": "1",
             "imediato": "0"
           },
-          "blocks": {}
+          "blocks": {
+            "frete_no_produto_shipping_calc_mfbXjr": {
+              "type": "shopify://apps/frete-produto-upsell-carrinho/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
+              "disabled": true,
+              "settings": {
+                "shipping_calculator": true,
+                "show_localization": true,
+                "background_color_container": "rgba(0,0,0,0)",
+                "background_header": "#fafafa",
+                "background_local": "#fafafa",
+                "btnshipping": "#085b47",
+                "color_text": "#efe9da",
+                "color_shipping": "#085b47",
+                "color_ship_name": "#000000",
+                "color_shipping_date": "#000000",
+                "padding_inner": 0,
+                "padding_external": 12,
+                "space_top": 0,
+                "height_input": 45,
+                "border_radius": 0,
+                "text_btn": "Consultar",
+                "text_title": "Calcule o Frete do produto",
+                "placeholder": "Digite seu CEP",
+                "pickup": "",
+                "dont_show_products": [],
+                "show_dont_know_cep": false,
+                "dont_know_cep_text": "Não sei meu CEP",
+                "no_rates_message": "Chame nossa equipe no WhatsApp para cotar"
+              }
+            }
+          },
+          "block_order": [
+            "frete_no_produto_shipping_calc_mfbXjr"
+          ]
         },
         "brk_specs_buybox": {
           "type": "_brk-specs",
@@ -333,35 +366,6 @@
           },
           "blocks": {}
         },
-        "frete_no_produto_shipping_calc_mfbXjr": {
-          "type": "shopify://apps/frete-produto-upsell-carrinho/blocks/shipping_calc/86063d43-a133-4046-bbed-b9bfb712ccba",
-          "disabled": true,
-          "settings": {
-            "shipping_calculator": true,
-            "show_localization": true,
-            "background_color_container": "rgba(0,0,0,0)",
-            "background_header": "#fafafa",
-            "background_local": "#fafafa",
-            "btnshipping": "#085b47",
-            "color_text": "#efe9da",
-            "color_shipping": "#085b47",
-            "color_ship_name": "#000000",
-            "color_shipping_date": "#000000",
-            "padding_inner": 0,
-            "padding_external": 12,
-            "space_top": 0,
-            "height_input": 45,
-            "border_radius": 0,
-            "text_btn": "Consultar",
-            "text_title": "Calcule o Frete",
-            "placeholder": "Digite seu CEP",
-            "pickup": "",
-            "dont_show_products": [],
-            "show_dont_know_cep": false,
-            "dont_know_cep_text": "Não sei meu CEP",
-            "no_rates_message": "Chame nossa equipe no WhatsApp para cotar"
-          }
-        },
         "product_grouped_6epkNf": {
           "type": "_product-grouped",
           "settings": {
@@ -432,7 +436,6 @@
         "brk_specs_buybox",
         "delivery_return_iJHeMD",
         "brk_ugc_buybox",
-        "frete_no_produto_shipping_calc_mfbXjr",
         "product_grouped_6epkNf",
         "more_colors_3zmxGq",
         "product_collapsible_row_HB7ApJ",

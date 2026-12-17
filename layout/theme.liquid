@@ -300,5 +300,10 @@
     </script>
     {% endcomment %}
   <script src="https://fusion-api.usebrk.com.br/onsite.js" defer></script>
+  {%- comment -%} Cálculo de frete: marca o grupo do teste A/B no carrinho e, com a calculadora ligada, carrega o visual e as regras da calculadora do produto. {%- endcomment -%}
+  {%- render 'brk-ab-frete' -%}
+  {%- if template.name == 'product' and settings.show_estimate_shipping_rates -%}
+    {%- render 'brk-frete-produto', product: product -%}
+  {%- endif -%}
   </body>
 </html>
