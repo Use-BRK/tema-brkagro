@@ -9,5 +9,42 @@
  */
 {
   "context": {},
-  "current": {}
+  "current": {
+    "show_estimate_shipping_rates": true,
+    "color_schemes": {
+      "default": {
+        "settings": {}
+      },
+      "scheme-4faf0e4d-27f4-4d02-bc51-617383bab1a9": {
+        "settings": {}
+      },
+      "scheme-bb1431b0-be4a-4b03-a450-f572c07e3904": {
+        "settings": {}
+      },
+      "scheme-2b5c6c91-201d-4fb1-aba3-e6d562656976": {
+        "settings": {}
+      },
+      "scheme-accf3b11-ba40-4a3e-bafb-243ece6683ec": {
+        "settings": {}
+      },
+      "scheme-a07f02f4-f1f2-4ea3-9eeb-577115ec9f47": {
+        "settings": {}
+      },
+      "scheme-d1483117-09cb-4b59-a57e-4f771e4a4d7b": {
+        "settings": {}
+      },
+      "scheme-d974d385-6b51-44ef-85ca-6d85a4af76ac": {
+        "settings": {}
+      },
+      "scheme-6a9d954b-0454-4f9a-9a46-168c51be1b2d": {
+        "settings": {}
+      },
+      "scheme-ffffff-chapeus-topbar": {
+        "settings": {}
+      },
+      "scheme-0f294b-chapeus-importados": {
+        "settings": {}
+      }
+    }
+  }
 }
