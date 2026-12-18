@@ -70,8 +70,7 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
         "slider_item_BYfP7G": {
           "type": "slider_item",
@@ -101,8 +100,7 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
         "slider_item_MMEAVn": {
           "type": "slider_item",
@@ -132,17 +130,16 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
-        "slider_item_nrmHUV": {
+        "slider_item_N78qVx": {
           "type": "slider_item",
-          "name": "Botinas",
+          "name": "Safra de ouro",
           "settings": {
-            "image": "shopify://shop_images/Botinas_bidensidade_Desktop.png",
-            "image_mobile": "shopify://shop_images/Botinas_bidensidade_Mobile.png",
+            "image": "shopify://shop_images/BANNER_SAFRA_DE_OURO.jpg",
+            "image_mobile": "shopify://shop_images/MOBILE_SAFRA_DE_OURO.jpg",
             "overlay_opacity": 0,
-            "link_banner": "shopify://collections/botinas-de-trabalho",
+            "link_banner": "shopify://collections/safra-de-ouro",
             "slider_effect": "fade-in-right",
             "subheading": "",
             "heading": "",
@@ -163,18 +160,16 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
-        "slider_item_N78qVx": {
+        "slider_item_nrmHUV": {
           "type": "slider_item",
-          "name": "Safra de ouro",
-          "disabled": true,
+          "name": "Botinas",
           "settings": {
-            "image": "shopify://shop_images/BANNER_SAFRA_DE_OURO.jpg",
-            "image_mobile": "shopify://shop_images/MOBILE_SAFRA_DE_OURO.jpg",
+            "image": "shopify://shop_images/Botinas_bidensidade_Desktop.png",
+            "image_mobile": "shopify://shop_images/Botinas_bidensidade_Mobile.png",
             "overlay_opacity": 0,
-            "link_banner": "shopify://collections/safra-de-ouro",
+            "link_banner": "shopify://collections/botinas-de-trabalho",
             "slider_effect": "fade-in-right",
             "subheading": "",
             "heading": "",
@@ -234,8 +229,8 @@
         "slider_item_rYBq93",
         "slider_item_BYfP7G",
         "slider_item_MMEAVn",
-        "slider_item_nrmHUV",
         "slider_item_N78qVx",
+        "slider_item_nrmHUV",
         "slider_item_K3DbMk"
       ],
       "custom_css": [],
@@ -537,6 +532,9 @@
         "decor_lights": true,
         "decor_snow": true,
         "decor_balls": false,
+        "decor_glow": "#3f8a68",
+        "decor_shade": "#061c14",
+        "decor_title_tone": "gold",
         "decor_watermark": "12/12",
         "decor_slash_height": 120,
         "decor_slash_height_mobile": 70,
@@ -733,6 +731,9 @@
         "decor_lights": true,
         "decor_snow": true,
         "decor_balls": true,
+        "decor_glow": "#3f8a68",
+        "decor_shade": "#061c14",
+        "decor_title_tone": "gold",
         "decor_watermark": "12/12",
         "decor_slash_height": 120,
         "decor_slash_height_mobile": 70,
