@@ -191,37 +191,6 @@
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
           }
-        },
-        "slider_item_K3DbMk": {
-          "type": "slider_item",
-          "name": "Chapeu",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Banner_Chapeus_Home_desktop_3123afdd-5a55-4842-8270-e66dae51fe8b.png",
-            "image_mobile": "shopify://shop_images/Banner_Chapeus_Home_mobile.png",
-            "overlay_opacity": 0,
-            "link_banner": "shopify://collections/facas-de-churrasco",
-            "slider_effect": "fade-in-right",
-            "subheading": "",
-            "heading": "",
-            "description": "",
-            "first_button_label": "",
-            "first_button_link": "",
-            "first_button_style": false,
-            "second_button_label": "",
-            "second_button_link": "",
-            "second_button_style": false,
-            "content_alignment": "center",
-            "content_position": "top-center",
-            "content_width": "full_width",
-            "content_max_width": 100,
-            "content_padding_block": 40,
-            "content_padding_inline": 0,
-            "show_content_background": false,
-            "content_background": "#ffffff",
-            "content_box_opacity": 100,
-            "content_alignment_mobile": "center"
-          }
         }
       },
       "block_order": [
@@ -230,8 +199,7 @@
         "slider_item_BYfP7G",
         "slider_item_MMEAVn",
         "slider_item_N78qVx",
-        "slider_item_nrmHUV",
-        "slider_item_K3DbMk"
+        "slider_item_nrmHUV"
       ],
       "custom_css": [],
       "name": "Fullbanners",
@@ -267,60 +235,6 @@
         "reset_spacing": true
       }
     },
-    "collection_overview_EqEWTR": {
-      "type": "collection-overview",
-      "blocks": {
-        "content_item_ygJjfd": {
-          "type": "content_item",
-          "settings": {
-            "image_link": "",
-            "heading": "Eco Vero Collection",
-            "heading_font_size": 18,
-            "heading_font_weight": "heading_weight",
-            "heading_uppercase": true
-          }
-        },
-        "content_item_UcNxqw": {
-          "type": "content_item",
-          "settings": {
-            "image_link": "",
-            "heading": "Eco Vero Collection",
-            "heading_font_size": 18,
-            "heading_font_weight": "heading_weight",
-            "heading_uppercase": true
-          }
-        }
-      },
-      "block_order": [
-        "content_item_ygJjfd",
-        "content_item_UcNxqw"
-      ],
-      "disabled": true,
-      "name": "t:sections.collection_overview.name",
-      "settings": {
-        "section_width": "fluid_container",
-        "color_scheme": "",
-        "heading": "What are you looking for?",
-        "subheading": "",
-        "description": "<p>Tops Collection</p>",
-        "header_size": "medium",
-        "header_alignment": "center",
-        "first_button_label": "",
-        "first_button_link": "",
-        "first_button_type": "primary",
-        "show_image": false,
-        "image_width_heading": 150,
-        "column_gap": 60,
-        "vertical_align": "center",
-        "child_width": 50,
-        "position": "right",
-        "image_ratio": "adapt",
-        "custom_ratio": "",
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "reset_spacing": false
-      }
-    },
     "collection_tab_kENEYA": {
       "type": "collection-tab",
       "blocks": {
@@ -339,31 +253,11 @@
             "link": "",
             "collection_title": "Camisas Work"
           }
-        },
-        "collection_btxCia": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "agricultura-1",
-            "link": "",
-            "collection_title": "Agricultura"
-          }
-        },
-        "collection_P7y9m3": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "brasil-patriota-2026",
-            "link": "",
-            "collection_title": "Brasil"
-          }
         }
       },
       "block_order": [
         "collection_3frNWE",
-        "collection_NF8iU7",
-        "collection_btxCia",
-        "collection_P7y9m3"
+        "collection_NF8iU7"
       ],
       "custom_css": [
         ".collection-tab__ta {flex-wrap: nowrap; gap: clamp(7px, 2.2vw, 15px);}",
@@ -405,146 +299,6 @@
         "reset_spacing": true,
         "show_stock_strip": true,
         "stock_strip_threshold": 10
-      }
-    },
-    "brk_cards_1212": {
-      "type": "brk-collection-cards",
-      "blocks": {
-        "card_uv_masc": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-uv50-masculinas",
-            "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
-            "photo_index": 1,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Masculino",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_uv_fem": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-uv50-femininas",
-            "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
-            "photo_index": 1,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Feminino",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_infantil": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "colecao-camisa-infantil-revista-para-colorir-e-envio-full",
-            "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
-            "photo_index": 1,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 40,
-            "title": "Infantil",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_work": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-work",
-            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
-            "photo_index": 2,
-            "zoom": 100,
-            "focus_x": 35,
-            "focus_y": 30,
-            "title": "Camisas Work",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_botao_masc": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-de-botao-masculinas",
-            "photo_product": "camisa-brk-m-l-western-preto-branco",
-            "photo_index": 2,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Country Masculina",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_country_fem": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-de-botao-country-femininas",
-            "photo_product": "camisa-feminina-brk-m-l-classic-verde-turquesa",
-            "photo_index": 6,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Country Feminina",
-            "tag": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "card_uv_masc",
-        "card_uv_fem",
-        "card_infantil",
-        "card_work",
-        "card_botao_masc",
-        "card_country_fem"
-      ],
-      "disabled": true,
-      "settings": {
-        "anchor": "doze",
-        "eyebrow": "BRK apresenta 12.12",
-        "title": "12% OFF <em>+ frete grátis</em>",
-        "subtitle": "Em todas as camisas UV BRK.",
-        "chips": "",
-        "head_style": "hero",
-        "default_tag": "",
-        "cta": "Aproveitar",
-        "link_sort": "best-selling",
-        "note": "",
-        "layout": "carousel",
-        "columns_mobile": "2",
-        "height_mobile_grid": 34,
-        "columns_desktop": 4,
-        "mobile_card_width": 72,
-        "full_width": true,
-        "height_desktop": 60,
-        "height_mobile": 50,
-        "radius": 6,
-        "gap": 10,
-        "fill_link": "",
-        "fill_bg": "#0b2a9e",
-        "decor": "doze",
-        "decor_pines": true,
-        "decor_lights": true,
-        "decor_snow": true,
-        "decor_balls": false,
-        "decor_glow": "#3f8a68",
-        "decor_shade": "#061c14",
-        "decor_title_tone": "gold",
-        "decor_watermark": "12/12",
-        "decor_slash_height": 120,
-        "decor_slash_height_mobile": 70,
-        "bg_image_opacity": 60,
-        "bg_color": "#0b2a9e",
-        "text_color": "#ffffff",
-        "accent_color": "#0a3fd6",
-        "cream_color": "#4f9bff",
-        "padding_top": 72,
-        "padding_bottom": 36
       }
     },
     "brk_collection_cards": {
@@ -746,65 +500,6 @@
         "padding_bottom": 36
       }
     },
-    "collection_tab_KRDaRe": {
-      "type": "collection-tab",
-      "blocks": {
-        "collection_JKC3aP": {
-          "type": "collection",
-          "name": "Black",
-          "settings": {
-            "collection": "envios-imediatos",
-            "link": "",
-            "collection_title": "R$30 OFF 🔥"
-          }
-        }
-      },
-      "block_order": [
-        "collection_JKC3aP"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".collection-tab__ta {flex-wrap: nowrap; gap: clamp(7px, 2.2vw, 15px);}",
-        ".collection-tab__ta .collection-tab__tab-item {flex: 0 1 auto; min-width: 0; padding-left: clamp(10px, 3.2vw, 20px); padding-right: clamp(10px, 3.2vw, 20px); font-size: clamp(13px, 4vw, 15px);}"
-      ],
-      "name": "Vitrine",
-      "settings": {
-        "section_width": "stretch_width",
-        "color_scheme": "scheme-accf3b11-ba40-4a3e-bafb-243ece6683ec",
-        "heading": "Black November",
-        "description": "",
-        "show_view_all_button": true,
-        "header_size": "small",
-        "heading_font_size": 35,
-        "header_alignment": "right",
-        "tab_header_style": "horizontal",
-        "horizontal_tab_style": "fill",
-        "tabs_single_row_mobile": false,
-        "tab_header_postion": "horizontal_header",
-        "inline_header_tabs": false,
-        "display_mode": "carousel",
-        "items_to_show": 24,
-        "items_per_row": 5,
-        "column_gap": 10,
-        "show_arrow": true,
-        "carousel_pagination": "disable",
-        "infinite": false,
-        "autoplay": false,
-        "autorotate_speed": 2,
-        "reveal": false,
-        "rows": 1,
-        "show_load_more_button": false,
-        "button_label": "Ver mais",
-        "use_outline_button_style": true,
-        "carousel_on_mobile": true,
-        "items_per_row_mobile": 1.5,
-        "padding_top": 50,
-        "padding_bottom": 50,
-        "reset_spacing": true,
-        "show_stock_strip": true,
-        "stock_strip_threshold": 10
-      }
-    },
     "banner_packery_waf64X": {
       "type": "banner-packery",
       "blocks": {
@@ -888,20 +583,10 @@
             "link": "",
             "collection_title": "Nova Coleção"
           }
-        },
-        "collection_N3HLDp": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "oculos-de-sol-feminino",
-            "link": "",
-            "collection_title": "Feminino"
-          }
         }
       },
       "block_order": [
-        "collection_rY9HQK",
-        "collection_N3HLDp"
+        "collection_rY9HQK"
       ],
       "custom_css": [],
       "name": "Calça",
@@ -994,17 +679,6 @@
             "label": ""
           }
         },
-        "card_AyYQxG": {
-          "type": "card",
-          "name": "Camisas Work",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Card_BRK_AGRO_Work.webp",
-            "collection": "camisas-work",
-            "link": "",
-            "label": "Camisas Work"
-          }
-        },
         "card_w8XfBY": {
           "type": "card",
           "name": "Camisas de Botão",
@@ -1022,7 +696,6 @@
         "card_jHmrEj",
         "card_Az3eRR",
         "card_NTW9YG",
-        "card_AyYQxG",
         "card_w8XfBY"
       ],
       "name": "Carrossel de Coleções",
@@ -1304,11 +977,8 @@
   },
   "order": [
     "slideshow_8KKtNU",
-    "collection_overview_EqEWTR",
     "collection_tab_kENEYA",
-    "brk_cards_1212",
     "brk_collection_cards",
-    "collection_tab_KRDaRe",
     "banner_packery_waf64X",
     "collection_tab_gcdBTy",
     "banner_carousel_iVEDMG",
