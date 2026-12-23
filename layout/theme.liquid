@@ -50,7 +50,6 @@
         });
       </script>
     {%- endif -%}
-    {%- if settings.promo2_enable -%}{{ 'brk-promo2.css' | asset_url | stylesheet_tag }}<script src="{{ 'brk-promo2.js' | asset_url }}" defer></script>{%- endif -%}
     {% if enable_rtl %}{{ 'rtl.css' | asset_url | stylesheet_tag: preload: true }}{% endif %}
     {{ 'product-card.css' | asset_url | stylesheet_tag }}
     {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}

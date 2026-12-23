@@ -1030,7 +1030,7 @@ html.mobile-menu-drawer-open .section-header {
   color: var(--mmd-acc-ink);
 }
 
-/* ---- Item com fundo escuro (ex.: "Black November") — cores no bloco Menu ---- */
+/* ---- Item com fundo escuro (ex.: promoção) — cores no bloco Menu ---- */
 .mmd-acc__item--dark {
   margin: 2px 12px 8px;
 }
