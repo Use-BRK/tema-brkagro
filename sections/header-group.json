@@ -45,8 +45,8 @@
           "name": "Timer",
           "settings": {
             "mobile_style": "boxed",
-            "timer_font_size": 42,
-            "label_font_size": 13,
+            "timer_font_size": 34,
+            "label_font_size": 11,
             "timer_font_size_mobile": 23,
             "label_font_size_mobile": 10,
             "number_weight": "600",
@@ -107,7 +107,8 @@
       "custom_css": [
         "* {letter-spacing: 1px; font-weight: 800;}",
         "strong {font-weight: 800;}",
-        "#topbar .topbar-cd-text__bs-line {text-align: left; text-align-last: left;}"
+        "#topbar .topbar-cd-text__bs-line {text-align: left; text-align-last: left;}",
+        "#topbar .topbar-cd-text__bs {justify-content: center;}"
       ],
       "settings": {
         "section_width": "stretch_width",
