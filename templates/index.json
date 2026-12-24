@@ -70,8 +70,7 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
         "slider_item_BYfP7G": {
           "type": "slider_item",
@@ -101,8 +100,7 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
         "slider_item_MMEAVn": {
           "type": "slider_item",
@@ -132,12 +130,12 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
         "slider_item_N78qVx": {
           "type": "slider_item",
           "name": "Safra de ouro",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/BANNER_SAFRA_DE_OURO.jpg",
             "image_mobile": "shopify://shop_images/MOBILE_SAFRA_DE_OURO.jpg",
@@ -163,12 +161,12 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         },
         "slider_item_nrmHUV": {
           "type": "slider_item",
           "name": "Botinas",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Botinas_bidensidade_Desktop.png",
             "image_mobile": "shopify://shop_images/Botinas_bidensidade_Mobile.png",
@@ -194,8 +192,7 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          },
-          "disabled": true
+          }
         }
       },
       "block_order": [
@@ -396,6 +393,7 @@
         "fill_link": "",
         "fill_bg": "#f1f1f0",
         "decor": "ano_novo",
+        "decor_title_image": "shopify://shop_images/ano-novo-2027-textura-dourada.jpg",
         "decor_pines": true,
         "decor_lights": true,
         "decor_snow": true,
@@ -403,15 +401,14 @@
         "decor_glow": "#3f8a68",
         "decor_shade": "#1a140a",
         "decor_title_tone": "gold",
+        "bg_image": "shopify://shop_images/ano-novo-2027-textura-concreto.jpg",
         "bg_image_opacity": 100,
         "bg_color": "#f1f1f0",
         "text_color": "#1f1a10",
         "accent_color": "#1f1a10",
         "cream_color": "#e8b91a",
         "padding_top": 56,
-        "padding_bottom": 56,
-        "bg_image": "shopify://shop_images/ano-novo-2027-textura-concreto.jpg",
-        "decor_title_image": "shopify://shop_images/ano-novo-2027-textura-dourada.jpg"
+        "padding_bottom": 56
       }
     },
     "banner_packery_waf64X": {
