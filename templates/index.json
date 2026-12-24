@@ -14,12 +14,12 @@
       "blocks": {
         "slider_item_tRWWjQ": {
           "type": "slider_item",
-          "name": "Natal BRK",
+          "name": "Prontos para 2027",
           "settings": {
-            "image": "shopify://shop_images/natal-10off-agro-desktop.jpg",
-            "image_mobile": "shopify://shop_images/natal-10off-agro-mobile.jpg",
+            "image": "shopify://shop_images/ano-novo-2027-agro-desktop.jpg",
+            "image_mobile": "shopify://shop_images/ano-novo-2027-agro-mobile.jpg",
             "overlay_opacity": 0,
-            "link_banner": "shopify://pages/especial-de-natal",
+            "link_banner": "shopify://collections/prontos-para-2027",
             "slider_effect": "fade-in-right",
             "subheading": "",
             "heading": "",
@@ -70,7 +70,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_BYfP7G": {
           "type": "slider_item",
@@ -100,7 +101,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_MMEAVn": {
           "type": "slider_item",
@@ -130,7 +132,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_N78qVx": {
           "type": "slider_item",
@@ -160,7 +163,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         },
         "slider_item_nrmHUV": {
           "type": "slider_item",
@@ -190,7 +194,8 @@
             "content_background": "#ffffff",
             "content_box_opacity": 100,
             "content_alignment_mobile": "center"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -307,141 +312,57 @@
         "card_pronta_masc": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-uv50-masculinas",
-            "photo_product": "camisa-agro-brk-camu-verde-long-horn-com-protecao-solar-uv50-1",
+            "collection": "prontos-para-2027",
+            "photo_product": "camisa-brk-texas-long-horn-com-protecao-uv50",
             "photo_index": 1,
             "zoom": 100,
             "focus_x": 50,
             "focus_y": 50,
-            "title": "Masculino",
+            "title": "Masculinas",
             "tag": "",
-            "link": ""
+            "link": "/collections/prontos-para-2027?filter.p.m.custom.genero=Masculino"
           }
         },
         "card_pronta_fem": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-uv50-femininas",
-            "photo_product": "camisa-agro-feminina-brk-wild-horse-bege-com-protecao-solar-uv50",
+            "collection": "prontos-para-2027",
+            "photo_product": "camisa-feminina-pecuaria-cow-print-bege-com-protecao-uv50-envio-imediato",
             "photo_index": 1,
             "zoom": 100,
             "focus_x": 50,
             "focus_y": 50,
-            "title": "Feminino",
+            "title": "Femininas",
             "tag": "",
-            "link": ""
+            "link": "/collections/prontos-para-2027?filter.p.m.custom.genero=Feminino"
           }
         },
         "card_work": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-work",
+            "collection": "prontos-para-2027",
             "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
             "photo_index": 2,
             "zoom": 100,
             "focus_x": 35,
             "focus_y": 30,
-            "title": "Camisas Work",
+            "title": "Work",
             "tag": "",
-            "link": ""
+            "link": "/collections/prontos-para-2027?filter.p.m.custom.modelo=Camisa+com+Bot%C3%A3o"
           }
         },
-        "card_infantil": {
+        "card_botao": {
           "type": "collection_card",
           "settings": {
-            "collection": "camisas-uv50-infantil",
-            "photo_product": "camisa-agro-infantil-brk-brasil-com-protecao-solar-uv50-envio-imediato",
-            "photo_index": 1,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 40,
-            "title": "Infantil",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_country_masc": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-de-botao-masculinas",
-            "photo_product": "camisa-brk-m-l-western-preto-branco",
-            "photo_index": 2,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Camisas Masculinas",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_country_fem": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "camisas-de-botao-country-femininas",
+            "collection": "prontos-para-2027",
             "photo_product": "camisa-feminina-brk-m-l-classic-verde-turquesa",
             "photo_index": 6,
             "zoom": 100,
             "focus_x": 50,
             "focus_y": 50,
-            "title": "Camisas Femininas",
+            "title": "Country",
             "tag": "",
-            "link": ""
-          }
-        },
-        "card_calcas": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "calcas-jeans",
-            "photo_product": "calca-masculina-brk-badlands-jeans",
-            "photo_index": 2,
-            "zoom": 140,
-            "focus_x": 55,
-            "focus_y": 66,
-            "title": "Calças",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_botinas": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "botinas",
-            "photo_product": "botina-masculina-brk-agro-couro-legitimo-chocolate",
-            "photo_index": 3,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Botinas",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_bones": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "bones",
-            "photo_product": "ba0148-bone-brk-agro-taurus-preto-02",
-            "photo_index": 2,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Bonés",
-            "tag": "",
-            "link": ""
-          }
-        },
-        "card_oculos": {
-          "type": "collection_card",
-          "settings": {
-            "collection": "oculos-de-sol",
-            "photo_product": "oculos-de-sol-aviador-black-steel",
-            "photo_index": 2,
-            "zoom": 100,
-            "focus_x": 50,
-            "focus_y": 50,
-            "title": "Óculos",
-            "tag": "",
-            "link": ""
+            "link": "/collections/prontos-para-2027?filter.p.m.custom.modelo=Manga+Longa+com+Bot%C3%A3o"
           }
         }
       },
@@ -449,52 +370,48 @@
         "card_pronta_masc",
         "card_pronta_fem",
         "card_work",
-        "card_infantil",
-        "card_country_masc",
-        "card_country_fem",
-        "card_calcas",
-        "card_botinas",
-        "card_bones",
-        "card_oculos"
+        "card_botao"
       ],
       "settings": {
-        "anchor": "natal",
-        "eyebrow": "Especial de Natal BRK",
-        "title": "Seu Natal com <em>10% OFF</em>",
-        "subtitle": "A oportunidade certa pra quem vive o agro.",
-        "chips": "Frete grátis acima de R$199",
+        "anchor": "2027",
+        "eyebrow": "Prontos para",
+        "title": "<em>2027</em>",
+        "subtitle": "R$27 OFF + frete grátis acima de R$199",
+        "chips": "",
         "head_style": "hero",
         "default_tag": "",
-        "cta": "Ver presentes",
-        "link_sort": "best-selling",
-        "note": "Desconto aplicado automaticamente no carrinho.",
-        "layout": "carousel",
+        "cta": "Aproveite",
+        "link_sort": "none",
+        "note": "",
+        "layout": "mobile_grid",
         "columns_mobile": "2",
         "height_mobile_grid": 34,
         "columns_desktop": 4,
         "mobile_card_width": 72,
-        "full_width": true,
+        "full_width": false,
         "height_desktop": 60,
         "height_mobile": 50,
-        "radius": 6,
-        "gap": 10,
+        "radius": 18,
+        "gap": 16,
         "fill_link": "",
-        "fill_bg": "#0f3b2c",
-        "decor": "natal",
+        "fill_bg": "#f1f1f0",
+        "decor": "ano_novo",
         "decor_pines": true,
         "decor_lights": true,
         "decor_snow": true,
         "decor_balls": true,
         "decor_glow": "#3f8a68",
-        "decor_shade": "#061c14",
+        "decor_shade": "#1a140a",
         "decor_title_tone": "gold",
-        "bg_image_opacity": 60,
-        "bg_color": "#0f3b2c",
-        "text_color": "#f7f1e1",
-        "accent_color": "#0b2e22",
-        "cream_color": "#d9b45a",
-        "padding_top": 72,
-        "padding_bottom": 36
+        "bg_image_opacity": 100,
+        "bg_color": "#f1f1f0",
+        "text_color": "#1f1a10",
+        "accent_color": "#1f1a10",
+        "cream_color": "#e8b91a",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "bg_image": "shopify://shop_images/ano-novo-2027-textura-concreto.jpg",
+        "decor_title_image": "shopify://shop_images/ano-novo-2027-textura-dourada.jpg"
       }
     },
     "banner_packery_waf64X": {

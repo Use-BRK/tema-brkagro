@@ -271,9 +271,41 @@
     #brk-cc-{{ section.id }} .xm__flake { display: none; }
   }
   {%- endif -%}
+  {%- if s.decor == 'ano_novo' -%}
+  {%- comment -%} Ano Novo: fundo de concreto claro, "2027" gigante com textura dourada, oferta em destaque (identidade do banner "Prontos para 2027") {%- endcomment -%}
+  #brk-cc-{{ section.id }} { --an-ink: {{ s.decor_shade | default: '#1a140a' }}; overflow: hidden; }
+  #brk-cc-{{ section.id }} .an__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: {{ s.bg_image_opacity | divided_by: 100.0 }}; {% if s.bg_image != blank %}background: url('{{ s.bg_image | image_url: width: 1000 }}') center top / 800px auto repeat;{% endif %} }
+  #brk-cc-{{ section.id }} .cc__wrap { position: relative; z-index: 1; }
+  #brk-cc-{{ section.id }} .cc__head { max-width: 1100px; margin-bottom: 32px; padding-top: 0; }
+  #brk-cc-{{ section.id }} .cc__eyebrow { display: block; margin: 0; color: var(--cc-text); font-size: clamp(20px, 2vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+  #brk-cc-{{ section.id }} .cc__eyebrow::before, #brk-cc-{{ section.id }} .cc__eyebrow::after { display: none; }
+  #brk-cc-{{ section.id }} .cc__title { line-height: 1; }
+  #brk-cc-{{ section.id }} .cc__title em {
+    display: block; font-size: clamp(150px, 19vw, 290px); font-weight: 700; line-height: .86; letter-spacing: -.045em; padding: .02em .05em .04em 0; margin: 0;
+    color: var(--cc-cream);
+    {%- if s.decor_title_image != blank %}
+    background: url('{{ s.decor_title_image | image_url: width: 960 }}') center / 760px auto repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    {%- endif %}
+  }
+  #brk-cc-{{ section.id }} .cc__sub { margin: 14px auto 0; max-width: none; font-family: var(--heading-font, inherit); font-size: clamp(22px, 2.3vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; text-transform: uppercase; color: var(--cc-text); opacity: 1; text-wrap: balance; }
+  #brk-cc-{{ section.id }} .cc__chips { margin-top: 18px; }
+  #brk-cc-{{ section.id }} .cc__chips li { border-color: color-mix(in srgb, var(--cc-text) 30%, transparent); background: rgba(255,255,255,.55); }
+  #brk-cc-{{ section.id }} .cc__card::after { background: linear-gradient(180deg, color-mix(in srgb, var(--an-ink) 0%, transparent) 48%, color-mix(in srgb, var(--an-ink) 55%, transparent) 72%, color-mix(in srgb, var(--an-ink) 92%, transparent) 100%); }
+  #brk-cc-{{ section.id }} .cc__tag { background: var(--cc-cream); color: var(--an-ink); font-weight: 700; }
+  @media (max-width: 989px) {
+    #brk-cc-{{ section.id }} { padding-top: 36px; padding-bottom: 36px; }
+    #brk-cc-{{ section.id }} .cc__head { margin-bottom: 22px; padding: 0 16px; }
+    #brk-cc-{{ section.id }} .cc__eyebrow { font-size: 20px; letter-spacing: -.01em; margin: 0; }
+    #brk-cc-{{ section.id }} .cc__title em { font-size: clamp(120px, 40vw, 190px); background-size: 460px auto; margin: 0; line-height: .86; }
+    #brk-cc-{{ section.id }} .cc__sub { font-size: clamp(17px, 5.1vw, 24px); margin-top: 10px; }
+    #brk-cc-{{ section.id }} .cc__chips { margin-top: 14px; }
+    #brk-cc-{{ section.id }} .cc__chips li { padding: 5px 9px; font-size: clamp(10px, 2.95vw, 12px); white-space: nowrap; gap: 5px; }
+  }
+  {%- endif -%}
 </style>
 
 <section id="brk-cc-{{ section.id }}" class="brk-collection-cards{% if s.decor == 'natal' %} brk-collection-cards--natal{% endif %}">
+  {%- if s.decor == 'ano_novo' -%}<div class="an__bg" aria-hidden="true"></div>{%- endif -%}
   {%- if s.decor == 'natal' -%}
     {%- render 'brk-natal-pine' -%}
     <div class="xm" aria-hidden="true">
@@ -524,7 +556,8 @@
     { "type": "url", "id": "fill_link", "label": "Link da imagem" },
     { "type": "color", "id": "fill_bg", "label": "Fundo atrás da imagem", "default": "#111214" },
     { "type": "header", "content": "Decoração" },
-    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (dourado; cor do fundo nas Cores)" } ] },
+    { "type": "select", "id": "decor", "label": "Tema", "default": "none", "options": [ { "value": "none", "label": "Nenhum" }, { "value": "natal", "label": "Natal (dourado; cor do fundo nas Cores)" }, { "value": "ano_novo", "label": "Ano Novo (concreto claro + dourado)" } ] },
+    { "type": "image_picker", "id": "decor_title_image", "label": "Textura do destaque do título (Ano Novo)", "info": "Preenche a parte em itálico do título. Vazio = cor de realce." },
     { "type": "checkbox", "id": "decor_pines", "label": "Galhos de pinheiro nos cantos", "default": true },
     { "type": "checkbox", "id": "decor_lights", "label": "Luzes douradas piscando", "default": true },
     { "type": "checkbox", "id": "decor_snow", "label": "Brilhos caindo", "default": true },
