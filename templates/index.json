@@ -338,14 +338,14 @@
           "type": "collection_card",
           "settings": {
             "collection": "prontos-para-2027",
-            "photo_product": "camisa-de-botao-brk-verde-oliva-uv50",
-            "photo_index": 2,
+            "photo_product": "camisa-work-agro-brk-chumbo-com-protecao-solar-uv50",
+            "photo_index": 1,
             "zoom": 100,
-            "focus_x": 35,
+            "focus_x": 50,
             "focus_y": 30,
             "title": "Work",
             "tag": "",
-            "link": "/collections/prontos-para-2027?filter.p.m.custom.modelo=Camisa+com+Bot%C3%A3o"
+            "link": "/collections/camisas-work"
           }
         },
         "card_botao": {
