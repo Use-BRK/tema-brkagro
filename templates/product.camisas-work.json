@@ -94,6 +94,14 @@
           },
           "blocks": {}
         },
+        "brk_provador": {
+          "type": "_brk-provador",
+          "disabled": true,
+          "settings": {
+            "immediate_collection": "envio-imediato"
+          },
+          "blocks": {}
+        },
         "buy_buttons_LcQGtR": {
           "type": "_product-buy-buttons",
           "settings": {
@@ -300,6 +308,7 @@
         "price_VJ4N8m",
         "brk_apps_agro_combined_listing_6xbDqi",
         "variant_picker_tcCihG",
+        "brk_provador",
         "buy_buttons_LcQGtR",
         "product_custom_name_button_ya3Yfz",
         "product_whatsapp_cta_QD4eY3",

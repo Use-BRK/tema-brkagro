@@ -1,0 +1,179 @@
+{%- comment -%}
+  BRK Provador Virtual — recomenda o tamanho por altura, peso e idade (ou medidas do corpo).
+
+  Fonte das medidas: a página da tabela de medidas do produto (metafield custom.tabela_medidas).
+  O bloco lê as colunas TAMANHO, TÓRAX e, se houver, CINTURA dessa página: corrigiu a página, corrigiu o provador.
+  Some sozinho quando o produto não tem tabela, quando a tabela não tem TÓRAX, nas infantis (tamanhos em anos)
+  e nas páginas listadas em "Tabelas sem provador".
+
+  Cálculo e telas: assets/brk-provador.js. Estilo: assets/brk-provador.css.
+  Boneco 3D: assets/brk-provador-3d.js e brk-provador-corpo-m.js / -f.js (carregam só ao abrir o provador).
+  Perfis (altura, peso e medidas) ficam só no aparelho do cliente (localStorage). Ao carrinho vai apenas o atributo privado
+  "_provador" com o tamanho recomendado, para cruzar uso, compra e troca depois.
+
+  Os arquivos não dependem do JS/CSS do tema: podem virar bloco da extensão do BRK Apps
+  (trocar "closest.product" por "product").
+{%- endcomment -%}
+{%- liquid
+  assign st = block.settings
+  assign product = closest.product
+  assign pv_page = product.metafields.custom.tabela_medidas.value
+  assign pv_ok = false
+  if st.enable and pv_page != blank and product.has_only_default_variant == false
+    assign pv_ok = true
+    assign pv_skip = st.skip_pages | newline_to_br | strip_newlines | split: '<br />'
+    for h in pv_skip
+      assign h_clean = h | strip
+      if h_clean != blank and pv_page.handle == h_clean
+        assign pv_ok = false
+      endif
+    endfor
+    assign pv_upper = pv_page.content | upcase
+    unless pv_upper contains 'TÓRAX' or pv_upper contains 'TORAX' or pv_upper contains 'T&OACUTE;RAX'
+      assign pv_ok = false
+    endunless
+    if pv_page.handle contains 'infantil'
+      assign pv_ok = false
+    endif
+  endif
+
+  assign pv_size_names = 'tamanho,size,taglia' | split: ','
+  assign pv_option = nil
+  for option in product.options_with_values
+    assign opt_name = option.name | downcase | strip
+    if pv_size_names contains opt_name
+      assign pv_option = option
+    endif
+  endfor
+  if pv_option == nil
+    assign pv_ok = false
+  endif
+
+  assign pv_collection = st.immediate_collection | default: collections['envio-imediato']
+
+  assign pv_gender = 'm'
+  assign pv_title_down = product.title | downcase
+  if pv_page.handle contains 'femin' or pv_title_down contains 'feminina'
+    assign pv_gender = 'f'
+  endif
+-%}
+{%- if pv_ok -%}
+  {{ 'brk-provador.css' | asset_url | stylesheet_tag }}
+  <brk-provador
+    class="brk-pv"
+    style="--pv-main: {{ st.color_primary | default: '#085b47' }}; --pv-main-text: {{ st.color_primary_text | default: '#ffffff' }};"
+    {{ block.shopify_attributes }}
+  >
+    <button type="button" class="brk-pv__trigger" data-pv="open" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3 3 6.5 5 11l2-1v11h10V10l2 1 2-4.5L16 3a4 4 0 0 1-8 0Z"/>
+      </svg>
+      <span data-pv-trigger-text>{{ st.button_label | escape }}</span>
+      {%- if st.badge != blank -%}<span class="brk-pv__badge">{{ st.badge | escape }}</span>{%- endif -%}
+    </button>
+    <dialog class="brk-pv__dialog" aria-label="{{ st.title | escape }}" data-clarity-mask="true"></dialog>
+    <script type="application/json" data-pv-data>
+      {
+        "gender": {{ pv_gender | json }},
+        "page": {{ pv_page.handle | json }},
+        "form": {{ 'product-form-' | append: section.id | json }},
+        "option": {{ pv_option.name | json }},
+        "optionIndex": {{ pv_option.position | minus: 1 }},
+        "image": {{ product.featured_image | image_url: width: 700 | json }},
+        "title": {{ product.title | json }},
+        "variants": [
+          {%- for v in product.variants -%}
+            [{{ v.options | json }}, {{ v.available | json }}, {{ v.sku | json }}]{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ],
+        "eases": {{ st.eases | json }},
+        "handle": {{ product.handle | json }},
+        "immediate": {% if product.tags contains 'prazo_imediato' or product.tags contains 'Envio Imediato' %}true{% else %}false{% endif %},
+        "collection": {{ pv_collection.url | json }},
+        "assets": {
+          "viewer": {{ 'brk-provador-3d.js' | asset_url | json }},
+          "bodyM": {{ 'brk-provador-corpo-m.js' | asset_url | json }},
+          "bodyF": {{ 'brk-provador-corpo-f.js' | asset_url | json }}
+        },
+        "text": {
+          "title": {{ st.title | json }},
+          "subtitle": {{ st.subtitle | json }},
+          "used": {{ st.button_label_used | json }},
+          "usedOut": {{ st.button_label_out | json }},
+          "outImmediate": {{ st.out_immediate | json }},
+          "outNormal": {{ st.out_normal | json }},
+          "twin": {{ st.twin_label | json }},
+          "outCollection": {{ st.out_collection_label | json }},
+          "note": {{ st.note | json }},
+          "outside": {{ st.outside | json }}
+        },
+        "rows": [
+          {%- assign pv_rows = pv_page.content | replace: '</th>', '</td>' | split: '</tr>' -%}
+          {%- assign pv_first = true -%}
+          {%- for tr in pv_rows -%}
+            {%- unless tr contains '</td>' -%}{%- continue -%}{%- endunless -%}
+            {%- assign tr_clean = tr | split: '<tr' | last | prepend: '<tr' -%}
+            {%- assign cells = tr_clean | split: '</td>' -%}
+            {%- unless pv_first -%},{%- endunless -%}
+            {%- assign pv_first = false -%}
+            [
+            {%- for c in cells -%}
+              {{ c | strip_html | strip_newlines | strip | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+            ]
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  </brk-provador>
+  <script src="{{ 'brk-provador.js' | asset_url }}" defer></script>
+{%- else -%}
+  <div hidden {{ block.shopify_attributes }}></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Provador virtual",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Recomenda o tamanho por altura e peso, usando a tabela de medidas do produto. Deixe logo abaixo do seletor de variantes. Não aparece em produto sem tabela com TÓRAX nem em infantil."
+    },
+    { "type": "checkbox", "id": "enable", "label": "Exibir provador", "default": true },
+    { "type": "header", "content": "Botão" },
+    { "type": "text", "id": "button_label", "label": "Texto do botão", "default": "Provador virtual: ache seu tamanho" },
+    { "type": "text", "id": "button_label_used", "label": "Texto depois de usar", "default": "Seu tamanho nesta peça: [tamanho]", "info": "[tamanho] vira o tamanho recomendado." },
+    { "type": "text", "id": "button_label_out", "label": "Texto quando falta o tamanho", "default": "Seu tamanho é [tamanho]: veja opções" },
+    { "type": "text", "id": "badge", "label": "Selo", "default": "Novo" },
+    { "type": "color", "id": "color_primary", "label": "Cor principal", "default": "#085b47" },
+    { "type": "color", "id": "color_primary_text", "label": "Texto sobre a cor principal", "default": "#ffffff" },
+    { "type": "header", "content": "Janela" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Provador virtual" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Preencha e veja seu tamanho nesta peça" },
+    { "type": "textarea", "id": "note", "label": "Aviso no resultado", "default": "Estimativa pela tabela da peça, que pode variar de 2 a 3 cm. Suas medidas ficam salvas só neste aparelho." },
+    { "type": "textarea", "id": "outside", "label": "Quando nenhum tamanho serve", "default": "Nenhum tamanho ficou confortável" },
+    { "type": "header", "content": "Quando falta o tamanho" },
+    { "type": "text", "id": "out_immediate", "label": "Aviso no envio imediato", "default": "O [tamanho] acabou no envio imediato." },
+    { "type": "text", "id": "twin_label", "label": "Botão da versão sob encomenda", "default": "Comprar o [tamanho] sob encomenda", "info": "Aparece quando existe a mesma estampa sob encomenda (mesmo SKU sem _FULL)." },
+    { "type": "text", "id": "out_normal", "label": "Aviso nas outras peças", "default": "O [tamanho] está em falta nesta peça." },
+    { "type": "collection", "id": "immediate_collection", "label": "Coleção de envio imediato", "info": "Usada no link filtrado pelo tamanho." },
+    { "type": "text", "id": "out_collection_label", "label": "Texto do link", "default": "Ver envio imediato no [tamanho]" },
+    { "type": "header", "content": "Calibração" },
+    {
+      "type": "textarea",
+      "id": "eases",
+      "label": "Folga ideal por tabela (cm)",
+      "info": "Uma por linha: trecho do endereço da página | folga. Vale a primeira que bater. Clientes dizendo que ficou grande: diminua. Ficou apertado: aumente. Negativo = a peça veste esticando.",
+      "default": "work-feminina | 22\nwork | 16\nfusionx-feminina | 14\nmaster-feminina | 3\nfusionx | 12\ncapuz | 12\ncorta-vento | 14\nmoletom | 9\nxadrez-manga-longa-feminina | 5\nxadrez | 17\nfeminina | 3\nmaster | 7\ncasual | 7\nalgodao | 7"
+    },
+    {
+      "type": "textarea",
+      "id": "skip_pages",
+      "label": "Tabelas sem provador",
+      "info": "Endereço (handle) da página, um por linha."
+    }
+  ],
+  "presets": [{ "name": "Provador virtual" }]
+}
+{% endschema %}
